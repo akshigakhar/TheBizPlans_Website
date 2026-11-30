@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    const initialized = Symbol.for('thebizplans.contactTracking');
+    if (window[initialized]) return;
+    window[initialized] = true;
+
     const measurementId = 'G-SM08Q6RPKW';
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -62,7 +66,12 @@
 
         const href = link.getAttribute('href');
         const destination = href.trim().toLowerCase();
-        if (destination.startsWith('tel:')) track('click_to_call', { link_url: href });
+        if (destination.startsWith('tel:')) {
+            track('click_to_call', {
+                link_url: href,
+                link_text: link.innerText.trim().slice(0, 40).trimEnd()
+            });
+        }
         if (destination.includes('wa.me') || destination.includes('whatsapp.com') ||
             (link.origin === window.location.origin && link.pathname === '/whatsapp.html')) {
             track('whatsapp_click', { link_url: href });
@@ -72,7 +81,7 @@
             destination.startsWith('https://calendly.com/atul_jagga/business-plan-free-consult')) {
             track('book_consult_click', { link_url: href });
         }
-    });
+    }, true);
 
     const startedForms = new WeakSet();
     document.addEventListener('focusin', function (event) {

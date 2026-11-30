@@ -59,7 +59,7 @@ def cover(c, doc):
     c.drawString(54, 600, '+1-647-896-8362')
     c.drawString(54, 576, 'https://thebizplans.com')
     c.drawString(54, 540, 'Free 15-minute consultation: book via the contact page.')
-    c.linkURL('tel:+1-647-896-8362', (54, 597, 147, 612))
+    c.linkURL('tel:+16478968362', (54, 597, 147, 612))
     c.linkURL('https://thebizplans.com', (54, 573, 179, 588))
     c.linkURL('https://thebizplans.com/contact.html', (54, 537, 353, 552))
 
