@@ -2,12 +2,12 @@ const { test, expect } = require('@playwright/test');
 
 test('homepage preserves primary SEO signals and valid structured data', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Business Plan Writers in Toronto | The Biz Plans');
+  await expect(page).toHaveTitle('Business Plan Writers in Canada | The Biz Plans');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Professional Business Plan Writers in Canada');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thebizplans.com/');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Atul Jagga, CPA, leads our business plan writing services. Complete plans from $4,000 + tax. Book a free 15-minute call to discuss your business plan needs.');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Toronto-based business plan writing services for bank financing, investors and immigration. Book a free 15-minute consultation.');
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
