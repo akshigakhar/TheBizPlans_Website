@@ -38,19 +38,44 @@ recruiting-business-plans.html sba-business-plan.html services.html strategic-bu
 telecom-business-plans.html us-business-plans.html
 """.split())
 
+# Published package fees from pricing.html. The review service quotes after
+# scope review, and the advisory pages have no published service-specific fee.
+PLAN_PRICE = "$4,000 CAD + tax for a complete business plan with financials"
+MODEL_PRICE = "$2,500 CAD + tax for a standalone financial model"
+PROOF_PRICES = {
+    "index.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
+    "business-plan-writing-services.html": f"{PLAN_PRICE}.",
+    "services.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
+    "pricing.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
+    "financial-modeling.html": f"{MODEL_PRICE}.",
+    "immigration-business-plans.html": f"{PLAN_PRICE}.",
+    "bank-loan-business-plans.html": f"{PLAN_PRICE}.",
+    "canada-small-business-financing-program.html": f"{PLAN_PRICE}.",
+    "investor-business-plan.html": f"{PLAN_PRICE}.",
+    "franchise-business-plans.html": f"{PLAN_PRICE}.",
+    "e2-visa-business-plan.html": f"{PLAN_PRICE}.",
+    "eb5-business-plan-service.html": f"Standard package: {PLAN_PRICE}.",
+    "startup-visa-business-plan.html": f"Standard package: {PLAN_PRICE}.",
+    "feasibility-study-services.html": f"Related service: {MODEL_PRICE}.",
+    "fractional-cfo-services.html": f"Related service: {MODEL_PRICE}.",
+    "business-plan-review.html": "Business plan review: quoted after scope review.",
+}
+
 AFTER_HEADING = re.compile(
-    r"(</h1>)(?:\s*<p class=\"credential-strip\"[^>]*>[^<]*</p>)?",
-    re.IGNORECASE,
+    r"(</h1>)(?:\s*<p class=\"credential-strip\"[^>]*>.*?</p>)?",
+    re.IGNORECASE | re.DOTALL,
 )
 
 
-def credential_strip(*, immigration=False):
+def credential_strip(*, immigration=False, price=None):
     credentials = (
         "Led by Atul Jagga — CPA (Ontario) · RCIC-IRB · "
         "MBA Finance &amp; Strategy (UBC) · 20+ years in corporate finance"
     )
     if immigration:
         credentials += " · CICC licence R711106"
+    if price:
+        credentials += f'<br><span class="proof-price">{price}</span>'
     return f'<p class="credential-strip" style="font-size: .875em">{credentials}</p>'
 
 
@@ -67,7 +92,7 @@ def main():
         path = ROOT / name
         with path.open(encoding="utf-8", newline="") as source:
             original = source.read()
-        strip = credential_strip(immigration=name in IMMIGRATION_PAGES)
+        strip = credential_strip(immigration=name in IMMIGRATION_PAGES, price=PROOF_PRICES.get(name))
         updated, count = AFTER_HEADING.subn(lambda match: match[1] + strip, original)
         if count != 1:
             raise ValueError(f"Expected one H1 in {name}, found {count}")
