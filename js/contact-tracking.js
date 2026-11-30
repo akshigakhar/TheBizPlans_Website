@@ -38,10 +38,21 @@
     function track(eventName, eventParameters) {
         if (typeof window.gtag !== 'function') return;
 
-        const parameters = { page_path: window.location.pathname, ...eventParameters };
+        const parameters = {
+            page_path: window.location.pathname,
+            send_to: measurementId,
+            ...eventParameters
+        };
         window.gtag('event', eventName, parameters);
         loadGoogleTag();
     }
+
+    // Keep the original page open so the tag can deliver the click during navigation.
+    document.querySelectorAll('#footer a[href="/whatsapp.html"]').forEach(function (link) {
+        link.href = 'https://wa.me/16478968362';
+        link.target = '_blank';
+        link.rel = 'noopener';
+    });
 
     document.addEventListener('click', function (event) {
         if (!(event.target instanceof Element)) return;
@@ -61,6 +72,18 @@
             destination.startsWith('https://calendly.com/atul_jagga/business-plan-free-consult')) {
             track('book_consult_click', { link_url: href });
         }
+    });
+
+    const startedForms = new WeakSet();
+    document.addEventListener('focusin', function (event) {
+        const field = event.target;
+        if (!field.matches('input:not([type="hidden"]), select, textarea')) return;
+
+        const form = field.form;
+        if (!form?.matches('form.contact-form') || startedForms.has(form)) return;
+
+        startedForms.add(form);
+        track('form_start');
     });
 
     function trackFormSubmit(fields) {
