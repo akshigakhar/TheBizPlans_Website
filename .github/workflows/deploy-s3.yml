@@ -24,6 +24,9 @@ jobs:
       - name: Build the embedded AI generator
         run: npm run build
 
+      - name: Stage HTML trailing-slash redirect pages
+        run: python3 scripts/build_trailing_slash_stubs.py "$RUNNER_TEMP/trailing-slash-stubs"
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -35,6 +38,7 @@ jobs:
         run: |
           aws s3 sync . s3://${{ secrets.AWS_S3_BUCKET }} \
             --delete \
+            --exclude "*.html/index.html" \
             --exclude ".git/*" \
             --exclude ".github/*" \
             --exclude ".gitignore" \
@@ -51,3 +55,10 @@ jobs:
             --exclude "scripts/*" \
             --exclude "docs/*" \
             --exclude "scss/*"
+
+      - name: Sync HTML trailing-slash redirect pages to S3
+        run: |
+          aws s3 sync "$RUNNER_TEMP/trailing-slash-stubs" s3://${{ secrets.AWS_S3_BUCKET }} \
+            --delete \
+            --exclude "*" \
+            --include "*.html/index.html"
