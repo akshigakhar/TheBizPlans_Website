@@ -52,6 +52,14 @@ for (const source of ['Referral', '']) {
         expect(await purpose.evaluate((field) => field.validity.valueMissing)).toBe(true);
         expect(submissions).toHaveLength(0);
 
+        const starts = await page.evaluate(() => window.dataLayer
+            .filter((entry) => entry[0] === 'event' && entry[1] === 'form_start')
+            .map((entry) => entry[2]));
+        expect(starts).toEqual([{
+            page_path: '/contact.html',
+            send_to: 'G-SM08Q6RPKW'
+        }]);
+
         await purpose.selectOption('Pitch deck');
         if (source) await sourceField.selectOption(source);
         await submit.click();
@@ -68,6 +76,7 @@ for (const source of ['Referral', '']) {
             .map((entry) => entry[2]));
         expect(events).toEqual([{
             page_path: '/contact.html',
+            send_to: 'G-SM08Q6RPKW',
             purpose: 'Pitch deck',
             ...(source && { source })
         }]);
