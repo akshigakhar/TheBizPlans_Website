@@ -116,6 +116,10 @@ def candidates(name: str) -> list[str]:
     if name in SERVICE_NAMES or name.endswith("-business-plans.html"):
         return SERVICES
 
+    if name == "authoritative-resources.html":
+        return [destination if destination != "services.html" else "business-plan-writing-services.html"
+                for destination in COMPANY]
+
     if name in COMPANY_NAMES:
         return COMPANY
 
