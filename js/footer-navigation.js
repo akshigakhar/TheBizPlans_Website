@@ -1,7 +1,8 @@
 (function (document, window) {
     "use strict";
 
-    if (document.querySelector(".site-footer") && document.querySelector(".nav-cta")) {
+    if (!document.body.hasAttribute("data-commercial-call-actions") &&
+        document.querySelector(".site-footer") && document.querySelector(".nav-cta")) {
         var bar = document.createElement("nav");
         bar.className = "mobile-consult-bar";
         bar.setAttribute("aria-label", "Contact The Biz Plans");
