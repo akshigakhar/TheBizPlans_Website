@@ -49,7 +49,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <section class="site-footer__brand" aria-labelledby="footer-brand-heading">
-        <img src="img/bizplanlogo.png" alt="The Biz Plans" width="96" height="96" loading="lazy" decoding="async">
+        <img src="img/the-biz-plans-business-plan-consulting-logo.webp" alt="The Biz Plans" width="96" height="96" loading="lazy" decoding="async">
         <h2 id="footer-brand-heading">The Biz Plans</h2>
         <ul class="site-footer__contact">
           <li>Toronto, Ontario, Canada</li>
