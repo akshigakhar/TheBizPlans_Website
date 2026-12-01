@@ -12,6 +12,9 @@ RewriteCond %{HTTP_HOST} !^thebizplans\.com$ [NC]
 RewriteRule ^ https://thebizplans.com%{REQUEST_URI} [L,R=301,NE]
 
 # Consolidate legacy and duplicate page URLs onto their approved primary URLs.
+RewriteRule ^bank-loan-business-plan\.html$ /bank-loan-business-plans.html [L,R=301]
+RewriteRule ^financial-modelling\.html$ /financial-modeling.html [L,R=301]
+RewriteRule ^pharmacy-business-plan\.html$ /pharmacy-business-plans.html [L,R=301]
 RewriteRule ^ainp-business-plan\.html$ /aaip-entrepreneur-business-plan.html [L,R=301]
 RewriteRule ^business-finance-glossary\.html$ /business-plan-glossary.html [L,R=301]
 RewriteRule ^bc-pnp-business-plan\.html$ /bcpnp-business-plan.html [L,R=301]

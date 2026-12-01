@@ -31,6 +31,31 @@ class PageParser(HTMLParser):
             self.links.append(attrs["href"])
 
 
+def redirect_targets() -> dict[str, str]:
+    """Read Apache rules and the root HTML redirect stubs deployed to S3."""
+    config = (ROOT / ".htaccess").read_text(encoding="utf-8")
+    redirects = {}
+    for old, new in re.findall(
+        r"^RewriteRule +\^([a-z0-9-]+\\\.html)\$ +(\S+) +\[[^\n]*R=30[12]",
+        config, re.M,
+    ):
+        redirects[old.replace(r"\.", ".")] = "index.html" if new == ORIGIN + "/" else new.lstrip("/")
+    for old, new in re.findall(r'^Redirect +30[12] +"(/[^"]+)" +(\S+)', config, re.M):
+        redirects[old.lstrip("/")] = new.lstrip("/")
+    for page in ROOT.glob("*.html"):
+        match = re.search(
+            r'<meta http-equiv="refresh" content="0; url=(?:' + re.escape(ORIGIN)
+            + r')?(/(?:[a-z0-9-]+\.html)?)">',
+            page.read_text(encoding="utf-8"), re.I,
+        )
+        if match:
+            target = match[1].lstrip("/") or "index.html"
+            if redirects.get(page.name, target) != target:
+                raise ValueError(f"{page.name}: Apache rule and HTML redirect disagree")
+            redirects[page.name] = target
+    return redirects
+
+
 def canonical_url(page: Path) -> str:
     return f"{ORIGIN}/" if page.name == "index.html" else f"{ORIGIN}/{page.name}"
 
@@ -183,10 +208,14 @@ def main() -> int:
         if unknown:
             arg_parser.error("Unknown pages: " + ", ".join(sorted(unknown)))
         pages = [page for page in pages if page.name in args.pages]
+    redirect_sources = redirect_targets().keys() - {"index.html"}
+    indexable = []
     stale: list[str] = []
     broken: list[str] = []
 
     for page in pages:
+        if page.name in redirect_sources:
+            continue
         source = page.read_text(encoding="utf-8")
         parser = PageParser()
         parser.feed(source)
@@ -194,14 +223,18 @@ def main() -> int:
             target = local_html_target(raw)
             if target and target not in page_names:
                 broken.append(f"{page.name}: {raw}")
+        if "noindex" not in parser.robots:
+            indexable.append(page)
         update(page, set_canonical(source, canonical_url(page), page), args.check, stale)
 
-    sitemap = generated_sitemap(pages)
+    sitemap = generated_sitemap(indexable)
     if args.pages:
         # Add or refresh selected pages while preserving unrelated entries.
         existing = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         entries = {re.search(r"<loc>(.*?)</loc>", block).group(1): block
                    for block in re.findall(r"  <url>.*?</url>", existing, re.S)}
+        for page in pages:
+            entries.pop(canonical_url(page), None)
         for block in re.findall(r"  <url>.*?</url>", sitemap, re.S):
             url = re.search(r"<loc>(.*?)</loc>", block).group(1)
             entries[url] = block
@@ -219,7 +252,7 @@ def main() -> int:
         print("Run: python3 scripts/generate_seo.py", file=sys.stderr)
         return 1
     action = "Checked" if args.check else "Generated"
-    print(f"{action} canonicals and sitemap metadata for {len(pages)} pages.")
+    print(f"{action} canonicals and sitemap metadata for {len(indexable)} indexable pages.")
     return 0
 
 

@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 import re
 
-from generate_seo import ORIGIN, ROOT
+from generate_seo import ROOT, redirect_targets
 
 
 def main() -> None:
@@ -15,26 +15,17 @@ def main() -> None:
 
     template = (ROOT / "industries/index.html").read_text(encoding="utf-8")
     template_target = "/sample-business-plans.html"
-    manifest = Path(__file__).with_name("trailing-slash-pages.txt")
-    for name in manifest.read_text(encoding="utf-8").splitlines():
+    redirects = redirect_targets()
+    for page in sorted(ROOT.glob("*.html")):
+        name = page.name
         if not re.fullmatch(r"[a-z0-9-]+\.html", name):
-            raise ValueError(f"Invalid HTML filename in {manifest.name}: {name}")
+            raise ValueError(f"Invalid HTML filename for a slash redirect: {name}")
 
-        # Use the existing canonical destination to avoid sending a slash URL
-        # through one of the site's legacy redirect pages.
-        page = (ROOT / name).read_text(encoding="utf-8")
-        canonical = re.search(r'<link rel="canonical" href="([^"]+)">', page)
-        if not canonical:
-            raise ValueError(f"Missing canonical in {name}")
-        path = canonical[1].removeprefix(ORIGIN)
-        if path == "/":
-            target = ROOT / "index.html"
-        elif re.fullmatch(r"/[a-z0-9-]+\.html", path):
-            target = ROOT / path[1:]
-        else:
-            raise ValueError(f"Invalid canonical in {name}: {canonical[1]}")
-        if not target.is_file():
-            raise ValueError(f"Canonical target for {name} is missing: {path}")
+        # Point slash URLs for aliases directly at their final destinations.
+        target = redirects.get(name, name)
+        if not (ROOT / target).is_file() or (target != "index.html" and target in redirects):
+            raise ValueError(f"Slash redirect for {name} must target a live page: {target}")
+        path = "/" if target == "index.html" else f"/{target}"
 
         # S3 can hold both the file key and this index key. A checkout cannot
         # have a file and a directory of the same name, so stage separately.
