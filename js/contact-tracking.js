@@ -78,10 +78,23 @@
         }
         if (destination.includes('contact') ||
             /(^|\.)setmore\.com$/.test(link.hostname) ||
-            destination.startsWith('https://calendly.com/atul_jagga/business-plan-free-consult')) {
+            (link.hostname === 'calendly.com' &&
+                /^\/atul_jagga\/(15min|business-plan-free-consult)\/?$/.test(link.pathname))) {
             track('book_consult_click', { link_url: href });
         }
     }, true);
+
+    // Credential strips already identify the core commercial landing pages.
+    // Include service clusters and contact entry points that use other templates.
+    const path = window.location.pathname;
+    const commercial = document.querySelector('.credential-strip, [data-call-block]') ||
+        /^\/(industries|locations|fr|es)(\/|$)/.test(path) ||
+        /^\/(contact|project-brief|locations|business-plan-writers-near-me|industry-business-plans|funding-solutions)\.html$/.test(path) ||
+        /^\/(?!blog-)[^/]+-(business-plans?|business-plan-writers|financial-projections|loans|franchises|investors|pitch-decks)\.html$/.test(path);
+    if (commercial) {
+        document.body.dataset.commercialCallActions = '';
+        import('/js/mobile-call-bar.js');
+    }
 
     const startedForms = new WeakSet();
     document.addEventListener('focusin', function (event) {

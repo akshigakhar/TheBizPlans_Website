@@ -59,6 +59,11 @@ td, th { padding: .85rem 1rem !important; vertical-align: top; }
 .accordion-item + .accordion-item, .faq-item + .faq-item { margin-top: .75rem; }
 img { max-width: 100%; height: auto; }
 
+/* Keep wider Bootstrap row gutters inside full-width tablet containers. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .row.g-5 { --bs-gutter-x: 1.5rem; }
+}
+
 @media (max-width: 767.98px) {
   body { font-size: 16px; }
   body > section:not(.hero-section):not(.site-footer), main > section { padding-block: 3rem !important; }
