@@ -45,7 +45,6 @@ PROOF_PRICES = {
     "index.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
     "business-plan-writing-services.html": f"{PLAN_PRICE}.",
     "services.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
-    "pricing.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
     "financial-modeling.html": f"{MODEL_PRICE}.",
     "immigration-business-plans.html": f"{PLAN_PRICE}.",
     "bank-loan-business-plans.html": "Bank-loan business plan: $3,500 CAD.",
@@ -74,7 +73,7 @@ def credential_strip(*, immigration=False, price=None):
     if immigration:
         credentials += " · CICC licence R711106"
     if price:
-        credentials += f'<br><span class="proof-price">{price}</span>'
+        credentials += f'<br><span class="proof-price"><a href="/pricing.html#service-prices">{price}</a></span>'
     return f'<p class="credential-strip" style="font-size: .875em">{credentials}</p>'
 
 
