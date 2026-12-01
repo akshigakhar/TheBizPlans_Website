@@ -36,6 +36,16 @@
         });
     }
 
+    // Run before the contact form's submit handler reads its FormData.
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (!form.matches('form[data-lead-service]')) return;
+
+        const sender = form.elements.namedItem('name')?.value.trim();
+        const subject = `New Lead — ${form.dataset.leadService}`;
+        form.elements.namedItem('subject').value = sender ? `${subject} — ${sender}` : subject;
+    }, true);
+
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const submitButton = contactForm.querySelector('[type="submit"]');
