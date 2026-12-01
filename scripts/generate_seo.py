@@ -113,13 +113,14 @@ def last_modified(page: Path) -> str:
                 raise ValueError(f"{page.name}: inconsistent editorial modification dates")
             return dates[0]
     # Git still prints commit headers for ignored changes. A numstat row
-    # identifies commits that changed more than the shared footer link.
-    footer_link = (
+    # identifies commits that changed more than shared footer navigation.
+    footer_links = (
         r'^[[:space:]]*<li><a href="(services|/business-plan-writing-services)\.html">'
         r'Business Plan Writing Services</a></li>[[:space:]]*$'
+        r'|^[[:space:]]*<li><a href="partners\.html">Referral Partners</a></li>[[:space:]]*$'
     )
     result = subprocess.run(
-        ["git", "log", "--format=%cs", "--numstat", "-I", footer_link, "--", page.name],
+        ["git", "log", "--format=%cs", "--numstat", "-I", footer_links, "--", page.name],
         cwd=ROOT,
         check=True,
         capture_output=True,
