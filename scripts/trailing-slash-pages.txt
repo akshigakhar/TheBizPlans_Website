@@ -175,6 +175,7 @@ pricing.html
 private-lender-alternative-financing.html
 project-brief.html
 quebec-city-business-plan-writers.html
+rcic-business-plan-writer.html
 real-estate-business-plan.html
 recruiting-business-plans.html
 regina-business-plan-writers.html
