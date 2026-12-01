@@ -38,8 +38,7 @@ recruiting-business-plans.html sba-business-plan.html services.html strategic-bu
 telecom-business-plans.html us-business-plans.html
 """.split())
 
-# Published package fees from pricing.html. The review service quotes after
-# scope review, and the advisory pages have no published service-specific fee.
+# Published package fees from pricing.html. The review service quotes after scope review.
 PLAN_PRICE = "$4,000 CAD + tax for a complete business plan with financials"
 MODEL_PRICE = "$2,500 CAD + tax for a standalone financial model"
 PROOF_PRICES = {
@@ -49,14 +48,14 @@ PROOF_PRICES = {
     "pricing.html": f"{PLAN_PRICE}. {MODEL_PRICE}.",
     "financial-modeling.html": f"{MODEL_PRICE}.",
     "immigration-business-plans.html": f"{PLAN_PRICE}.",
-    "bank-loan-business-plans.html": f"{PLAN_PRICE}.",
-    "canada-small-business-financing-program.html": f"{PLAN_PRICE}.",
+    "bank-loan-business-plans.html": "Bank-loan business plan: $3,500 CAD.",
+    "canada-small-business-financing-program.html": "CSBFP business plan: $3,500 CAD.",
     "investor-business-plan.html": f"{PLAN_PRICE}.",
     "franchise-business-plans.html": f"{PLAN_PRICE}.",
     "e2-visa-business-plan.html": f"{PLAN_PRICE}.",
     "eb5-business-plan-service.html": f"Standard package: {PLAN_PRICE}.",
     "startup-visa-business-plan.html": f"Standard package: {PLAN_PRICE}.",
-    "feasibility-study-services.html": f"Related service: {MODEL_PRICE}.",
+    "feasibility-study-services.html": "Feasibility study: $2,000 CAD.",
     "fractional-cfo-services.html": f"Related service: {MODEL_PRICE}.",
     "business-plan-review.html": "Business plan review: quoted after scope review.",
 }
