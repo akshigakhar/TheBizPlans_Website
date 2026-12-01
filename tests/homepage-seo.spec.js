@@ -2,12 +2,12 @@ const { test, expect } = require('@playwright/test');
 
 test('homepage preserves primary SEO signals and valid structured data', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Business Plan Writers in Canada | The Biz Plans');
+  await expect(page).toHaveTitle('Business Plan Writers in Toronto | The Biz Plans');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Professional Business Plan Writers in Canada');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thebizplans.com/');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Toronto-based business plan writing services for bank financing, investors and immigration. Book a free 15-minute consultation.');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Toronto business plan writers serving Canada. Founder Atul Jagga, CPA (Ontario) and RCIC-IRB, leads the work. Complete plans start at $4,000 CAD + tax.');
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -27,6 +27,11 @@ test('commercial journey and homepage links work at desktop, tablet and mobile w
     await expect(page.locator('#hero')).toBeVisible();
     await expect(page.locator('#our-services')).toBeVisible();
     await expect(page.locator('#our-services h3')).toHaveCount(4);
+    const writingServices = page.locator('#our-services').getByRole('link', {
+      name: 'Explore Business Plan Writing Services in Canada'
+    });
+    await expect(writingServices).toBeVisible();
+    await expect(writingServices).toHaveAttribute('href', '/business-plan-writing-services.html');
     await expect(page.locator('body')).not.toHaveCSS('overflow-x', 'scroll');
   }
 
