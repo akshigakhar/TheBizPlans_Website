@@ -2,11 +2,14 @@
   "name": "thebizplans-website",
   "private": true,
   "scripts": {
-    "build": "npm run build:generator",
+    "build": "npm ci --include=dev && npm run build:generator && npm run build:static",
     "test:smoke": "playwright test",
-    "build:generator": "npm --prefix ai-generator install && npm --prefix ai-generator run build:bundle"
+    "build:generator": "npm --prefix ai-generator install && npm --prefix ai-generator run build:bundle",
+    "build:static": "node scripts/minify-static.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.54.1"
+    "@playwright/test": "1.54.1",
+    "esbuild": "0.27.7",
+    "parse5": "7.3.0"
   }
 }

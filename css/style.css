@@ -280,7 +280,7 @@ h6,
 
 .hero-section {
   position: relative;
-  background: url("../img/hero-bizplans.png") center center/cover no-repeat;
+  background: url("../img/business-plan-consulting-strategy-session.webp") center center/cover no-repeat;
   min-height: 90vh;
   display: flex;
   align-items: center;
@@ -412,7 +412,7 @@ body > section:not(.hero-section):not(:first-of-type) {
 /*** Hero Header ***/
 .hero-header {
     margin-top: -75px;
-    background: url(../img/hero-bizplans.png) center center no-repeat;
+    background: url(../img/business-plan-consulting-strategy-session.webp) center center no-repeat;
     background-size: cover;
 
 }
@@ -455,7 +455,7 @@ body > section:not(.hero-section):not(:first-of-type) {
     height: 100%;
     top: 0;
     left: 0;
-    background: url(../img/what-sets-us-apart.jpg) top left no-repeat;
+    background: url(../img/business-plan-consulting-difference.webp) top left no-repeat;
     background-size: contain;
 }
 
@@ -528,14 +528,14 @@ body > section:not(.hero-section):not(:first-of-type) {
 
 /*** Feature ***/
 .feature {
-    background: url(../img/hero-bizplans.png) center center no-repeat;
+    background: url(../img/business-plan-consulting-strategy-session.webp) center center no-repeat;
     background-size: cover;
 }
 
 
 /*** Newsletter ***/
 .newsletter {
-    background: url(../img/hero-bizplans.png) center center no-repeat;
+    background: url(../img/business-plan-consulting-strategy-session.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -704,7 +704,7 @@ body > section:not(.hero-section):not(:first-of-type) {
 
 /*** Footer ***/
 .footer {
-    background: url(../img/hero-bizplans.png) center center no-repeat;
+    background: url(../img/business-plan-consulting-strategy-session.webp) center center no-repeat;
     background-size: contain;
 }
 
