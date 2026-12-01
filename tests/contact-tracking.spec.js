@@ -34,11 +34,14 @@ for (const { path, selector, text, mobile } of [
     { path: '/', selector: '#footer ' + phone, text: '+1-647-896-8362' },
     { path: '/business-plan-writing-services.html', selector: '.navbar-phone', text: '+1-647-896-8362' },
     { path: '/contact.html', selector: '.contact-option[href^="tel:"] small', text: 'Call Us\n+1 (647) 896-8362' },
-    { path: '/blog-sample-us-sba-loan-business-plan.html', selector: '.mobile-consult-bar__call', text: 'Call +1-647-896-8362', mobile: true }
+    { path: '/blog-sample-us-sba-loan-business-plan.html', selector: '.mobile-consult-bar__call', text: 'Call +1-647-896-8362', mobile: true },
+    { path: '/pricing.html', selector: '[data-call-block] ' + phone + ' >> nth=0', text: 'Call +1-647-896-8362' },
+    { path: '/daycare-business-plans.html', selector: '.mobile-call-bar ' + phone, text: 'Call', mobile: true }
 ]) {
     test(`tracks one debug phone click on ${path}`, async ({ page }) => {
         if (mobile) await page.setViewportSize({ width: 390, height: 844 });
         await page.goto(path);
+        if (mobile) await page.evaluate(() => window.scrollTo(0, 400));
         await expectCall(page, page.locator(selector), path, text);
     });
 }
