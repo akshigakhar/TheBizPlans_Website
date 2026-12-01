@@ -12,8 +12,9 @@ import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
-HOST = "https://thebizplans.com"
+from generate_seo import ORIGIN, ROOT, redirect_targets
+
+HOST = ORIGIN
 MAX_IMAGE_BYTES = 4_000_000
 RETIRED_EXTERNAL_URL_PREFIXES = {
     "https://dallascityhall.com/departments/sbc/",
@@ -110,17 +111,6 @@ def schema_nodes(value: object):
             yield from schema_nodes(child)
 
 
-def parse_redirects() -> dict[str, str]:
-    redirects: dict[str, str] = {}
-    source = (ROOT / ".htaccess").read_text(encoding="utf-8")
-    for old, new in re.findall(r"RewriteRule\s+\^([^$]+)\$\s+(\S+)\s+\[[^]]*R=30[12][^]]*]", source):
-        if "(.*)" not in old:
-            redirects[old.replace("\\.", ".")] = new.lstrip("/")
-    for old, new in re.findall(r'Redirect\s+30[12]\s+"?([^"\s]+(?: [^"\s]+)*)"?\s+(\S+)', source):
-        redirects[old.lstrip("/")] = new.lstrip("/")
-    return redirects
-
-
 def write_report(path: Path, pages: list[Path], links: list[tuple[str, str]], findings: dict[str, list[str]]) -> None:
     lines = ["# Site audit report", "", f"Audited **{len(pages)} HTML URLs** and **{len(links)} internal link occurrences**.", ""]
     lines += ["## All URLs", ""] + [f"- {HOST + ('/' if p.name == 'index.html' else '/' + p.name)}" for p in pages]
@@ -137,7 +127,7 @@ args_parser.add_argument("--report", type=Path, help="write a Markdown inventory
 args = args_parser.parse_args()
 errors: list[str] = []
 current_page = ""
-redirects = parse_redirects()
+redirects = redirect_targets()
 # The index.html rule redirects only the explicit duplicate filename. The same
 # file still backs `/`, so repository targets normalized to index.html (such as
 # `/` and the sitemap homepage URL) remain canonical rather than redirecting.
@@ -185,12 +175,12 @@ for page in pages:
     expected = HOST + ("/" if page.name == "index.html" else "/" + page.name)
     if parser.canonicals != [expected]:
         errors.append(f"{page.name}: canonical must be {expected}")
-    else:
-        canonical_urls.add(expected)
     # Utility pages intentionally excluded from search results are outside the
     # rest of the indexable-page on-page SEO contract.
     if "noindex" in parser.robots:
         continue
+    if parser.canonicals == [expected]:
+        canonical_urls.add(expected)
     header = re.search(r'<div class="container-fluid sticky-top(?: global-header)?">.*?</nav>\s*</div>\s*</div>', source, re.S)
     footer = re.search(r"<footer\b.*?</footer>", source, re.S)
     if not header or not footer:
@@ -307,9 +297,11 @@ for item in orphans:
 
 redirect_chains: list[str] = []
 for source, target in redirects.items():
+    if source == "index.html":
+        continue
     visited = {source}
     route = [source, target]
-    while target in redirects:
+    while target in redirect_sources:
         if target in visited:
             route.append("CYCLE")
             break
