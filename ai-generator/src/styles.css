@@ -108,3 +108,19 @@ html,body,#root,.app,main{max-width:100%;overflow-x:hidden}.financial-input-page
 
 /* Bootstrap captions sit on the generator page background. */
 .business-plan-generator-tool ~ section caption{color:#68717a}
+
+#business-plan-generator-app .export-gate {
+  position: fixed;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+}
+#business-plan-generator-app .export-gate:not([open]) { display: none; }
+#business-plan-generator-app .export-gate::backdrop { background: #17263a99; }
+#business-plan-generator-app .export-gate form { display: grid; gap: 12px; }
+#business-plan-generator-app .export-gate input[hidden] { display: none; }
+#business-plan-generator-app .export-gate p { margin: 0; }
+#business-plan-generator-app .export-gate [role="alert"] { color: #a12626; }
+#business-plan-generator-app .export-gate-actions { display: flex; flex-wrap: wrap; gap: 10px; }

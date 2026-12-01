@@ -73,10 +73,7 @@ test('business plan generator uses webpage structured data without unsupported r
         '@type': 'WebPage',
         name: 'Free AI Business Plan Generator | The Biz Plans'
     });
-    expect(nodes.find((node) => node['@type'] === 'SoftwareApplication')).toMatchObject({
-        name: 'TheBizPlanAI', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: 0, priceCurrency: 'CAD' }
-    });
+    expect(nodes.some((node) => node['@type'] === 'SoftwareApplication')).toBe(false);
     expect(nodes.find((node) => node['@type'] === 'FAQPage').mainEntity).toHaveLength(6);
     expect(nodes.find((node) => node['@type'] === 'Person').name).toBe('Atul Jagga');
     expect(nodes.some((node) => node.aggregateRating || node.review)).toBe(false);
