@@ -7,7 +7,8 @@ test('contact form posts every required lead field directly to Web3Forms', async
     await expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
     await expect(form).toHaveAttribute('method', 'post');
     await expect(form.locator('[name="access_key"]')).toHaveValue('df77cdd7-6ba9-470c-bc93-726ca8d2bca2');
-    await expect(form.locator('[name="subject"]')).toHaveValue('New website enquiry from The Biz Plans');
+    await expect(form.locator('[name="subject"]')).toHaveValue('New Lead — Contact');
+    await expect(form.locator('[name="from_name"]')).toHaveValue('The Biz Plans Website — Contact');
 
     for (const field of ['name', 'email', 'phone', 'message']) {
         await expect(page.locator(`[name="${field}"]`)).toHaveAttribute('required', '');
@@ -39,7 +40,7 @@ for (const source of ['Referral', '']) {
         });
         await page.goto('/contact.html');
 
-        await page.locator('[name="name"]').fill('Test User');
+        await page.locator('[name="name"]').fill(source ? '  Test User  ' : '   ');
         await page.locator('[name="email"]').fill('test@example.com');
         await page.locator('[name="phone"]').fill('555-0100');
         await page.locator('[name="message"]').fill('Test message');
@@ -69,6 +70,9 @@ for (const source of ['Referral', '']) {
         await expect(purpose).toHaveValue('');
         await expect(sourceField).toHaveValue('');
         expect(submissions).toHaveLength(1);
+        const subject = source ? 'New Lead — Contact — Test User' : 'New Lead — Contact';
+        expect(submissions[0]).toContain(`name="subject"\r\n\r\n${subject}\r\n`);
+        expect(submissions[0]).toContain('name="from_name"\r\n\r\nThe Biz Plans Website — Contact\r\n');
         expect(submissions[0]).toContain('name="purpose"\r\n\r\nPitch deck\r\n');
         expect(submissions[0]).toContain(`name="source"\r\n\r\n${source}\r\n`);
         const events = await page.evaluate(() => window.dataLayer

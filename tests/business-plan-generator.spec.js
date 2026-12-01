@@ -72,6 +72,8 @@ test('generator gates exports only and reports successful downloads without cont
     const body = route.request().postData();
     expect(body).toContain('test@example.com');
     expect(body).toContain('Free business plan generator');
+    expect(body).toContain('name="subject"\r\n\r\nNew Lead — Generator Plan Download — Test Visitor\r\n');
+    expect(body).toContain('name="from_name"\r\n\r\nThe Biz Plans Website — Generator Plan Download\r\n');
     expect(body).not.toContain('Private draft text');
     attempts += 1;
     await route.fulfill({
@@ -90,7 +92,8 @@ test('generator gates exports only and reports successful downloads without cont
   await page.getByRole('button', { name: /Projection Preview/ }).click();
   await page.getByRole('button', { name: 'Continue to Review' }).click();
   await expect(page.getByText('Private draft text')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Book a free 15-min call' })).toBeVisible();
+  const generator = page.getByRole('region', { name: 'AI business plan generator' });
+  await expect(generator.getByRole('link', { name: 'Book a free 15-min call' })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue to Download' }).click();
   const pdf = page.getByRole('button', { name: 'Download Business Plan PDF' });
