@@ -16,6 +16,7 @@ test('blog article links have descriptive anchor text', async ({ page }) => {
 test('service cards have descriptive anchor text', async ({ page }) => {
     await page.goto('/services.html');
 
-    await expect(page.getByRole('link', { name: 'Explore financial modeling and valuation' })).toHaveAttribute('href', 'financial-modeling.html');
-    await expect(page.getByRole('link', { name: 'Explore marketing and growth strategy' })).toHaveAttribute('href', 'marketing-growth-strategy.html');
+    const advisory = page.getByRole('region', { name: 'Advisory' });
+    await expect(advisory.getByRole('link', { name: 'Standalone financial modelling' })).toHaveAttribute('href', '/financial-modeling.html');
+    await expect(advisory.getByRole('link', { name: 'Marketing and growth strategy' })).toHaveAttribute('href', '/marketing-growth-strategy.html');
 });
