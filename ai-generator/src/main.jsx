@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Check, ChevronDown, CircleDollarSign, Copy, Download, FileChartColumn, FileSpreadsheet, FileText, PencilLine, Plus, Table2, Trash2, Users, X } from 'lucide-react';
 import { annualize, financialAnalysis, loanSchedule, projectFinancials } from './finance.js';
@@ -10,6 +10,7 @@ import { calculateFinancialAssumptionsHash } from './financial-review.ts';
 import { calculateLoanProjection, normalizeLoan, validateLoan, LOAN_TYPES } from './loans.ts';
 import { incomeStatementDetailRows } from './financial-statement-labels.js';
 import { downloadBusinessPlanPdf, downloadFinancialWorkbook } from './lib/free-exports.ts';
+import ExportGate from './export-gate.jsx';
 import './styles.css';
 
 const projectionMonthLabel=(timeline,index)=>timeline.mode==='calendar'?new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric'}).format(new Date(Number(timeline.startYear),Number(timeline.startMonth)-1+index,1)):`Month ${index+1}`;
@@ -29,28 +30,60 @@ const PLAN_SECTIONS=[
  ['implementation','Implementation Plan','List the major milestones, owners, target dates and measures of progress.'],
  ['funding','Funding Requirement','State the amount and type of funding requested, planned use of funds and expected business impact.']
 ];
+const PLAN_TYPES = {
+ 'Internal planning': 'internal_planning',
+ 'Bank or lender': 'bank_or_lender',
+ 'Investor funding': 'investor_funding',
+ 'Grant application': 'grant_application',
+ 'Partner communication': 'partner_communication',
+};
+
+function planType(purpose) {
+ return Object.hasOwn(PLAN_TYPES, purpose) ? PLAN_TYPES[purpose] : 'other';
+}
+
+function trackGenerator(event, purpose, details = {}) {
+ // contact-tracking.js initializes the site's GA4 tag and dataLayer.
+ window.gtag?.('event', event, {
+  send_to: 'G-SM08Q6RPKW',
+  page_path: window.location.pathname,
+  plan_type: planType(purpose),
+  ...details,
+ });
+}
+
 const defaults={businessName:'',ownerName:'',industry:'',location:'',businessStage:'New Business',startYear:String(new Date().getFullYear()),purpose:'Internal planning',description:'',currency:'USD',sections:Object.fromEntries(PLAN_SECTIONS.map(([key])=>[key,{content:'',included:true}]))};
 function loadDraft(){try{return {...defaults,...JSON.parse(localStorage.getItem('free-business-plan-draft')||'{}')}}catch{return defaults}}
 function App(){
  const [view,setView]=useState('landing'); const [form,setForm]=useState(loadDraft); const [financialReview,setFinancialReview]=useState(null); const [toast,setToast]=useState('');
  const update=(key,value)=>setForm(x=>({...x,[key]:value})); const updateFinancialDraft=useCallback(value=>setForm(x=>({...x,financialDraft:value})),[]);
  useEffect(()=>{try{localStorage.setItem('free-business-plan-draft',JSON.stringify(form))}catch{}},[form]);
- const go=v=>{setView(v);window.scrollTo(0,0)}; const notify=m=>{setToast(m);setTimeout(()=>setToast(''),2200)};
- if(view==='landing')return <Landing onStart={()=>go('info')}/>;
+ const completed = useRef(false);
+ const [exportUnlocked, setExportUnlocked] = useState(false);
+ const go = next => {
+  if ((next === 'review' || next === 'download') && financialReview?.projection && !completed.current) {
+   completed.current = true;
+   trackGenerator('generator_complete', form.purpose);
+  }
+  setView(next);
+  window.scrollTo(0, 0);
+ }; const notify=m=>{setToast(m);setTimeout(()=>setToast(''),2200)};
+ if(view==='landing')return <Landing onStart={() => { trackGenerator('generator_start', form.purpose); go('info'); }}/>;
  return <div className="free-app"><header className="free-header"><Brand/><span>Free · no signup required</span></header><Flow view={view} go={go}/><main className="free-main">
   {view==='info'&&<BusinessInfo form={form} update={update} next={()=>go('plan')}/>}
   {view==='plan'&&<PlanEditor form={form} update={update} next={()=>go('financials')}/>}
   {view==='financials'&&<Financials setView={go} currency={form.currency} onCurrencyChange={v=>update('currency',v)} initialDraft={form.financialDraft} onDraftChange={updateFinancialDraft} onReviewChange={setFinancialReview}/>}
   {view==='review'&&<PlanReview form={form} review={financialReview} go={go}/>}
-  {view==='download'&&<DownloadPage form={form} review={financialReview} back={()=>go('review')} notify={notify}/>}
+  {view==='download'&&<DownloadPage form={form} review={financialReview} back={()=>go('review')} notify={notify} unlocked={exportUnlocked} unlock={() => setExportUnlocked(true)}/>}
  </main>{toast&&<div className="toast"><Check size={18}/>{toast}</div>}</div>
 }
 function Brand(){return <div className="public-brand"><div className="logo"><FileChartColumn/></div><div>Business Plan <b>Builder</b></div></div>}
-function ConsultCTA() {
+function ConsultCTA({ review = false }) {
  return <section className="conversion-card mx-auto mt-4 mb-0" aria-label="Professional business plan writing">
-  <h2 className="h4">Want this done for you?</h2>
-  <p>Atul Jagga, CPA &amp; RCIC-IRB, and the team write lender- and immigration-ready plans with full financial models.</p>
+  <h2 className="h4">{review ? 'Want a CPA to review this plan?' : 'Want this done for you?'}</h2>
+  {!review && <p>Atul Jagga, CPA &amp; RCIC-IRB, and the team write lender- and immigration-ready plans with full financial models.</p>}
   <div className="d-flex flex-wrap gap-2">
+   {review && <a className="btn btn-primary rounded-pill" href="https://calendly.com/atul_jagga/business-plan-free-consult" target="_blank" rel="noopener">Book a free 15-min call</a>}
    <a className="btn btn-primary rounded-pill" href="/business-plan-writing-services.html">See business plan writing services</a>
    <a className="btn btn-outline-primary rounded-pill" href="tel:+16478968362">Call +1-647-896-8362</a>
    <a className="btn btn-outline-primary rounded-pill" href="/pricing.html">See pricing</a>
@@ -60,7 +93,7 @@ function ConsultCTA() {
 function Landing({onStart}) {
  return <div className="landing free-landing">
   <section className="hero">
-   <div className="hero-copy"><span className="hero-pill">100% FREE BUSINESS PLANNING TOOL</span><h1>Free Business Plan Generator</h1><p>Write a structured business plan draft with guided prompts and calculate financial projections from your assumptions. No signup required.</p><div className="hero-actions"><button className="primary hero-cta" onClick={onStart}>Build My Business Plan <ArrowRight/></button><span>No email · No payment · Your work stays in your browser</span></div><div className="hero-trust"><span><Check/>100% Free</span><span><Check/>Calculated Financial Projections</span><span><Check/>Plan PDF & Financial Workbook</span></div></div>
+   <div className="hero-copy"><span className="hero-pill">100% FREE BUSINESS PLANNING TOOL</span><h1>Free Business Plan Generator</h1><p>Write a structured business plan draft with guided prompts and calculate financial projections from your assumptions. No signup required.</p><div className="hero-actions"><button className="primary hero-cta" onClick={onStart}>Build My Business Plan <ArrowRight/></button><span>No payment · Your draft stays in your browser</span></div><div className="hero-trust"><span><Check/>100% Free</span><span><Check/>Calculated Financial Projections</span><span><Check/>Plan PDF & Financial Workbook</span></div></div>
    <div className="plan-preview"><div className="preview-top"><FileChartColumn/><span>YOUR BUSINESS PLAN</span></div><h2>Your business, clearly planned.</h2><p>BUSINESS PLAN DRAFT</p><div className="preview-rule"/><div className="preview-content"><span>WHAT YOU GET</span><h3>A structured draft you can edit.</h3>{['12 guided plan sections','36-month forecast from your inputs','Business plan PDF and Excel workbook'].map(x=><p key={x}><Check size={16}/> {x}</p>)}</div></div>
   </section>
   <section className="included"><div className="section-heading"><span className="eyebrow">SIMPLE FIVE-STEP PROCESS</span><h2>From idea to draft and downloads</h2></div><div className="benefit-grid">{NAV.map(([,x],i)=><article className="card" key={x}><b>{i+1}</b><h3>{x}</h3><p>{['Add a few reusable business details.','Write or paste your content with practical guidance.','Enter assumptions and preview calculated projections.','Review your draft and projections before downloading.','Download your business plan PDF and Excel financial workbook.'][i]}</p></article>)}</div><ConsultCTA/></section>
@@ -92,7 +125,29 @@ function Financials({setView,currency,onCurrencyChange,initialDraft,onDraftChang
   const [startup,setStartup]=useState(()=>{const saved=initialDraft?.startup||{};const {initialCashBalance,workingCapital:legacyWorkingCapital,...current}=saved;return {businessPurchase:0,equipment:12000,furniture:3500,renovations:0,leaseholdImprovements:0,inventory:0,deposits:4000,website:2500,software:1200,legalFees:1800,accountingFees:1200,marketing:4500,licensing:600,insurance:1800,vehicle:0,otherCosts:0,...current,initialCashReserve:Number(saved.initialCashReserve??legacyWorkingCapital??0)};});
   const [funding,setFunding]=useState(()=>{const saved=initialDraft?.funding||{};const legacyOwnerInvestment=initialDraft?.startup?.initialCashBalance??initialDraft?.workingCapital?.openingCashInvestment??initialDraft?.openingCashInvestment??initialDraft?.initialCashBalance??0;return {ownerInvestment:Number(Object.hasOwn(saved,'ownerInvestment')?saved.ownerInvestment:legacyOwnerInvestment)+Number(saved.investorContribution||0),grantGovernmentFunding:Number(saved.grantGovernmentFunding??saved.grantOrOtherFunding??0)+Number(saved.otherFunding||0)};});
   const [expenses,setExpenses]=useState(()=>{
-    const defaults=[
+    const PLAN_TYPES = {
+ 'Internal planning': 'internal_planning',
+ 'Bank or lender': 'bank_or_lender',
+ 'Investor funding': 'investor_funding',
+ 'Grant application': 'grant_application',
+ 'Partner communication': 'partner_communication',
+};
+
+function planType(purpose) {
+ return Object.hasOwn(PLAN_TYPES, purpose) ? PLAN_TYPES[purpose] : 'other';
+}
+
+function trackGenerator(event, purpose, details = {}) {
+ // contact-tracking.js initializes the site's GA4 tag and dataLayer.
+ window.gtag?.('event', event, {
+  send_to: 'G-SM08Q6RPKW',
+  page_path: window.location.pathname,
+  plan_type: planType(purpose),
+  ...details,
+ });
+}
+
+const defaults=[
       {id:'rent',name:'Rent',category:'premises',amount:2400,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:3,notes:''},
       {id:'software',name:'Software subscriptions',category:'software_and_technology',amount:650,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:0,notes:''},
       {id:'marketing',name:'Marketing',category:'marketing',amount:1200,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:0,notes:''}
@@ -353,10 +408,70 @@ function PlanReview({form,review,go}){
   {showOverview&&<section className="review-gallery-group"><h2>Business Plan</h2><div className="section-preview-grid">{visibleSections.map(([key,title],index)=>{const content=excerpt(form.sections?.[key]?.content),words=content?content.split(/\s+/).length:0;return <article className="section-preview-card" key={key}><header><span>{String(index+1).padStart(2,'0')}</span><h3>{title}</h3><button onClick={()=>go('plan')}>Edit</button></header><div className={'section-preview-copy'+(!content?' empty-section-copy':'')}>{content?<p>{content}</p>:<p>This section is ready for your content.</p>}</div><footer><span>{words} words</span><span>Page {firstPlanPage+index}</span></footer></article>})}</div></section>}
   {showFinancials&&<section className="review-gallery-group financial-projections-group"><h2>Financial Projections</h2><section className="paper review-financials"><div className="review-heading"><div><span className="eyebrow">FINANCIAL PROJECTIONS · PAGE {financialPage}</span><h2>Three-year financial overview</h2><p>Calculated from your revenue, expense, payroll, funding and financing assumptions.</p></div><button className="secondary" onClick={()=>go('financials')}>Edit financials</button></div>{years.length?<ResultsTable periods={years} monthlyView={false}/>:<p>Open Financial Projections to calculate your forecast.</p>}</section>{years.length&&<div className="review-statement-pages"><FinancialStatementsView projection={review.projection}/></div>}</section>}
   <div className="page-actions"><button className="secondary" onClick={()=>go('financials')}><ArrowLeft/> Back to Financials</button><button className="primary" onClick={()=>go('download')}>Continue to Download <ArrowRight/></button></div>
-  <ConsultCTA/>
+  <ConsultCTA review/>
  </div>
 }
-function DownloadPage({form,review,back,notify}){const valid=Boolean(review?.projection);const [generating,setGenerating]=useState('');const run=async(type,fn)=>{if(!valid){notify('Review your financial projections first');return}if(generating)return;setGenerating(type);try{await Promise.resolve().then(()=>fn(form,review));notify(type==='pdf'?'Business plan PDF downloaded':'Financial workbook downloaded')}catch(error){console.error(`Unable to generate ${type} export`,error);notify(type==='pdf'?'Unable to generate the PDF. Please try again.':'Unable to generate the Excel file. Please try again.')}finally{setGenerating('')}};return <div className="page download-page"><PageHead eyebrow="STEP 5 OF 5" title="Your business plan is ready" copy="Download both files immediately. No signup, email address or payment is required."/><div className="download-grid"><article className="card download-card"><div className="download-icon pdf"><FileText/></div><h2>Download Business Plan PDF</h2><p>A polished business document with cover page, table of contents, completed narrative sections, financial projections and page numbers.</p><button className="primary" disabled={Boolean(generating)} onClick={()=>run('pdf',downloadBusinessPlanPdf)}><Download/> {generating==='pdf'?'Generating…':'Download Business Plan PDF'}</button></article><article className="card download-card"><div className="download-icon excel"><FileSpreadsheet/></div><h2>Download Financial Projections Excel</h2><p>A real .xlsx workbook with assumptions, sources and uses, revenue, payroll, expenses and all three financial statements.</p><button className="primary excel-button" disabled={Boolean(generating)} onClick={()=>run('xlsx',downloadFinancialWorkbook)}><Download/> {generating==='xlsx'?'Generating…':'Download Financial Projections Excel'}</button></article></div><div className="download-assurance"><Check/> 100% free · Files are generated in your browser · Your information is not submitted</div><button className="secondary back-review" onClick={back}><ArrowLeft/> Back to Review</button></div>}
+function DownloadPage({form, review, back, notify, unlocked, unlock}) {
+ const [action, setAction] = useState('pdf');
+ const [emailRequested, setEmailRequested] = useState(false);
+ const dialogRef = useRef(null);
+
+ function download(format) {
+  try {
+   if (format === 'pdf') downloadBusinessPlanPdf(form, review);
+   else downloadFinancialWorkbook(form, review);
+   trackGenerator('generator_download', form.purpose, { file_format: format });
+   notify(format === 'pdf' ? 'Business plan PDF downloaded' : 'Financial workbook downloaded');
+  } catch (error) {
+   console.error('Unable to generate export', error);
+   notify('Unable to generate your file. Please try again.');
+  }
+ }
+
+ function requestExport(format) {
+  if (!review?.projection) {
+   notify('Review your financial projections first');
+   return;
+  }
+  if (unlocked && format !== 'email') {
+   download(format);
+   return;
+  }
+  setAction(format);
+  dialogRef.current.showModal();
+ }
+
+ function submitSuccess() {
+  dialogRef.current.close();
+  unlock();
+  if (action === 'email') setEmailRequested(true);
+  else download(action);
+ }
+
+ return <div className="page download-page">
+  <PageHead eyebrow="STEP 5 OF 5" title="Your business plan is ready" copy="Downloads are free. Enter your contact details to download or request email follow-up."/>
+  <div className="download-grid">
+   <article className="card download-card">
+    <div className="download-icon pdf"><FileText/></div>
+    <h2>Download Business Plan PDF</h2>
+    <p>Includes your narrative and financial projections. Open the downloaded PDF to print your plan.</p>
+    <button className="primary" onClick={() => requestExport('pdf')}><Download/> Download Business Plan PDF</button>
+   </article>
+   <article className="card download-card">
+    <div className="download-icon excel"><FileSpreadsheet/></div>
+    <h2>Download Financial Projections Excel</h2>
+    <p>A real .xlsx workbook with assumptions, sources and uses, revenue, payroll, expenses and all three financial statements.</p>
+    <button className="primary excel-button" onClick={() => requestExport('xlsx')}><Download/> Download Financial Projections Excel</button>
+   </article>
+  </div>
+  <div className="download-assurance"><Check/> Free downloads · Files are generated in your browser</div>
+  <button className="secondary" disabled={emailRequested} onClick={() => requestExport('email')}>Request my plan by email</button>
+  {emailRequested && <p role="status">Email follow-up requested. You can download your files here in the meantime.</p>}
+  <ConsultCTA review/>
+  <button className="secondary back-review" onClick={back}><ArrowLeft/> Back to Review</button>
+  <ExportGate dialogRef={dialogRef} action={action} planType={planType(form.purpose)} onSuccess={submitSuccess}/>
+ </div>;
+}
 const mountNode = document.getElementById('business-plan-generator-app');
 if (mountNode) {
  mountNode.inert = false;
