@@ -54,13 +54,22 @@ def navbar():
     if not m: raise RuntimeError('navbar not found')
     return m.group(1)
 
+def local_business_provider():
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', homepage, re.S):
+        for node in json.loads(block).get("@graph", []):
+            if node.get("@type") == "ProfessionalService":
+                return {key: value for key, value in node.items() if key not in {"@context", "founder", "description"}}
+    raise ValueError("Homepage ProfessionalService schema is missing")
+
+
 def page(city, region, country, area, thesis, sectors, modeling, funds, local):
     slug=city.lower().replace("'",'').replace('.','').replace(' ','-')+'-business-plan-writers.html'
     nationality='Canadian' if country=='Canada' else 'US'
     fund_cards=''.join(f'''<div class="col-lg-4"><article class="border rounded-3 p-4 h-100 shadow-sm"><h3 class="h5">{escape(n)}</h3><p>{escape(d)}</p><a href="{u}" target="_blank" rel="noopener noreferrer">Check current program details <span aria-hidden="true">→</span></a></article></div>''' for n,u,d in funds)
     faq=[(f"What makes a {city} business plan different?",f"We build the plan around {local}, rather than dropping the business into a generic national template."),(f"Can you guarantee a {city} grant?","No. Grants and incentives are competitive, time-limited and eligibility-specific. We identify plausible routes and make the plan evidence-ready, but the program administrator makes every funding decision."),("What financial detail is included?",f"The model connects revenue drivers to staffing, occupancy, direct costs, working capital and funding use. For {city}, we give particular attention to {modeling}.")]
     faq_html=''.join(f'<details class="border rounded-3 p-3 mb-3"><summary class="fw-bold">{escape(q)}</summary><p class="mt-3 mb-0">{escape(a)}</p></details>' for q,a in faq)
-    schema={"@context":"https://schema.org","@type":"Service","name":f"The Biz Plans — {city} Business Plan Writing","url":f"https://thebizplans.com/{slug}","provider":{"@type":"Organization","@id":"https://thebizplans.com/#organization","name":"The Biz Plans","url":"https://thebizplans.com/"},"areaServed":{"@type":"City","name":city},"serviceType":"Business plan writing and financial modeling"}
+    schema={"@context":"https://schema.org","@type":"Service","name":f"The Biz Plans — {city} Business Plan Writing","url":f"https://thebizplans.com/{slug}","provider":local_business_provider(),"areaServed":{"@type":"City","name":city},"serviceType":"Business plan writing and financial modeling"}
     priority = {
         "Toronto": {
             "title": "Business Plan Writer Toronto | The Biz Plans",
