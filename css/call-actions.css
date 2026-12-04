@@ -35,6 +35,7 @@
     font: inherit;
     font-weight: 700;
     text-decoration: none;
+    text-align: center;
 }
 
 .call-block-actions .call-block-phone,
@@ -68,7 +69,7 @@
         bottom: 0;
         z-index: 1020;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) 44px;
+        grid-template-columns: minmax(0, .7fr) repeat(2, minmax(0, 1.2fr)) 44px;
         gap: 4px;
         /* Keep the lower-right launcher area available to floating chat. */
         margin-inline-end: calc(96px + env(safe-area-inset-right));
@@ -82,5 +83,15 @@
     .mobile-call-bar button {
         padding-inline: 0;
         font-size: .875rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .mobile-call-bar:not([hidden]) {
+        grid-template-columns: 40px minmax(0, 1fr) 64px 44px;
+    }
+
+    .mobile-call-bar a {
+        font-size: .75rem;
     }
 }
