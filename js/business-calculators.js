@@ -52,7 +52,8 @@
           render([['Contribution per unit', money(contribution)]], v.fixed > 0 ? 'No achievable break-even volume: price must exceed variable cost to cover fixed costs.' : 'Zero sales covers zero fixed costs; each additional sale contributes zero or less. No positive break-even sales target is calculated.');
           return;
         }
-        const units = Math.ceil(v.fixed / contribution);
+        const breakEven = v.fixed / contribution;
+        const units = Math.ceil(breakEven >= 1 ? breakEven - 1e-9 : breakEven);
         rows = [['Break-even units (rounded up)', number(units)], ['Revenue at that volume', money(units * v.price)], ['Contribution per unit', money(contribution)]];
       } else if (kind === 'markup') {
         const profit = v.price - v.cost;
