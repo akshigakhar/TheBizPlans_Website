@@ -38,10 +38,12 @@ test('global consultation links direct visitors to Calendly', async ({ page }) =
     const consultButtons = page.locator('.nav-cta');
     await expect(consultButtons).toHaveCount(1);
     for (const button of await consultButtons.all()) {
+        await expect(button).toHaveText('Free 45-Min Consult');
         await expect(button).toHaveAttribute('href', calendlyUrl);
+        await expect(button).toHaveAttribute('target', '_blank');
     }
 
-    await expect(page.locator('footer').getByRole('link', { name: 'Book a Consult', exact: true }))
+    await expect(page.locator('footer').getByRole('link', { name: 'Book Your Free 45-Minute Business Plan Consult', exact: true }))
         .toHaveAttribute('href', calendlyUrl);
     await expect(page.locator('footer').getByRole('link', { name: 'Contact', exact: true }))
         .toHaveAttribute('href', 'contact.html');

@@ -6,10 +6,15 @@ import argparse
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult"
 
 
 def links(items: list[tuple[str, str]]) -> str:
-    return "\n".join(f'              <li><a href="{href}">{label}</a></li>' for label, href in items)
+    lines = []
+    for label, href in items:
+        attrs = ' target="_blank" rel="noopener"' if href == BOOKING_URL else ''
+        lines.append(f'              <li><a href="{href}"{attrs}>{label}</a></li>')
+    return "\n".join(lines)
 
 
 def group(title: str, items: list[tuple[str, str]], visible: int | None = None, disclosure_label: str | None = None) -> str:
@@ -41,7 +46,7 @@ GROUPS = [
     # There is no city hub, so keep every city in the DOM behind an in-place
     # disclosure rather than pointing the control at an invented URL.
     ("Locations", [("Toronto", "toronto-business-plan-writers.html"), ("Vancouver", "vancouver-business-plan-writers.html"), ("Calgary", "calgary-business-plan-writers.html"), ("Ottawa", "ottawa-business-plan-writers.html"), ("Edmonton", "edmonton-business-plan-writers.html"), ("Montreal", "montreal-business-plan-writers.html"), ("Mississauga", "mississauga-business-plan-writers.html"), ("Brampton", "brampton-business-plan-writers.html"), ("Vaughan", "vaughan-business-plan-writers.html"), ("Markham", "markham-business-plan-writers.html"), ("Richmond Hill", "richmond-hill-business-plan-writers.html"), ("Oakville", "oakville-business-plan-writers.html"), ("Oshawa", "oshawa-business-plan-writers.html"), ("Burlington", "burlington-business-plan-writers.html"), ("Pickering", "pickering-business-plan-writers.html"), ("Ajax", "ajax-business-plan-writers.html"), ("Whitby", "whitby-business-plan-writers.html"), ("Winnipeg", "winnipeg-business-plan-writers.html"), ("Quebec City", "quebec-city-business-plan-writers.html"), ("Hamilton", "hamilton-business-plan-writers.html"), ("Kitchener-Waterloo", "kitchener-waterloo-business-plan-writers.html"), ("Halifax", "halifax-business-plan-writers.html"), ("Victoria", "victoria-business-plan-writers.html"), ("Saskatoon", "saskatoon-business-plan-writers.html"), ("Regina", "regina-business-plan-writers.html"), ("St. John's", "st-johns-business-plan-writers.html"), ("New York City", "new-york-city-business-plan-writers.html"), ("Los Angeles", "los-angeles-business-plan-writers.html"), ("Chicago", "chicago-business-plan-writers.html"), ("Houston", "houston-business-plan-writers.html"), ("Phoenix", "phoenix-business-plan-writers.html"), ("Philadelphia", "philadelphia-business-plan-writers.html"), ("San Antonio", "san-antonio-business-plan-writers.html"), ("San Diego", "san-diego-business-plan-writers.html"), ("Dallas", "dallas-business-plan-writers.html"), ("San Jose", "san-jose-business-plan-writers.html")], 4),
-    ("Company", [("About", "/about.html"), ("About &amp; Credentials", "about-business-plan.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html"), ("Referral Partners", "partners.html"), ("Book a Consult", "https://calendly.com/atul_jagga/business-plan-free-consult")]),
+    ("Company", [("About", "/about.html"), ("About &amp; Credentials", "about-business-plan.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html"), ("Referral Partners", "partners.html"), ("Book Your Free 45-Minute Business Plan Consult", BOOKING_URL)]),
     ("Legal", [("Editorial Policy", "editorial-policy.html"), ("Privacy Policy", "privacy-policy.html"), ("Refund Policy", "refund-policy.html"), ("Terms and Conditions", "terms.html")]),
 ]
 
