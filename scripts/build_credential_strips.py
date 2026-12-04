@@ -13,6 +13,7 @@ eb2-niw-business-plan.html eb5-business-plan-service.html ict-business-plan.html
 immigration-business-plans.html l1-visa-business-plan.html
 lmia-owner-operator-business-plan.html mpnp-business-plan.html nbpnp-business-plan.html
 nsnp-business-plan.html oinp-business-plan.html self-employed-business-plan.html
+pnp-business-plans.html rcic-business-plan-writer.html
 sinp-business-plan.html startup-visa-business-plan.html
 """.split())
 
@@ -28,12 +29,13 @@ vancity-business-plan.html private-lender-alternative-financing.html
 SERVICE_PAGES = set("""
 about-business-plan.html bank-loan-business-plans.html best-business-plan-writers-canada.html
 brewery-business-plans.html business-plan-review.html business-plan-writing-services.html
-cim-services.html dealership-business-plans.html feasibility-study-services.html
+cim-services.html dealership-business-plans.html dental-clinic-business-plan.html
+e-commerce-business-plan.html feasibility-study-services.html
 financial-modeling.html fintech-business-plans.html food-franchise-business-plans.html
 fractional-cfo-services.html franchise-business-plans.html index.html
 indigenous-business-plan.html innovation-business-plan.html investor-business-plan.html
 marine-business-plans.html marketing-growth-strategy.html medical-services-business-plans.html
-mobile-app-business-plans.html partner-buyout-business-plan.html pricing.html
+mobile-app-business-plans.html partner-buyout-business-plan.html partners.html pricing.html
 recruiting-business-plans.html sba-business-plan.html services.html strategic-business-plan.html
 telecom-business-plans.html us-business-plans.html
 """.split())
@@ -80,13 +82,17 @@ def credential_strip(*, immigration=False, price=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check without writing HTML")
+    parser.add_argument("pages", nargs="*", help="Refresh only these managed HTML filenames")
     args = parser.parse_args()
     city_pages = {path.name for path in ROOT.glob("*-business-plan-writers.html")}
     city_pages.add("business-plan-writers-near-me.html")
     city_pages.discard("scarborough-business-plan-writers.html")  # Legacy redirect.
     pages = SERVICE_PAGES | IMMIGRATION_PAGES | FINANCING_PAGES | city_pages
+    selected = set(args.pages)
+    if unknown := selected - pages:
+        parser.error("Unmanaged pages: " + ", ".join(sorted(unknown)))
     stale = []
-    for name in sorted(pages):
+    for name in sorted(selected or pages):
         path = ROOT / name
         with path.open(encoding="utf-8", newline="") as source:
             original = source.read()
