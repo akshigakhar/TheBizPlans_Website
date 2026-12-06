@@ -28,16 +28,16 @@ vancity-business-plan.html private-lender-alternative-financing.html
 
 SERVICE_PAGES = set("""
 about-business-plan.html bank-loan-business-plans.html best-business-plan-writers-canada.html
-brewery-business-plans.html business-plan-review.html business-plan-writing-services.html
+brampton-csbfp-business-plan.html brewery-business-plans.html business-plan-review.html business-plan-writing-services.html
 cim-services.html dealership-business-plans.html dental-clinic-business-plan.html
 e-commerce-business-plan.html feasibility-study-services.html
 financial-modeling.html fintech-business-plans.html food-franchise-business-plans.html
-fractional-cfo-services.html franchise-business-plans.html index.html
+fractional-cfo-services.html franchise-business-plans.html hamilton-csbfp-business-plan.html index.html
 indigenous-business-plan.html innovation-business-plan.html investor-business-plan.html
 marine-business-plans.html marketing-growth-strategy.html medical-services-business-plans.html
 mobile-app-business-plans.html partner-buyout-business-plan.html partners.html pricing.html
 recruiting-business-plans.html sba-business-plan.html services.html strategic-business-plan.html
-telecom-business-plans.html us-business-plans.html
+telecom-business-plans.html toronto-csbfp-business-plan.html us-business-plans.html vaughan-csbfp-business-plan.html
 """.split())
 
 # Published package fees from pricing.html. The review service quotes after scope review.
