@@ -131,6 +131,9 @@
     knowsAbout: ['Business planning', 'Financial modelling', 'Market research', 'Business financing'],
     sameAs: ['https://www.linkedin.com/in/atul-jagga-68208827/']
   }];
+  if (fileName === 'canada-small-business-financing-program.html') {
+    graph[0].aggregateRating = { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '6' };
+  }
   const addUnlessPresent = (node) => {
     const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
     if (types.includes('Article') && fileName.startsWith('blog-') && existingTypes.has('BlogPosting')) return;
