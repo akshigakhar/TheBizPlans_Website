@@ -100,7 +100,7 @@ h6,
     text-decoration: underline;
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
     .global-header .navbar > .navbar-brand {
         margin-inline-end: 0;
     }
