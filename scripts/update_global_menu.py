@@ -5,12 +5,9 @@ import argparse
 from pathlib import Path
 import re
 
-from conversion_scope import uses_direct_contact
-
-
 ROOT = Path(__file__).resolve().parents[1]
 
-MENU_TEMPLATE = """<div class="container-fluid sticky-top global-header">
+MENU = """<div class="container-fluid sticky-top global-header">
   <div class="container">
     <nav class="navbar navbar-expand-xl navbar-dark p-0" aria-label="Primary navigation">
       <a href="/" class="navbar-brand d-flex align-items-center">
@@ -106,31 +103,48 @@ MENU_TEMPLATE = """<div class="container-fluid sticky-top global-header">
             </ul>
           </li>
           <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
-{contact_actions}
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="mailto:info@thebizplans.com" class="btn btn-light rounded-pill ms-xl-2 nav-cta">Email Us</a></li>
         </ul>
       </div>
       <a class="navbar-phone" href="tel:+16478968362">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.568 17.568 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.46L5.482 8.06a1.745 1.745 0 0 1-.46-1.657l.547-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z"/>
         </svg>
-        (647) 896-8362
+        +1-647-896-8362
       </a>
     </nav>
   </div>
 </div>"""
 
-MENU = MENU_TEMPLATE.format(contact_actions='''
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <li class="nav-item"><a href="mailto:info@thebizplans.com" class="btn btn-light rounded-pill ms-xl-2 nav-cta">Email Us</a></li>
-'''.strip("\n"))
-DIRECT_CONTACT_MENU = MENU_TEMPLATE.format(
-    contact_actions='          <li class="nav-item"><a href="contact.html" class="btn btn-light '
-    'rounded-pill ms-xl-2 nav-cta">Get a Quote</a></li>',
-)
+
+def site_pages():
+    """Yield HTML pages from the root and published subdirectories."""
+    directories = ("", "es", "fr", "industries", "locations", "resources", "swot-analysis-business-plan")
+    for directory in directories:
+        for page in (ROOT / directory).glob("**/*.html" if directory else "*.html"):
+            yield page, page.read_bytes().decode("utf-8")
+
+
+def is_redirect_stub(source: str) -> bool:
+    return bool(re.search(r'<meta[^>]+http-equiv=["\']refresh', source, re.I))
+
+
+def public_pages():
+    for page, source in site_pages():
+        if not is_redirect_stub(source):
+            yield page, source
+
+
+def site_links(markup: str, name: str) -> str:
+    """Resolve shared site links from nested content pages."""
+    if "/" in name:
+        return re.sub(r'((?:href|src)=")(?=[^/#":]+(?:"|/))', r'\1/', markup)
+    return markup
 
 
 def menu_for_page(name: str) -> str:
-    return DIRECT_CONTACT_MENU if uses_direct_contact(name) else MENU
+    return site_links(MENU, name)
 
 
 NAV_PATTERN = re.compile(
@@ -147,12 +161,9 @@ CLUSTER_NAV_PATTERN = re.compile(
 def menu_drift() -> list[str]:
     """Return pages that do not contain exactly the canonical menu once."""
     drift = []
-    for page in ROOT.glob("*.html"):
-        source = page.read_text(encoding="utf-8")
-        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', source, re.I):
-            continue
+    for page, source in public_pages():
         matches = NAV_PATTERN.findall(source)
-        if matches != [menu_for_page(page.name)]:
+        if matches != [menu_for_page(page.relative_to(ROOT).as_posix())]:
             drift.append(page.name)
     return drift
 
@@ -170,13 +181,12 @@ def main() -> None:
         drift = menu_drift()
         if drift:
             raise RuntimeError(f"Non-canonical menu in: {', '.join(drift)}")
-        print(f"Canonical menu verified in {len(list(ROOT.glob('*.html'))) - 1} public pages")
+        print(f"Canonical menu verified in {sum(1 for _ in public_pages())} public pages")
         return
 
     updated = 0
-    for page in ROOT.glob("*.html"):
-        source = page.read_bytes().decode("utf-8")
-        menu = menu_for_page(page.name)
+    for page, source in public_pages():
+        menu = menu_for_page(page.relative_to(ROOT).as_posix())
         result, count = NAV_PATTERN.subn(menu, source, count=1)
         if not count:
             result, count = CLUSTER_NAV_PATTERN.subn(menu, source, count=1)

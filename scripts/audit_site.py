@@ -189,10 +189,10 @@ for page in pages:
         errors.append(f"{page.name}: missing shared header or footer")
     for component, match, expected_markup, shared in (
         ("header", header, menu_for_page(page.name), MENU),
-        ("footer", footer, footer_for_page(page.name, source), FOOTER),
+        ("footer", footer, footer_for_page(page.name), FOOTER),
     ):
         if match:
-            # Recognize the deliberate CTA variant while still checking all other markup.
+            # Normalize canonical component markup before grouping.
             markup = shared if match.group() == expected_markup else match.group()
             shared_markup[component].setdefault(markup, []).append(page.name)
     for tag, raw in parser.refs:

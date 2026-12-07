@@ -20,14 +20,10 @@ if (!dismissed) {
     bar.className = 'mobile-call-bar';
     bar.setAttribute('aria-label', 'Contact The Biz Plans');
     bar.hidden = true;
-    const quoteLink = document.querySelector('.nav-cta[href="contact.html"]');
-    const contactAction = quoteLink
-        ? '<a href="/contact.html">Get a Quote</a>'
-        : '<a href="mailto:info@thebizplans.com">Email Us</a>';
     bar.innerHTML = `
         <a href="tel:+16478968362" aria-label="Call +1-647-896-8362">Call</a>
-        ${contactAction}
-        <a href="https://wa.me/16478968362" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:info@thebizplans.com">Email</a>
+        <a href="/contact.html">Get a Quote</a>
         <button type="button" aria-label="Dismiss contact bar">×</button>
     `;
     document.body.append(bar);

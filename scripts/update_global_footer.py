@@ -5,7 +5,7 @@ from pathlib import Path
 import argparse
 import re
 
-from conversion_scope import uses_direct_contact
+from update_global_menu import is_redirect_stub, site_links, site_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,11 +53,11 @@ CITIES = [
 ]
 CITIES_HTML = "\n".join(links(cities) for _label, cities in CITIES)
 EMAIL_ACTION = (
-    '        <a class="btn btn-primary site-footer__consult" '
+    '        <a class="btn btn-primary site-footer__email" '
     'href="mailto:info@thebizplans.com">Email Us</a>'
 )
 
-GOOGLE_REVIEW_LINK = '          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>'
+GOOGLE_REVIEW_LINK = '          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 from 8 Google reviews</a></li>'
 
 FOOTER = f'''<footer id="footer" class="site-footer">
   <div class="container">
@@ -67,7 +67,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
         <h2 id="footer-brand-heading">The Biz Plans</h2>
         <p class="site-footer__brand-copy">CPA-led business plans for bank loans, investors and immigration.</p>
         <ul class="site-footer__contact">
-          <li>Phone: <a href="tel:+16478968362">(647) 896-8362</a></li>
+          <li>Phone: <a href="tel:+16478968362">+1-647-896-8362</a></li>
           <li>51 Burnhamill Pl, Toronto, ON M9C 3S3</li>
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
 {GOOGLE_REVIEW_LINK}
@@ -76,7 +76,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
       </section>
 {chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>
-    <section class="site-footer__cities" aria-labelledby="footer-cities-heading">
+    <section id="locations-footer" class="site-footer__cities" aria-labelledby="footer-cities-heading">
       <h2 id="footer-cities-heading">Business Plan Writers by City</h2>
       <ul class="site-footer__city-links">
 {CITIES_HTML}
@@ -87,7 +87,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
       <ul class="site-footer__legal">
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms</a></li>
-        <li><a href="tel:+16478968362">(647) 896-8362</a></li>
+        <li><a href="tel:+16478968362">+1-647-896-8362</a></li>
       </ul>
     </div>
   </div>
@@ -97,25 +97,22 @@ FOOTER = f'''<footer id="footer" class="site-footer">
 FOOTER_PATTERN = re.compile(r'<footer\b[^>]*>.*?</footer>', re.DOTALL)
 
 
-def footer_for_page(name: str, source: str) -> str:
-    if not uses_direct_contact(name):
-        return FOOTER
-    footer = FOOTER
-    if name == "testimonials.html":
-        # The testimonials page shows the Google review summary in its hero.
-        footer = footer.replace(GOOGLE_REVIEW_LINK + "\n", "")
-    if re.search(r'href="mailto:info@thebizplans\.com"', FOOTER_PATTERN.sub("", source), re.I):
-        return footer.replace(EMAIL_ACTION + "\n", "")
-    return footer
+def footer_for_page(name: str) -> str:
+    return site_links(FOOTER, name)
+
+
+def footer_pages():
+    for page, source in site_pages():
+        if not is_redirect_stub(source) or FOOTER_PATTERN.search(source):
+            yield page, source
 
 
 def footer_drift() -> list[str]:
     """Return pages that do not contain exactly the canonical footer once."""
     drift = []
-    for page in ROOT.glob("*.html"):
-        source = page.read_text(encoding="utf-8")
+    for page, source in footer_pages():
         matches = FOOTER_PATTERN.findall(source)
-        if matches != [footer_for_page(page.name, source)]:
+        if matches != [footer_for_page(page.relative_to(ROOT).as_posix())]:
             drift.append(page.name)
     return drift
 
@@ -163,14 +160,13 @@ def main() -> None:
         drift = footer_drift()
         if drift:
             raise RuntimeError(f"Non-canonical footer in: {', '.join(drift)}")
-        print(f"Canonical footer verified in {len(list(ROOT.glob('*.html')))} pages")
+        print(f"Canonical footer verified in {sum(1 for _ in footer_pages())} pages")
         return
 
     updated = 0
     installed = 0
-    for page in ROOT.glob("*.html"):
-        source = page.read_bytes().decode("utf-8")
-        footer = footer_for_page(page.name, source)
+    for page, source in footer_pages():
+        footer = footer_for_page(page.relative_to(ROOT).as_posix())
         result, count = FOOTER_PATTERN.subn(footer, source, count=1)
         if not count and "</body>" in source:
             result = source.replace("</body>", f"{footer}\n</body>", 1)

@@ -1,22 +1,7 @@
 (function (document, window) {
     "use strict";
 
-    var quoteLink = document.querySelector('.nav-cta[href="contact.html"]');
-
-    if (!document.body.hasAttribute("data-commercial-call-actions") &&
-        document.querySelector(".site-footer") && document.querySelector(".nav-cta")) {
-        var bar = document.createElement("nav");
-        bar.className = "mobile-consult-bar";
-        bar.setAttribute("aria-label", "Contact The Biz Plans");
-        bar.innerHTML = '<a class="mobile-consult-bar__call" href="tel:+16478968362">Call +1-647-896-8362</a>' +
-            (quoteLink ? '<a href="/contact.html">Get a Quote</a>' : '<a href="mailto:info@thebizplans.com">Email Us</a>');
-        document.body.appendChild(bar);
-        document.body.classList.add("has-mobile-consult-bar");
-
-        new ResizeObserver(function () {
-            document.documentElement.style.setProperty("--mobile-consult-bar-height", bar.offsetHeight + "px");
-        }).observe(bar);
-    }
+    import('/js/mobile-call-bar.js');
 
     document.querySelectorAll(".site-footer__more").forEach(function (button) {
         button.addEventListener("click", function () {

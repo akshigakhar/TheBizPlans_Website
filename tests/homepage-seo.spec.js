@@ -44,9 +44,9 @@ test('commercial journey and homepage links work at desktop, tablet and mobile w
     'business-plan-generator.html', 'industry-business-plans.html', 'contact.html'
   ];
   for (const href of expectedLinks) {
-    await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${href}"]:visible`).first()).toBeVisible();
   }
-  await expect(page.locator('.nav-cta')).toHaveAttribute('href', 'contact.html');
+  await expect(page.locator('.nav-cta')).toHaveAttribute('href', 'mailto:info@thebizplans.com');
   await expect(page.getByRole('link', { name: 'Request a Project Assessment' })).toHaveCount(2);
   await expect(page.locator('a[href="https://getlisted.business"]')).toHaveCount(0);
 });
