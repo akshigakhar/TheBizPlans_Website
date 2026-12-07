@@ -22,6 +22,28 @@ RewriteRule ^business-plans-for-investor\.html$ /investor-business-plan.html [L,
 Redirect 301 "/create sample-other-plan.html" /sample-other-plan.html
 RewriteRule ^blog-key-elements-strong-business\.html$ /blog-key-elements-strong-business-plan.html [L,R=301]
 RewriteRule ^create-sample-other-plan\.html$ /sample-other-plan.html [L,R=301]
+RewriteRule ^service-business-plan\.html$ /business-plan-writing-services.html [L,R=301]
+RewriteRule ^locations\.html$ /toronto-business-plan-writers.html [L,R=301]
+RewriteRule ^coffee-shop-business-plan\.html$ /blog-sample-coffee-shop-business-plan.html [L,R=301]
+RewriteRule ^convenience-store-business-plan\.html$ /grocery-business-plans.html [L,R=301]
+RewriteRule ^investor-plans\.html$ /investor-business-plan.html [L,R=301]
+RewriteRule ^logistics-business-plan\.html$ /logistics-business-plans.html [L,R=301]
+RewriteRule ^scarborough-business-plan-writers\.html$ /toronto-business-plan-writers.html [L,R=301]
+RewriteRule ^help\.html$ /faqs.html [L,R=301]
+RewriteRule ^restaurant-business-plan\.html$ /blog-sample-restaurant-business-plan.html [L,R=301]
+RewriteRule ^manufacturing-business-plan\.html$ /manufacturing-business-plans.html [L,R=301]
+RewriteRule ^spa-business-plan\.html$ /beauty-salon-business-plans.html [L,R=301]
+RewriteRule ^real-estate-business-plan\.html$ /blog-sample-real-estate-brokerage-business-plan.html [L,R=301]
+RewriteRule ^cleaning-business-plan\.html$ /blog-sample-cleaning-company-business-plan.html [L,R=301]
+RewriteRule ^lmia-imp-c10-business-plan\.html$ /lmia-owner-operator-business-plan.html [L,R=301]
+RewriteRule ^funding-solutions\.html$ /small-business-financing-canada.html [L,R=301]
+RewriteRule ^gas-station-business-plan\.html$ /sample-business-plans.html [L,R=301]
+RewriteRule ^industries/$ /sample-business-plans.html [L,R=301]
+RewriteRule ^canada-small-business-financing-program\.html/$ /canada-small-business-financing-program.html [L,R=301]
+RewriteRule ^industries/daycare-business-plan/$ /blog-sample-daycare-business-plan.html [L,R=301]
+RewriteRule ^industries/restaurant-business-plan/$ /blog-sample-restaurant-business-plan.html [L,R=301]
+RewriteRule ^resources/$ /canadian-business-plan-benchmarks-2026.html [L,R=301]
+RewriteRule ^locations/$ /contact.html [L,R=301]
 
 <IfModule mod_headers.c>
     # HSTS applies to the apex only. Add includeSubDomains only after every
