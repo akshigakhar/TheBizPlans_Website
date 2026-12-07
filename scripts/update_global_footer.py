@@ -5,6 +5,8 @@ from pathlib import Path
 import argparse
 import re
 
+from conversion_scope import uses_direct_contact
+
 ROOT = Path(__file__).resolve().parents[1]
 BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult"
 
@@ -53,6 +55,14 @@ CITIES = [
     ("Other cities", [("Calgary", "calgary-business-plan-writers.html"), ("Chicago", "chicago-business-plan-writers.html"), ("Dallas", "dallas-business-plan-writers.html"), ("Edmonton", "edmonton-business-plan-writers.html"), ("Halifax", "halifax-business-plan-writers.html"), ("Houston", "houston-business-plan-writers.html"), ("Kitchener-Waterloo", "kitchener-waterloo-business-plan-writers.html"), ("Los Angeles", "los-angeles-business-plan-writers.html"), ("Montreal", "montreal-business-plan-writers.html"), ("New York City", "new-york-city-business-plan-writers.html"), ("Ottawa", "ottawa-business-plan-writers.html"), ("Philadelphia", "philadelphia-business-plan-writers.html"), ("Phoenix", "phoenix-business-plan-writers.html"), ("Quebec City", "quebec-city-business-plan-writers.html"), ("Regina", "regina-business-plan-writers.html"), ("San Antonio", "san-antonio-business-plan-writers.html"), ("San Diego", "san-diego-business-plan-writers.html"), ("San Jose", "san-jose-business-plan-writers.html"), ("Saskatoon", "saskatoon-business-plan-writers.html"), ("St. John's", "st-johns-business-plan-writers.html"), ("Vancouver", "vancouver-business-plan-writers.html"), ("Victoria", "victoria-business-plan-writers.html"), ("Winnipeg", "winnipeg-business-plan-writers.html")]),
 ]
 CITIES_HTML = "\n".join(links(cities) for _label, cities in CITIES)
+BOOKING_ACTION = (
+    f'''        <a class="btn btn-primary site-footer__consult" href="{BOOKING_URL}" target="_blank" rel="noopener">Book Your Free 45-Minute Consult</a>'''
+)
+EMAIL_ACTION = (
+    '        <a class="btn btn-primary site-footer__consult" '
+    'href="mailto:info@thebizplans.com">Email Us</a>'
+)
+
 FOOTER = f'''<footer id="footer" class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
@@ -66,7 +76,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
           <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>
         </ul>
-        <a class="btn btn-primary site-footer__consult" href="{BOOKING_URL}" target="_blank" rel="noopener">Book Your Free 45-Minute Consult</a>
+{BOOKING_ACTION}
       </section>
 {chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>
@@ -91,12 +101,21 @@ FOOTER = f'''<footer id="footer" class="site-footer">
 FOOTER_PATTERN = re.compile(r'<footer\b[^>]*>.*?</footer>', re.DOTALL)
 
 
+def footer_for_page(name: str, source: str) -> str:
+    if not uses_direct_contact(name):
+        return FOOTER
+    if re.search(r'href="mailto:info@thebizplans\.com"', FOOTER_PATTERN.sub("", source), re.I):
+        return FOOTER.replace(BOOKING_ACTION + "\n", "")
+    return FOOTER.replace(BOOKING_ACTION, EMAIL_ACTION)
+
+
 def footer_drift() -> list[str]:
     """Return pages that do not contain exactly the canonical footer once."""
     drift = []
     for page in ROOT.glob("*.html"):
-        matches = FOOTER_PATTERN.findall(page.read_text(encoding="utf-8"))
-        if matches != [FOOTER]:
+        source = page.read_text(encoding="utf-8")
+        matches = FOOTER_PATTERN.findall(source)
+        if matches != [footer_for_page(page.name, source)]:
             drift.append(page.name)
     return drift
 
@@ -151,9 +170,10 @@ def main() -> None:
     installed = 0
     for page in ROOT.glob("*.html"):
         source = page.read_bytes().decode("utf-8")
-        result, count = FOOTER_PATTERN.subn(FOOTER, source, count=1)
+        footer = footer_for_page(page.name, source)
+        result, count = FOOTER_PATTERN.subn(footer, source, count=1)
         if not count and "</body>" in source:
-            result = source.replace("</body>", f"{FOOTER}\n</body>", 1)
+            result = source.replace("</body>", f"{footer}\n</body>", 1)
             count = 1
             installed += 1
         if count and result != source:

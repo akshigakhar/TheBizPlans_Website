@@ -46,7 +46,7 @@ test('commercial journey and homepage links work at desktop, tablet and mobile w
   for (const href of expectedLinks) {
     await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
-  await expect(page.locator('a[href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult"]').first()).toBeVisible();
+  await expect(page.locator('.nav-cta')).toHaveAttribute('href', 'contact.html');
   await expect(page.getByRole('link', { name: 'Request a Project Assessment' })).toHaveCount(2);
   await expect(page.locator('a[href="https://getlisted.business"]')).toHaveCount(0);
 });

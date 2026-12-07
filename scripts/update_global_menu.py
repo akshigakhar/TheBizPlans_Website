@@ -5,10 +5,12 @@ import argparse
 from pathlib import Path
 import re
 
+from conversion_scope import uses_direct_contact
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
-MENU = """<div class="container-fluid sticky-top global-header">
+MENU_TEMPLATE = """<div class="container-fluid sticky-top global-header">
   <div class="container">
     <nav class="navbar navbar-expand-xl navbar-dark p-0" aria-label="Primary navigation">
       <a href="/" class="navbar-brand d-flex align-items-center">
@@ -104,8 +106,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
             </ul>
           </li>
           <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult" class="btn btn-light rounded-pill ms-xl-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
+{contact_actions}
         </ul>
       </div>
       <a class="navbar-phone" href="tel:+16478968362">
@@ -117,6 +118,20 @@ MENU = """<div class="container-fluid sticky-top global-header">
     </nav>
   </div>
 </div>"""
+
+MENU = MENU_TEMPLATE.format(contact_actions='''
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult" class="btn btn-light rounded-pill ms-xl-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
+'''.strip("\n"))
+DIRECT_CONTACT_MENU = MENU_TEMPLATE.format(
+    contact_actions='          <li class="nav-item"><a href="contact.html" class="btn btn-light '
+    'rounded-pill ms-xl-2 nav-cta">Get a Quote</a></li>',
+)
+
+
+def menu_for_page(name: str) -> str:
+    return DIRECT_CONTACT_MENU if uses_direct_contact(name) else MENU
+
 
 NAV_PATTERN = re.compile(
     r'<div class="container-fluid sticky-top(?: global-header)?">\s*<div class="container">\s*'
@@ -137,7 +152,7 @@ def menu_drift() -> list[str]:
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', source, re.I):
             continue
         matches = NAV_PATTERN.findall(source)
-        if matches != [MENU]:
+        if matches != [menu_for_page(page.name)]:
             drift.append(page.name)
     return drift
 
@@ -161,9 +176,10 @@ def main() -> None:
     updated = 0
     for page in ROOT.glob("*.html"):
         source = page.read_bytes().decode("utf-8")
-        result, count = NAV_PATTERN.subn(MENU, source, count=1)
+        menu = menu_for_page(page.name)
+        result, count = NAV_PATTERN.subn(menu, source, count=1)
         if not count:
-            result, count = CLUSTER_NAV_PATTERN.subn(MENU, source, count=1)
+            result, count = CLUSTER_NAV_PATTERN.subn(menu, source, count=1)
         if count and "bootstrap.bundle.min.js" not in result:
             result = result.replace(
                 "</body>",

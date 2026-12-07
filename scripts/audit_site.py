@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
 from generate_seo import ORIGIN, ROOT, redirect_targets
+from update_global_footer import FOOTER, footer_for_page
+from update_global_menu import MENU, menu_for_page
 
 HOST = ORIGIN
 MAX_IMAGE_BYTES = 4_000_000
@@ -185,9 +187,14 @@ for page in pages:
     footer = re.search(r"<footer\b.*?</footer>", source, re.S)
     if not header or not footer:
         errors.append(f"{page.name}: missing shared header or footer")
-    for component, match in (("header", header), ("footer", footer)):
+    for component, match, expected_markup, shared in (
+        ("header", header, menu_for_page(page.name), MENU),
+        ("footer", footer, footer_for_page(page.name, source), FOOTER),
+    ):
         if match:
-            shared_markup[component].setdefault(match.group(), []).append(page.name)
+            # Recognize the deliberate CTA variant while still checking all other markup.
+            markup = shared if match.group() == expected_markup else match.group()
+            shared_markup[component].setdefault(markup, []).append(page.name)
     for tag, raw in parser.refs:
         if tag == "a" and any(
             raw == retired or raw.startswith(f"{retired}/")
