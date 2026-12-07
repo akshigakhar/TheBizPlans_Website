@@ -63,6 +63,8 @@ EMAIL_ACTION = (
     'href="mailto:info@thebizplans.com">Email Us</a>'
 )
 
+GOOGLE_REVIEW_LINK = '          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>'
+
 FOOTER = f'''<footer id="footer" class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
@@ -74,7 +76,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
           <li>Phone: <a href="tel:+16478968362">(647) 896-8362</a></li>
           <li>51 Burnhamill Pl, Toronto, ON M9C 3S3</li>
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
-          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>
+{GOOGLE_REVIEW_LINK}
         </ul>
 {BOOKING_ACTION}
       </section>
@@ -104,9 +106,13 @@ FOOTER_PATTERN = re.compile(r'<footer\b[^>]*>.*?</footer>', re.DOTALL)
 def footer_for_page(name: str, source: str) -> str:
     if not uses_direct_contact(name):
         return FOOTER
+    footer = FOOTER
+    if name == "testimonials.html":
+        # The testimonials page shows the Google review summary in its hero.
+        footer = footer.replace(GOOGLE_REVIEW_LINK + "\n", "")
     if re.search(r'href="mailto:info@thebizplans\.com"', FOOTER_PATTERN.sub("", source), re.I):
-        return FOOTER.replace(BOOKING_ACTION + "\n", "")
-    return FOOTER.replace(BOOKING_ACTION, EMAIL_ACTION)
+        return footer.replace(BOOKING_ACTION + "\n", "")
+    return footer.replace(BOOKING_ACTION, EMAIL_ACTION)
 
 
 def footer_drift() -> list[str]:
