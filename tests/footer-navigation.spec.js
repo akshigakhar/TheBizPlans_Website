@@ -22,7 +22,7 @@ test('mobile footer categories are collapsed and keyboard accessible without ove
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
-  const financing = footer.getByRole('button', { name: 'Financing', exact: true });
+  const financing = footer.getByRole('navigation', { name: 'Financing', exact: true }).getByRole('button');
   const td = footer.getByRole('link', { name: 'TD', exact: true });
   await expect(financing).toHaveAttribute('aria-expanded', 'false');
   await expect(td).toBeHidden();

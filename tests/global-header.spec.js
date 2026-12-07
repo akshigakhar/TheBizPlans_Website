@@ -12,6 +12,7 @@ const pages = [
 const labels = ['Services', 'Samples', 'Free Tools', 'Financing', 'Industries', 'Learn', 'About', 'Pricing', 'Contact', 'Email Us'];
 
 test('representative public pages use the canonical accessible header', async ({ page }) => {
+  await page.route('https://**/*', route => route.abort());
   for (const path of pages) {
     await page.goto(path);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -36,7 +37,8 @@ test('desktop dropdowns work without a visible caret and use 15px labels', async
   await expect(services).toHaveCSS('font-size', '15px');
   expect(await services.evaluate(el => getComputedStyle(el, '::after').display)).toBe('none');
   await services.click();
-  await expect(page.getByRole('link', { name: 'Business Plan Writing Services', exact: true })).toBeVisible();
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(nav.getByRole('link', { name: 'Business Plan Writers', exact: true })).toBeVisible();
   await expect(services).toHaveAttribute('aria-expanded', 'true');
 });
 
