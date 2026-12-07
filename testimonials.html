@@ -11,21 +11,21 @@
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <title>Client Testimonials | The Biz Plans</title>
-  <meta name="description" content="Read The Biz Plans client testimonials from entrepreneurs, immigration applicants and business owners who used our services. Explore their stories today.">
+  <meta name="description" content="Browse The Biz Plans client testimonials library, see the Google review summary, and contact our team about your business plan.">
   <link rel="canonical" href="https://thebizplans.com/testimonials.html">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Open Graph & Twitter Cards -->
   <meta property="og:title" content="Client Testimonials | The Biz Plans">
-  <meta property="og:description" content="Read what clients say about working with The Biz Plans for business plans, financial projections, immigration files, and financing support.">
+  <meta property="og:description" content="Browse The Biz Plans client testimonials library, see the Google review summary, and contact our team about your business plan.">
   <meta property="og:url" content="https://thebizplans.com/testimonials.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://thebizplans.com/img/testimonials.jpg">
+  <meta property="og:image" content="https://thebizplans.com/img/business-plan-client-testimonials.webp">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Client Testimonials | The Biz Plans">
-  <meta name="twitter:description" content="Explore feedback from clients who worked with The Biz Plans for lender-ready, investor-ready, and immigration-focused business plans.">
-  <meta name="twitter:image" content="https://thebizplans.com/img/testimonials.jpg">
+  <meta name="twitter:description" content="Browse The Biz Plans client testimonials library, see the Google review summary, and contact our team about your business plan.">
+  <meta name="twitter:image" content="https://thebizplans.com/img/business-plan-client-testimonials.webp">
 
   <!-- Favicon -->
   <link href="img/favicon.ico" rel="icon">
@@ -48,8 +48,110 @@
   <link rel="preload" href="css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link href="css/internal-pages.min.css" rel="stylesheet"><noscript><link rel="stylesheet" href="css/style.min.css"></noscript>
   <script src="js/schema.min.js" defer></script>
-  <script type="application/ld+json" data-page-faq>{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of feedback is shown on this page?","acceptedAnswer":{"@type":"Answer","text":"The page presents sample testimonials that reflect the kinds of feedback The Biz Plans receives across sectors and project types."}},{"@type":"Question","name":"Where can I find public client reviews?","acceptedAnswer":{"@type":"Answer","text":"You can find public reviews on The Biz Plans’ Google Business Profile."}},{"@type":"Question","name":"Which services does the feedback cover?","acceptedAnswer":{"@type":"Answer","text":"The feedback covers bank loan business plans, immigration business plans, investor decks and strategic plans for growing businesses."}},{"@type":"Question","name":"What themes does the page highlight from client feedback?","acceptedAnswer":{"@type":"Answer","text":"The page highlights financial modelling, planning for lender review, experience with Canadian immigration business plans and collaboration during the planning process."}}]}</script>
   <script src="/js/contact-tracking.min.js" defer></script>
+  <style>
+    .testimonials-main {
+      --review-navy: #1F3864;
+      --review-gold: #BF8F00;
+      background: #f5f7fa;
+      color: var(--review-navy);
+    }
+
+    .testimonials-hero {
+      background: var(--review-navy);
+      color: #fff;
+      padding-block: clamp(3rem, 8vw, 6rem);
+    }
+
+    .testimonials-hero h1 {
+      max-width: 15ch;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .testimonials-hero img {
+      width: 100%;
+      height: clamp(15rem, 35vw, 23rem);
+      object-fit: cover;
+      border-radius: .75rem;
+    }
+
+    .testimonials-rating {
+      display: inline-block;
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: var(--review-gold);
+      text-underline-offset: .3em;
+    }
+
+    .testimonials-rating:hover {
+      color: #fff;
+      text-decoration-color: currentColor;
+    }
+
+    .testimonials-library {
+      padding-block: clamp(3rem, 7vw, 5rem);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 576px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 992px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .testimonials-card {
+      background: #fff;
+      border: 1px solid #dce2eb;
+      border-top: 3px solid var(--review-gold);
+      border-radius: .75rem;
+      padding: 1.5rem;
+    }
+
+    .testimonials-card p {
+      color: #43536a;
+    }
+
+    .testimonials-contact {
+      border-top: 1px solid #dce2eb;
+      padding-block: 2rem;
+    }
+
+    .testimonials-action {
+      border: 1px solid var(--review-navy);
+      border-radius: .4rem;
+      color: var(--review-navy);
+      font-weight: 700;
+      padding: .7rem 1.2rem;
+    }
+
+    .testimonials-action-primary {
+      background: var(--review-gold);
+      border-color: var(--review-gold);
+      color: #14213a;
+    }
+
+    .testimonials-action:hover {
+      background: var(--review-navy);
+      border-color: var(--review-navy);
+      color: #fff;
+    }
+
+    .testimonials-main a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  </style>
 </head>
 
 <body>
@@ -174,284 +276,66 @@
   </div>
 </div>
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="hero-section d-flex align-items-center text-white">
-    <div class="container text-center text-lg-start">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-7">
-          <div class="btn btn-sm border rounded-pill text-white px-3 mb-3">Client Feedback</div>
-          <h1 class="display-4 fw-bold mb-4 text-white">
-            Testimonials From Clients Across Canada
-          </h1>
-          <p class="lead mb-4 text-white">
-            We work with entrepreneurs, lenders, investors, and immigration applicants who need business plans
-            that are clear, credible, and decision-ready. Here is what some of our clients have said about their experience.
-          </p>
-          <a href="contact.html"
-             class="btn btn-light py-sm-3 px-sm-5 rounded-pill me-3">Get a Quote</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTRO SECTION -->
-  <section class="container py-5">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-6">
-        <div class="btn btn-sm border rounded-pill text-primary px-3 mb-3">Why Testimonials Matter</div>
-        <h2 class="mb-3">Trusted by Business Owners, Founders, and Immigration Applicants</h2>
-        <p>
-          Choosing a business plan writer is an important decision. Clients often come to us when they need
-          a plan that will stand up to review by a banker, investor, immigration officer, or internal decision-maker.
-        </p>
-        <p>
-          At <a href="services.html"><strong>The Biz Plans</strong>' professional business plan writing services</a> combine business planning, financial modeling, and practical
-          guidance so clients feel better prepared not only to submit a plan, but also to confidently discuss it.
-        </p>
-        <p class="mb-0">
-          The feedback below reflects the kinds of projects we commonly support, including bank loan business plans,
-          immigration business plans, investor decks, and strategic plans for growing businesses.
-        </p>
-      </div>
-      <div class="col-lg-6 text-center">
-        <img src="img/business-plan-client-testimonials.webp" alt="Client experience and testimonials for The Biz Plans" class="img-fluid rounded shadow" loading="lazy" width="3999" height="2667" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL GRID -->
-  <section class="container py-5">
-    <div class="text-center mb-5">
-      <div class="btn btn-sm border rounded-pill text-primary px-3 mb-3">What Clients Say</div>
-      <h2 class="mb-3">Feedback on Our Business Plan Services</h2>
-      <p class="text-muted mb-0">
-        These sample testimonials reflect the kind of feedback we often receive from clients across sectors and use cases.
-      </p>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
+  <main class="testimonials-main">
+    <section id="hero" class="testimonials-hero" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <h1 id="testimonials-heading" class="text-white mb-3">Client Testimonials</h1>
+            <p class="lead mb-4">Client feedback on business planning and financial modelling from The Biz Plans.</p>
+            <a class="testimonials-rating fw-bold" href="https://g.page/r/CeNRUswraY2hEAI/review">5.0 from 8 Google reviews</a>
           </div>
-          <p class="mb-4">
-            “The Biz Plans helped us prepare a strong loan-ready business plan with realistic projections.
-            The final document was professional, detailed, and easy to present to the bank.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Restaurant Owner</h3>
-          <p class="text-muted small mb-0">Toronto, Ontario</p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
+          <div class="col-lg-6">
+            <img src="img/business-plan-client-testimonials.webp" alt="Business planning consultation" width="3999" height="2667" loading="lazy" decoding="async">
           </div>
-          <p class="mb-4">
-            “Our immigration business plan needed to be thorough and credible. They understood the process well
-            and prepared a document that addressed the business model, job creation, and financial viability.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Entrepreneur Applicant</h3>
-          <p class="text-muted small mb-0">British Columbia</p>
         </div>
       </div>
+    </section>
 
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p class="mb-4">
-            “Very responsive and easy to work with. They asked the right questions, understood our industry quickly,
-            and delivered a plan that looked investor-ready from day one.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Startup Founder</h3>
-          <p class="text-muted small mb-0">Vancouver, British Columbia</p>
+    <section class="testimonials-library container" aria-labelledby="review-library-heading">
+      <h2 id="review-library-heading" class="mb-2">Review Library</h2>
+      <p class="mb-4">Slots are reserved for published client testimonials. Visit Google for public reviews.</p>
+      <!-- Replace each TODO with the published reviewer name, business or project type,
+           service used, and exact review text when available on the site. -->
+      <ul class="testimonials-grid list-unstyled mb-0">
+          <li class="testimonials-card">
+            <h3 class="h5">Bank loan business plans</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+          <li class="testimonials-card">
+            <h3 class="h5">Immigration business plans</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+          <li class="testimonials-card">
+            <h3 class="h5">Investor business plans</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+          <li class="testimonials-card">
+            <h3 class="h5">Financial modelling</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+          <li class="testimonials-card">
+            <h3 class="h5">Strategic business plans</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+          <li class="testimonials-card">
+            <h3 class="h5">Franchise business plans</h3>
+            <p class="mb-0"><strong>TODO</strong> · Published testimonial pending.</p>
+          </li>
+      </ul>
+    </section>
+
+    <section class="testimonials-contact" aria-labelledby="testimonials-contact-heading">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <h2 id="testimonials-contact-heading" class="h3 mb-0">Talk to us about your business plan</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn testimonials-action testimonials-action-primary" href="tel:+16478968362">Call Now</a>
+          <a class="btn testimonials-action" href="mailto:info@thebizplans.com">Email Us</a>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p class="mb-4">
-            “The financial projections were one of the strongest parts of the package. Everything was clearly laid out,
-            and it helped us feel much more prepared when discussing the business with lenders.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Retail Business Owner</h3>
-          <p class="text-muted small mb-0">Calgary, Alberta</p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p class="mb-4">
-            “We needed a strategic plan that balanced vision with practical numbers. The final work product was clear,
-            structured, and aligned with what our stakeholders wanted to see.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Professional Services Firm</h3>
-          <p class="text-muted small mb-0">Mississauga, Ontario</p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="p-4 border rounded-3 h-100 shadow-sm">
-          <div class="mb-3 text-warning">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-          <p class="mb-4">
-            “They were not just writing a document. They were helping us think through the business itself.
-            That made a big difference in the quality of the final plan and in our own confidence.”
-          </p>
-          <h3 class="h5 fw-medium fw-semibold mb-1">Franchise Buyer</h3>
-          <p class="text-muted small mb-0">Edmonton, Alberta</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VALUE SECTION -->
-  <section class="container py-5">
-    <div class="text-center mb-5">
-      <div class="btn btn-sm border rounded-pill text-primary px-3 mb-3">What Clients Value</div>
-      <h2 class="mb-3">Common Reasons Clients Choose Us</h2>
-      <p class="text-muted mb-0">
-        While every project is different, clients often mention the same strengths in their feedback.
-      </p>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
-        <div class="text-center p-4 border rounded-3 h-100 shadow-sm service-img">
-          <i class="fa fa-chart-line fa-2x text-primary mb-3"></i>
-          <h3 class="h5 fw-medium fw-semibold">Strong Financial Modeling</h3>
-          <p class="text-muted small mb-0">
-            Clear projections, cash flow planning, and numbers built around the actual business model.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3">
-        <div class="text-center p-4 border rounded-3 h-100 shadow-sm service-img">
-          <i class="fa fa-university fa-2x text-primary mb-3"></i>
-          <h3 class="h5 fw-medium fw-semibold">Lender-Focused Planning</h3>
-          <p class="text-muted small mb-0">
-            Plans written with financing, review standards, and practical decision-making in mind.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3">
-        <div class="text-center p-4 border rounded-3 h-100 shadow-sm service-img">
-          <i class="fa fa-passport fa-2x text-primary mb-3"></i>
-          <h3 class="h5 fw-medium fw-semibold">Immigration Experience</h3>
-          <p class="text-muted small mb-0">
-            Familiarity with business plans used in Canadian immigration and entrepreneur pathways.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3">
-        <div class="text-center p-4 border rounded-3 h-100 shadow-sm service-img">
-          <i class="fa fa-comments fa-2x text-primary mb-3"></i>
-          <h3 class="h5 fw-medium fw-semibold">Collaborative Process</h3>
-          <p class="text-muted small mb-0">
-            Responsive communication, practical input, and a structured workflow from start to finish.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA SECTION -->
-  <section id="cta-start" class="container-fluid bg-primary text-white py-5">
-    <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-8">
-          <div class="btn btn-sm border rounded-pill text-white px-3 mb-3">Work With Us</div>
-          <h2 class="mb-3 text-white">Need a Business Plan You Can Present With Confidence?</h2>
-          <p class="mb-0 text-white">
-            Whether you need a business plan for financing, immigration, investors, or strategic planning,
-            we can help you prepare a professional, credible, and decision-ready document.
-          </p>
-        </div>
-        <div class="col-lg-4 text-lg-end">
-          <a href="contact.html"
-             class="btn btn-light rounded-pill px-4 me-2 mb-2">Get a Quote</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-<!-- PAGE-FAQ:START -->
-<section class="page-faq py-5 bg-light" aria-labelledby="testimonials-faq-heading">
-  <div class="container">
-    <div class="text-center mx-auto mb-5" style="max-width: 760px;">
-      <p class="section-kicker">Helpful answers</p>
-      <h2 id="testimonials-faq-heading">Frequently asked questions about Testimonials From Clients Across Canada</h2>
-      <p class="mb-0">Practical answers to help you evaluate this topic and prepare your next step.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <details class="h-100 border rounded p-4 bg-white" open>
-          <summary class="fw-bold text-dark"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">What kind of feedback is shown on this page?</h3></summary>
-          <p class="mt-3 mb-0">The page presents sample testimonials that reflect the kinds of feedback The Biz Plans receives across sectors and project types.</p>
-        </details>
-      </div>
-      <div class="col-lg-6">
-        <details class="h-100 border rounded p-4 bg-white">
-          <summary class="fw-bold text-dark"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Where can I find public client reviews?</h3></summary>
-          <p class="mt-3 mb-0">You can find public reviews on The Biz Plans’ Google Business Profile.</p>
-        </details>
-      </div>
-      <div class="col-lg-6">
-        <details class="h-100 border rounded p-4 bg-white">
-          <summary class="fw-bold text-dark"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Which services does the feedback cover?</h3></summary>
-          <p class="mt-3 mb-0">The feedback covers bank loan business plans, immigration business plans, investor decks and strategic plans for growing businesses.</p>
-        </details>
-      </div>
-      <div class="col-lg-6">
-        <details class="h-100 border rounded p-4 bg-white">
-          <summary class="fw-bold text-dark"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">What themes does the page highlight from client feedback?</h3></summary>
-          <p class="mt-3 mb-0">The page highlights financial modelling, planning for lender review, experience with Canadian immigration business plans and collaboration during the planning process.</p>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PAGE-FAQ:END -->
   <!-- RELATED-PAGES:START -->
 <aside class="related-pages" aria-labelledby="related-pages-heading">
   <div class="container">
@@ -480,9 +364,7 @@
           <li>Phone: <a href="tel:+16478968362">(647) 896-8362</a></li>
           <li>51 Burnhamill Pl, Toronto, ON M9C 3S3</li>
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
-          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>
         </ul>
-        <a class="btn btn-primary site-footer__consult" href="mailto:info@thebizplans.com">Email Us</a>
       </section>
         <nav class="site-footer__group" aria-label="Services">
           <h2>Services</h2>
@@ -617,7 +499,7 @@
         "url": "https://thebizplans.com/testimonials.html",
         "name": "Client Testimonials | The Biz Plans",
         "inLanguage": "en-CA",
-        "description": "Client testimonials for The Biz Plans from entrepreneurs, business owners, and immigration applicants across Canada.",
+        "description": "Browse The Biz Plans client testimonials library, see the Google review summary, and contact our team about your business plan.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://thebizplans.com/#website"
@@ -645,7 +527,7 @@
         "@id": "https://thebizplans.com/#organization",
         "name": "The Biz Plans",
         "url": "https://thebizplans.com/testimonials.html",
-        "image": "https://thebizplans.com/img/testimonials.jpg",
+        "image": "https://thebizplans.com/img/business-plan-client-testimonials.webp",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "51 Burnhamill Pl",
