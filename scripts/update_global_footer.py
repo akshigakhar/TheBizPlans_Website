@@ -39,37 +39,50 @@ def group(title: str, items: list[tuple[str, str]], visible: int | None = None, 
 
 
 GROUPS = [
-    ("Services", [("Business Plan Writing Services", "/business-plan-writing-services.html"), ("Bank Loan Business Plans", "bank-loan-business-plans.html"), ("Investor Business Plans", "investor-business-plan.html"), ("Strategic Business Plans", "strategic-business-plan.html"), ("Financial Modelling", "financial-modeling.html"), ("Business Plan Review", "business-plan-review.html"), ("Feasibility Studies", "feasibility-study-services.html"), ("Confidential Information Memorandums", "cim-services.html"), ("Immigration Business Plans", "immigration-business-plans.html"), ("U.S. Business Plans", "us-business-plans.html")]),
-    ("Financing", [("Financing Resource Centre", "small-business-financing-canada.html"), ("Business Loans in Canada", "business-loans-canada.html"), ("Bank Loan Business Plans", "bank-loan-business-plans.html"), ("CSBFP", "canada-small-business-financing-program.html"), ("BDC", "business-development-bank-of-canada.html"), ("RBC", "royal-bank-of-canada.html"), ("TD", "td-canada-trust.html"), ("Scotiabank", "scotiabank.html"), ("CIBC", "cibc.html"), ("FCC", "farm-credit-canada.html")], 6, "Financing Resources"),
-    ("Industries", [("Industry Business Plans", "industry-business-plans.html"), ("Construction", "construction-business-plans.html"), ("Daycare", "daycare-business-plans.html"), ("Food Franchise", "food-franchise-business-plans.html"), ("Medical Services", "medical-services-business-plans.html"), ("Trucking", "trucking-business-plans.html"), ("Brewery", "brewery-business-plans.html"), ("Fintech", "fintech-business-plans.html"), ("Innovation", "innovation-business-plan.html"), ("Marine", "marine-business-plans.html"), ("Mobile App", "mobile-app-business-plans.html"), ("Recruiting", "recruiting-business-plans.html"), ("Telecom", "telecom-business-plans.html")], 6),
-    ("Free Resources", [("Free Business Plan Templates", "business-plan-template.html"), ("Free Business Plan Generator", "business-plan-generator.html"), ("Business Plan Essentials", "business-plan-essentials.html"), ("Learning Centre", "blog-learning-hub.html"), ("Sample Business Plans", "sample-business-plans.html")]),
-    # There is no city hub, so keep every city in the DOM behind an in-place
-    # disclosure rather than pointing the control at an invented URL.
-    ("Locations", [("Toronto", "toronto-business-plan-writers.html"), ("Vancouver", "vancouver-business-plan-writers.html"), ("Calgary", "calgary-business-plan-writers.html"), ("Ottawa", "ottawa-business-plan-writers.html"), ("Edmonton", "edmonton-business-plan-writers.html"), ("Montreal", "montreal-business-plan-writers.html"), ("Mississauga", "mississauga-business-plan-writers.html"), ("Brampton", "brampton-business-plan-writers.html"), ("Vaughan", "vaughan-business-plan-writers.html"), ("Markham", "markham-business-plan-writers.html"), ("Richmond Hill", "richmond-hill-business-plan-writers.html"), ("Oakville", "oakville-business-plan-writers.html"), ("Oshawa", "oshawa-business-plan-writers.html"), ("Burlington", "burlington-business-plan-writers.html"), ("Pickering", "pickering-business-plan-writers.html"), ("Ajax", "ajax-business-plan-writers.html"), ("Whitby", "whitby-business-plan-writers.html"), ("Winnipeg", "winnipeg-business-plan-writers.html"), ("Quebec City", "quebec-city-business-plan-writers.html"), ("Hamilton", "hamilton-business-plan-writers.html"), ("Kitchener-Waterloo", "kitchener-waterloo-business-plan-writers.html"), ("Halifax", "halifax-business-plan-writers.html"), ("Victoria", "victoria-business-plan-writers.html"), ("Saskatoon", "saskatoon-business-plan-writers.html"), ("Regina", "regina-business-plan-writers.html"), ("St. John's", "st-johns-business-plan-writers.html"), ("New York City", "new-york-city-business-plan-writers.html"), ("Los Angeles", "los-angeles-business-plan-writers.html"), ("Chicago", "chicago-business-plan-writers.html"), ("Houston", "houston-business-plan-writers.html"), ("Phoenix", "phoenix-business-plan-writers.html"), ("Philadelphia", "philadelphia-business-plan-writers.html"), ("San Antonio", "san-antonio-business-plan-writers.html"), ("San Diego", "san-diego-business-plan-writers.html"), ("Dallas", "dallas-business-plan-writers.html"), ("San Jose", "san-jose-business-plan-writers.html")], 4),
-    ("Company", [("About", "/about.html"), ("About &amp; Credentials", "about-business-plan.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html"), ("Referral Partners", "partners.html"), ("Book Your Free 45-Minute Business Plan Consult", BOOKING_URL)]),
-    ("Legal", [("Editorial Policy", "editorial-policy.html"), ("Privacy Policy", "privacy-policy.html"), ("Refund Policy", "refund-policy.html"), ("Terms and Conditions", "terms.html")]),
+    ("Services", [("Business Plan Writers", "/business-plan-writing-services.html"), ("Bank Loan Plans", "bank-loan-business-plans.html"), ("CSBFP Plans", "canada-small-business-financing-program.html"), ("Investor Plans", "investor-business-plan.html"), ("Immigration Plans", "immigration-business-plans.html"), ("Financial Modelling", "financial-modeling.html"), ("Plan Review", "business-plan-review.html"), ("View All Services", "services.html")]),
+    ("Financing", [("CSBFP", "canada-small-business-financing-program.html"), ("BDC", "business-development-bank-of-canada.html"), ("RBC", "royal-bank-of-canada.html"), ("TD", "td-canada-trust.html"), ("Scotiabank", "scotiabank.html"), ("CIBC", "cibc.html"), ("FCC", "farm-credit-canada.html"), ("How Banks Evaluate Plans", "how-banks-evaluate-business-plans.html")]),
+    ("Samples & Free Tools", [("Sample Library", "sample-business-plans.html"), ("Plan Generator", "business-plan-generator.html"), ("Calculators", "business-calculators.html"), ("Free Template", "free-business-plan-template.html"), ("Benchmarks 2026", "canadian-business-plan-benchmarks-2026.html"), ("Daycare Sample", "blog-sample-daycare-business-plan.html"), ("Pharmacy Sample", "blog-sample-pharmacy-business-plan.html"), ("Liquor Store Sample", "blog-sample-liquor-store-business-plan.html")]),
+    ("Industries", [("Marine", "marine-business-plans.html"), ("Logistics", "logistics-business-plans.html"), ("Medical Services", "medical-services-business-plans.html"), ("Daycare", "daycare-business-plans.html"), ("Food & Franchise", "food-franchise-business-plans.html"), ("Construction", "construction-business-plans.html"), ("View All Industries", "industry-business-plans.html")]),
+    ("Company", [("About", "/about.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Books", "books.html"), ("Referral Partners", "partners.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html")]),
 ]
-
+# Business Plan Writers by City: Toronto first, then the other Greater
+# Toronto Area cities, then the rest. Every city writer page on the site.
+CITIES = [
+    ("Toronto", [("Toronto", "toronto-business-plan-writers.html")]),
+    ("Greater Toronto Area", [("Ajax", "ajax-business-plan-writers.html"), ("Brampton", "brampton-business-plan-writers.html"), ("Burlington", "burlington-business-plan-writers.html"), ("Hamilton", "hamilton-business-plan-writers.html"), ("Markham", "markham-business-plan-writers.html"), ("Mississauga", "mississauga-business-plan-writers.html"), ("Oakville", "oakville-business-plan-writers.html"), ("Oshawa", "oshawa-business-plan-writers.html"), ("Pickering", "pickering-business-plan-writers.html"), ("Richmond Hill", "richmond-hill-business-plan-writers.html"), ("Vaughan", "vaughan-business-plan-writers.html"), ("Whitby", "whitby-business-plan-writers.html")]),
+    ("Other cities", [("Calgary", "calgary-business-plan-writers.html"), ("Chicago", "chicago-business-plan-writers.html"), ("Dallas", "dallas-business-plan-writers.html"), ("Edmonton", "edmonton-business-plan-writers.html"), ("Halifax", "halifax-business-plan-writers.html"), ("Houston", "houston-business-plan-writers.html"), ("Kitchener-Waterloo", "kitchener-waterloo-business-plan-writers.html"), ("Los Angeles", "los-angeles-business-plan-writers.html"), ("Montreal", "montreal-business-plan-writers.html"), ("New York City", "new-york-city-business-plan-writers.html"), ("Ottawa", "ottawa-business-plan-writers.html"), ("Philadelphia", "philadelphia-business-plan-writers.html"), ("Phoenix", "phoenix-business-plan-writers.html"), ("Quebec City", "quebec-city-business-plan-writers.html"), ("Regina", "regina-business-plan-writers.html"), ("San Antonio", "san-antonio-business-plan-writers.html"), ("San Diego", "san-diego-business-plan-writers.html"), ("San Jose", "san-jose-business-plan-writers.html"), ("Saskatoon", "saskatoon-business-plan-writers.html"), ("St. John's", "st-johns-business-plan-writers.html"), ("Vancouver", "vancouver-business-plan-writers.html"), ("Victoria", "victoria-business-plan-writers.html"), ("Winnipeg", "winnipeg-business-plan-writers.html")]),
+]
+CITIES_HTML = "\n".join(links(cities) for _label, cities in CITIES)
 FOOTER = f'''<footer id="footer" class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <section class="site-footer__brand" aria-labelledby="footer-brand-heading">
         <img src="img/the-biz-plans-business-plan-consulting-logo.webp" alt="The Biz Plans" width="96" height="96" loading="lazy" decoding="async">
         <h2 id="footer-brand-heading">The Biz Plans</h2>
+        <p class="site-footer__brand-copy">CPA-led business plans for bank loans, investors and immigration.</p>
         <ul class="site-footer__contact">
-          <li>Toronto, Ontario, Canada</li>
-          <li><a href="/whatsapp.html">Chat on WhatsApp</a></li>
+          <li>Phone: <a href="tel:+16478968362">(647) 896-8362</a></li>
+          <li>51 Burnhamill Pl, Toronto, ON M9C 3S3</li>
+          <li>Mon–Fri 9:00 AM – 7:00 PM</li>
+          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>
         </ul>
-        <div class="site-footer__social" aria-label="Social media">
-          <a href="https://www.linkedin.com/company/the-biz-plans/" target="_blank" rel="noopener noreferrer" aria-label="The Biz Plans on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-          <a href="https://www.facebook.com/people/The-biz-plans/61550125095965/" target="_blank" rel="noopener noreferrer" aria-label="The Biz Plans on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-          <a href="https://www.instagram.com/thebizplans/" target="_blank" rel="noopener noreferrer" aria-label="The Biz Plans on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-        </div>
+        <a class="btn btn-primary site-footer__consult" href="{BOOKING_URL}" target="_blank" rel="noopener">Book Your Free 45-Minute Consult</a>
       </section>
 {chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>
+    <section class="site-footer__cities" aria-labelledby="footer-cities-heading">
+      <h2 id="footer-cities-heading">Business Plan Writers by City</h2>
+      <ul class="site-footer__city-links">
+{CITIES_HTML}
+      </ul>
+    </section>
     <div class="site-footer__bottom">
       <p>© The Biz Plans</p>
+      <ul class="site-footer__legal">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="tel:+16478968362">(647) 896-8362</a></li>
+      </ul>
     </div>
   </div>
   <script src="js/footer-navigation.min.js" defer></script>

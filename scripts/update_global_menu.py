@@ -20,53 +20,91 @@ MENU = """<div class="container-fluid sticky-top global-header">
       <div class="collapse navbar-collapse" id="navbarCollapse">
         <ul class="navbar-nav list-unstyled ms-auto align-items-lg-center">
           <li class="nav-item dropdown">
-            <a href="services.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+            <a href="business-plan-writing-services.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
             <ul class="dropdown-menu bg-light mt-2">
-              <li><a href="services.html" class="dropdown-item">Business Plan Writing Services</a></li>
+              <li><a href="/business-plan-writing-services.html" class="dropdown-item">Business Plan Writers</a></li>
               <li><a href="bank-loan-business-plans.html" class="dropdown-item">Bank Loan Business Plans</a></li>
+              <li><a href="canada-small-business-financing-program.html" class="dropdown-item">CSBFP Business Plans</a></li>
               <li><a href="investor-business-plan.html" class="dropdown-item">Investor Business Plans</a></li>
-              <li><a href="strategic-business-plan.html" class="dropdown-item">Strategic Business Plans</a></li>
+              <li><a href="immigration-business-plans.html" class="dropdown-item">Immigration Business Plans</a></li>
+              <li><a href="us-business-plans.html" class="dropdown-item">U.S. Business Plans</a></li>
               <li><a href="financial-modeling.html" class="dropdown-item">Financial Modelling</a></li>
               <li><a href="business-plan-review.html" class="dropdown-item">Business Plan Review</a></li>
+              <li><a href="business-plan-writers-near-me.html" class="dropdown-item">Writers by City</a></li>
               <li><a href="services.html" class="dropdown-item fw-bold">View All Services</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="sample-business-plans.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Samples</a>
+            <ul class="dropdown-menu bg-light mt-2">
+              <li><a href="sample-business-plans.html" class="dropdown-item">Sample Library</a></li>
+              <li><a href="business-plan-template.html" class="dropdown-item">Templates &amp; Worksheets</a></li>
+              <li><a href="blog-sample-daycare-business-plan.html" class="dropdown-item">Daycare Sample</a></li>
+              <li><a href="blog-sample-pharmacy-business-plan.html" class="dropdown-item">Pharmacy Sample</a></li>
+              <li><a href="blog-sample-liquor-store-business-plan.html" class="dropdown-item">Liquor Store Sample</a></li>
+              <li><a href="blog-sample-esthetician-business-plan.html" class="dropdown-item">Esthetician Sample</a></li>
+              <li><a href="blog-sample-car-dealership-business-plan.html" class="dropdown-item">Car Dealership Sample</a></li>
+              <li><a href="business-plan-writing-services.html" class="dropdown-item fw-bold">Get a Plan Written for You</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="business-plan-generator.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Free Tools</a>
+            <ul class="dropdown-menu bg-light mt-2">
+              <li><a href="business-plan-generator.html" class="dropdown-item">Business Plan Generator</a></li>
+              <li><a href="csbfp-loan-calculator.html" class="dropdown-item">CSBFP Loan Calculator</a></li>
+              <li><a href="business-calculators.html" class="dropdown-item">All Calculators</a></li>
+              <li><a href="free-business-plan-template.html" class="dropdown-item">Free Business Plan Template</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
             <a href="small-business-financing-canada.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Financing</a>
             <ul class="dropdown-menu bg-light mt-2">
               <li><a href="small-business-financing-canada.html" class="dropdown-item">Financing Resource Centre</a></li>
-              <li><a href="bank-loan-business-plans.html" class="dropdown-item">Bank Loan Business Plans</a></li>
-              <li><a href="canada-small-business-financing-program.html" class="dropdown-item">Government Financing</a></li>
-              <li><a href="canadian-bank-loan-business-plan-guide.html" class="dropdown-item">Bank Financing Guides</a></li>
-              <li><a href="small-business-financing-canada.html" class="dropdown-item fw-bold">View All Financing</a></li>
+              <li><a href="canada-small-business-financing-program.html" class="dropdown-item">Canada Small Business Financing Program</a></li>
+              <li><a href="business-loans-canada.html" class="dropdown-item">Business Loans in Canada</a></li>
+              <li><a href="how-banks-evaluate-business-plans.html" class="dropdown-item">How Banks Evaluate Business Plans</a></li>
+              <li><a href="business-development-bank-of-canada.html" class="dropdown-item">BDC</a></li>
+              <li><a href="royal-bank-of-canada.html" class="dropdown-item">RBC</a></li>
+              <li><a href="td-canada-trust.html" class="dropdown-item">TD</a></li>
+              <li><a href="scotiabank.html" class="dropdown-item">Scotiabank</a></li>
+              <li><a href="cibc.html" class="dropdown-item">CIBC</a></li>
+              <li><a href="farm-credit-canada.html" class="dropdown-item">FCC</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
             <a href="industry-business-plans.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Industries</a>
             <ul class="dropdown-menu bg-light mt-2">
-              <li><a href="industry-business-plans.html" class="dropdown-item">Industry Business Plans</a></li>
-              <li><a href="construction-business-plans.html" class="dropdown-item">Construction</a></li>
-              <li><a href="daycare-business-plans.html" class="dropdown-item">Daycare</a></li>
-              <li><a href="food-franchise-business-plans.html" class="dropdown-item">Food Franchise</a></li>
+              <li><a href="marine-business-plans.html" class="dropdown-item">Marine</a></li>
+              <li><a href="logistics-business-plans.html" class="dropdown-item">Logistics</a></li>
               <li><a href="medical-services-business-plans.html" class="dropdown-item">Medical Services</a></li>
-              <li><a href="trucking-business-plans.html" class="dropdown-item">Trucking</a></li>
+              <li><a href="daycare-business-plans.html" class="dropdown-item">Daycare</a></li>
+              <li><a href="food-franchise-business-plans.html" class="dropdown-item">Food &amp; Franchise</a></li>
+              <li><a href="construction-business-plans.html" class="dropdown-item">Construction</a></li>
               <li><a href="industry-business-plans.html" class="dropdown-item fw-bold">View All Industries</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
-            <a href="business-plan-template.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Free Tools</a>
-            <ul class="dropdown-menu bg-light mt-2"><li><a href="business-plan-template.html" class="dropdown-item">Free Business Plan Templates</a></li><li><a href="business-plan-generator.html" class="dropdown-item">Free Business Plan Generator</a></li></ul>
-          </li>
-          <li class="nav-item dropdown">
             <a href="blog-learning-hub.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Learn</a>
             <ul class="dropdown-menu bg-light mt-2 dropdown-menu-end">
-              <li><a href="blog-learning-hub.html" class="dropdown-item">Learning Centre</a></li><li><a href="business-plan-essentials.html" class="dropdown-item">Business Plan Essentials</a></li><li><a href="chapter-3-market-research.html" class="dropdown-item">Market Research</a></li><li><a href="chapter-7-financial-forecasting.html" class="dropdown-item">Financial Projections</a></li><li><a href="business-plan-glossary.html" class="dropdown-item">Business Plan Glossary</a></li><li><a href="faqs.html" class="dropdown-item">FAQs</a></li>
+              <li><a href="blog-learning-hub.html" class="dropdown-item">Learning Centre</a></li>
+              <li><a href="canadian-business-plan-benchmarks-2026.html" class="dropdown-item">Benchmarks 2026 Report</a></li>
+              <li><a href="business-plan-cost-timeline-checklist.html" class="dropdown-item">Business Plan Cost & Timeline Guide</a></li>
+              <li><a href="business-plan-essentials.html" class="dropdown-item">Business Plan Essentials</a></li>
+              <li><a href="faqs.html" class="dropdown-item">FAQs</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
-            <a href="about-business-plan.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">About</a>
-            <ul class="dropdown-menu bg-light mt-2 dropdown-menu-end"><li><a href="about-business-plan.html" class="dropdown-item">About &amp; Credentials</a></li><li><a href="case-studies.html" class="dropdown-item">Case Studies</a></li><li><a href="testimonials.html" class="dropdown-item">Testimonials</a></li><li><a href="pricing.html" class="dropdown-item">Pricing</a></li><li><a href="contact.html" class="dropdown-item">Contact</a></li></ul>
+            <a href="about.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+            <ul class="dropdown-menu bg-light mt-2 dropdown-menu-end">
+              <li><a href="about-business-plan.html" class="dropdown-item">About &amp; Credentials</a></li>
+              <li><a href="case-studies.html" class="dropdown-item">Case Studies</a></li>
+              <li><a href="testimonials.html" class="dropdown-item">Testimonials</a></li>
+              <li><a href="books.html" class="dropdown-item">Books</a></li>
+              <li><a href="partners.html" class="dropdown-item">Referral Partners</a></li>
+            </ul>
           </li>
+          <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
           <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult" class="btn btn-light rounded-pill ms-lg-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
         </ul>
       </div>
@@ -74,7 +112,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.568 17.568 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.46L5.482 8.06a1.745 1.745 0 0 1-.46-1.657l.547-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z"/>
         </svg>
-        +1-647-896-8362
+        (647) 896-8362
       </a>
     </nav>
   </div>
