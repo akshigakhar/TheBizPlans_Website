@@ -83,7 +83,7 @@ function ConsultCTA({ review = false }) {
   <h2 className="h4">{review ? 'Want a CPA to review this plan?' : 'Want this done for you?'}</h2>
   {!review && <p>Atul Jagga, CPA &amp; RCIC-IRB, and the team write lender- and immigration-ready plans with full financial models.</p>}
   <div className="d-flex flex-wrap gap-2">
-   {review && <a className="btn btn-primary rounded-pill" href="https://calendly.com/atul_jagga/business-plan-free-consult" target="_blank" rel="noopener">Book Your Free 45-Minute Business Plan Consult</a>}
+   {review && <a className="btn btn-primary rounded-pill" href="mailto:info@thebizplans.com">Email Us</a>}
    <a className="btn btn-primary rounded-pill" href="/business-plan-writing-services.html">See business plan writing services</a>
    <a className="btn btn-outline-primary rounded-pill" href="tel:+16478968362">Call +1-647-896-8362</a>
    <a className="btn btn-outline-primary rounded-pill" href="/pricing.html">See pricing</a>

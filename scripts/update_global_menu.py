@@ -121,7 +121,7 @@ MENU_TEMPLATE = """<div class="container-fluid sticky-top global-header">
 
 MENU = MENU_TEMPLATE.format(contact_actions='''
           <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult" class="btn btn-light rounded-pill ms-xl-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
+          <li class="nav-item"><a href="mailto:info@thebizplans.com" class="btn btn-light rounded-pill ms-xl-2 nav-cta">Email Us</a></li>
 '''.strip("\n"))
 DIRECT_CONTACT_MENU = MENU_TEMPLATE.format(
     contact_actions='          <li class="nav-item"><a href="contact.html" class="btn btn-light '

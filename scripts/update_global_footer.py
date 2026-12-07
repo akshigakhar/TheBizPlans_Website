@@ -8,14 +8,11 @@ import re
 from conversion_scope import uses_direct_contact
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult"
-
 
 def links(items: list[tuple[str, str]]) -> str:
     lines = []
     for label, href in items:
-        attrs = ' target="_blank" rel="noopener"' if href == BOOKING_URL else ''
-        lines.append(f'              <li><a href="{href}"{attrs}>{label}</a></li>')
+        lines.append(f'              <li><a href="{href}">{label}</a></li>')
     return "\n".join(lines)
 
 
@@ -55,9 +52,6 @@ CITIES = [
     ("Other cities", [("Calgary", "calgary-business-plan-writers.html"), ("Chicago", "chicago-business-plan-writers.html"), ("Dallas", "dallas-business-plan-writers.html"), ("Edmonton", "edmonton-business-plan-writers.html"), ("Halifax", "halifax-business-plan-writers.html"), ("Houston", "houston-business-plan-writers.html"), ("Kitchener-Waterloo", "kitchener-waterloo-business-plan-writers.html"), ("Los Angeles", "los-angeles-business-plan-writers.html"), ("Montreal", "montreal-business-plan-writers.html"), ("New York City", "new-york-city-business-plan-writers.html"), ("Ottawa", "ottawa-business-plan-writers.html"), ("Philadelphia", "philadelphia-business-plan-writers.html"), ("Phoenix", "phoenix-business-plan-writers.html"), ("Quebec City", "quebec-city-business-plan-writers.html"), ("Regina", "regina-business-plan-writers.html"), ("San Antonio", "san-antonio-business-plan-writers.html"), ("San Diego", "san-diego-business-plan-writers.html"), ("San Jose", "san-jose-business-plan-writers.html"), ("Saskatoon", "saskatoon-business-plan-writers.html"), ("St. John's", "st-johns-business-plan-writers.html"), ("Vancouver", "vancouver-business-plan-writers.html"), ("Victoria", "victoria-business-plan-writers.html"), ("Winnipeg", "winnipeg-business-plan-writers.html")]),
 ]
 CITIES_HTML = "\n".join(links(cities) for _label, cities in CITIES)
-BOOKING_ACTION = (
-    f'''        <a class="btn btn-primary site-footer__consult" href="{BOOKING_URL}" target="_blank" rel="noopener">Book Your Free 45-Minute Consult</a>'''
-)
 EMAIL_ACTION = (
     '        <a class="btn btn-primary site-footer__consult" '
     'href="mailto:info@thebizplans.com">Email Us</a>'
@@ -78,7 +72,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
 {GOOGLE_REVIEW_LINK}
         </ul>
-{BOOKING_ACTION}
+{EMAIL_ACTION}
       </section>
 {chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>
@@ -111,8 +105,8 @@ def footer_for_page(name: str, source: str) -> str:
         # The testimonials page shows the Google review summary in its hero.
         footer = footer.replace(GOOGLE_REVIEW_LINK + "\n", "")
     if re.search(r'href="mailto:info@thebizplans\.com"', FOOTER_PATTERN.sub("", source), re.I):
-        return footer.replace(BOOKING_ACTION + "\n", "")
-    return footer.replace(BOOKING_ACTION, EMAIL_ACTION)
+        return footer.replace(EMAIL_ACTION + "\n", "")
+    return footer
 
 
 def footer_drift() -> list[str]:

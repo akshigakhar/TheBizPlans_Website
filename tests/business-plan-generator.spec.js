@@ -93,7 +93,7 @@ test('generator gates exports only and reports successful downloads without cont
   await page.getByRole('button', { name: 'Continue to Review' }).click();
   await expect(page.getByText('Private draft text')).toBeVisible();
   const generator = page.getByRole('region', { name: 'AI business plan generator' });
-  await expect(generator.getByRole('link', { name: 'Book Your Free 45-Minute Business Plan Consult' })).toBeVisible();
+  await expect(generator.getByRole('link', { name: 'Email Us', exact: true })).toHaveAttribute('href', 'mailto:info@thebizplans.com');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue to Download' }).click();
   const pdf = page.getByRole('button', { name: 'Download Business Plan PDF' });
