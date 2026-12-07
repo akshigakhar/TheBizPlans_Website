@@ -77,9 +77,7 @@
             track('whatsapp_click', { link_url: href });
         }
         if (destination.includes('contact') ||
-            /(^|\.)setmore\.com$/.test(link.hostname) ||
-            (link.hostname === 'calendly.com' &&
-                /^\/atul_jagga\/business-plan-free-consult\/?$/.test(link.pathname))) {
+            /(^|\.)setmore\.com$/.test(link.hostname)) {
             track('book_consult_click', { link_url: href });
         }
     }, true);

@@ -20,7 +20,8 @@ test('representative public pages use the canonical accessible header', async ({
     await expect(nav.locator('#navbarCollapse')).toHaveCount(1);
     await expect(nav.locator('#navbarCollapse > .navbar-nav')).toHaveCount(1);
     await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveCount(0);
-    await expect(nav.locator('.nav-cta')).toHaveAttribute('href', 'contact.html');
+    await expect(nav.locator('.navbar-phone')).toHaveAttribute('href', 'tel:+16478968362');
+    await expect(nav.locator('.nav-cta')).toHaveAttribute('href', /^(contact\.html|mailto:info@thebizplans\.com)$/);
     for (const label of labels) await expect(nav.getByRole('link', { name: label, exact: true })).toHaveCount(1);
   }
 });

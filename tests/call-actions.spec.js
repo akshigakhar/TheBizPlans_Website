@@ -28,7 +28,7 @@ const quoteRoutes = new Set([
     '/financial-modeling.html',
 ]);
 const phone = 'a[href="tel:+16478968362"]';
-const booking = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
+const email = 'mailto:info@thebizplans.com';
 
 test.beforeEach(async ({ page }) => {
     await page.route('https://**/*', route => route.abort());
@@ -45,10 +45,9 @@ for (const width of [375, 768, 1440]) {
             await expect(blocks, route).toHaveCount(2);
             for (const block of await blocks.all()) {
                 await expect(block.locator(phone)).toHaveText('Call +1-647-896-8362');
-                const action = hasQuote ? 'Get a Quote' : 'Book Your Free 45-Minute Business Plan Consult';
-                await expect(block.getByRole('link', { name: action })).toHaveAttribute('href', hasQuote ? 'contact.html' : booking);
-                const intro = hasQuote ? 'Talk to Atul Jagga, CPA, about your business plan.'
-                    : 'Free 45-minute business plan consultation with Atul Jagga, CPA.';
+                const action = hasQuote ? 'Get a Quote' : 'Email Us';
+                await expect(block.getByRole('link', { name: action })).toHaveAttribute('href', hasQuote ? 'contact.html' : email);
+                const intro = 'Talk to Atul Jagga, CPA, about your business plan.';
                 await expect(block.getByText(intro)).toBeVisible();
                 const bounds = await block.boundingBox();
                 expect(bounds.x, route).toBeGreaterThanOrEqual(0);
@@ -56,8 +55,11 @@ for (const width of [375, 768, 1440]) {
             }
             await page.evaluate(() => window.scrollTo(0, 400));
             const bar = page.locator('.mobile-call-bar');
-            if (width === 375) await expect(bar, route).toBeVisible();
-            else await expect(bar, route).toBeHidden();
+            if (width === 375) {
+                await expect(bar, route).toBeVisible();
+                const action = hasQuote ? 'Get a Quote' : 'Email Us';
+                await expect(bar.getByRole('link', { name: action })).toHaveAttribute('href', hasQuote ? '/contact.html' : email);
+            } else await expect(bar, route).toBeHidden();
             expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(width);
         }
     });
@@ -95,4 +97,14 @@ test('editorial pages have no mobile contact bar', async ({ page }) => {
     await page.goto('/blog-learning-hub.html');
     await page.evaluate(() => window.scrollTo(0, 400));
     await expect(page.locator('.mobile-call-bar')).toHaveCount(0);
+});
+
+test('editorial pages with the email header action use email in the mobile footer bar', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 844 });
+    await page.goto('/authoritative-resources.html');
+    const bar = page.locator('.mobile-consult-bar');
+
+    await expect(bar).toBeVisible();
+    await expect(bar.locator(phone)).toBeVisible();
+    await expect(bar.getByRole('link', { name: 'Email Us' })).toHaveAttribute('href', email);
 });
