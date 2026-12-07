@@ -1,0 +1,167 @@
+(() => {
+    'use strict';
+
+    const endpoint = 'https://script.google.com/macros/s/AKfycbzQ-K1sg_7NS6LSfYu_ksKPWoHLYBQZIoBF4zEKlSWxACRNK8j-evIeBRfs7OCvNWgB2A/exec';
+    const styles = document.createElement('style');
+    styles.textContent = `
+        .download-gate {
+            width: min(30rem, calc(100% - 2rem));
+            max-height: calc(100% - 2rem);
+            margin: auto;
+            padding: 0;
+            overflow: auto;
+            border: 0;
+            border-top: 4px solid #BF8F00;
+            border-radius: 0.75rem;
+            background: white;
+            color: #212529;
+            box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+        }
+        .download-gate::backdrop { background: rgb(0 0 0 / 60%); }
+        .download-gate form {
+            display: grid;
+            gap: 0.85rem;
+            margin: 0;
+            padding: clamp(1rem, 5vw, 2rem);
+        }
+        .download-gate h2 {
+            margin: 0;
+            padding-right: 2.5rem;
+            color: #1F3864;
+            font-size: 1.5rem;
+        }
+        .download-gate p { margin: 0; }
+        .download-gate label { display: block; }
+        .download-gate input:not([type="checkbox"]) {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 0.25rem;
+            padding: 0.5rem 0.65rem;
+            border: 1px solid #68717c;
+            border-radius: 0.3rem;
+            font-size: 1rem;
+        }
+        .download-gate label.download-gate-consent {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        .download-gate-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 0;
+            background: transparent;
+            color: #1F3864;
+            font-size: 1.75rem;
+            cursor: pointer;
+        }
+        .download-gate-submit {
+            padding: 0.65rem 1rem;
+            border: 0;
+            border-radius: 0.3rem;
+            background: #1F3864;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .download-gate-submit:disabled { opacity: 0.65; cursor: wait; }
+        .download-gate :focus-visible { outline: 2px solid #1F3864; outline-offset: 2px; }
+    `;
+    document.head.append(styles);
+
+    const template = document.createElement('template');
+    template.innerHTML = `
+        <dialog class="download-gate" aria-labelledby="download-gate-title"
+                aria-describedby="download-gate-description">
+            <form>
+                <button class="download-gate-close" type="button" aria-label="Close">&times;</button>
+                <h2 id="download-gate-title">Download the free sample</h2>
+                <p id="download-gate-description">Enter your details and your download starts right away.</p>
+                <label>Full name
+                    <input name="name" type="text" autocomplete="name" required autofocus>
+                </label>
+                <label>Email address
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Phone number
+                    <input name="phone" type="tel" autocomplete="tel" required>
+                </label>
+                <label class="download-gate-consent">
+                    <input name="subscribed" type="checkbox">
+                    <span>Yes — email me business plan tips, offers and promotions from The Biz Plans. I can unsubscribe anytime.</span>
+                </label>
+                <button class="download-gate-submit" type="submit">Download now</button>
+                <p><small>We use your details only to follow up about business planning. We never sell or share your information.</small></p>
+            </form>
+        </dialog>
+    `;
+
+    function openGate(url, filename) {
+        const dialog = template.content.firstElementChild.cloneNode(true);
+        const form = dialog.querySelector('form');
+        const submit = form.querySelector('[type="submit"]');
+        dialog.querySelector('.download-gate-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => dialog.remove());
+        dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const bounds = dialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+                event.clientY < bounds.top || event.clientY >= bounds.bottom) {
+                dialog.close();
+            }
+        });
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (submit.disabled) return;
+            submit.disabled = true;
+
+            const values = new FormData(form);
+            const body = new URLSearchParams({
+                name: values.get('name'),
+                email: values.get('email'),
+                phone: values.get('phone'),
+                sample: filename,
+                subscribed: values.has('subscribed') ? 'yes' : 'no'
+            });
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 5000);
+            try {
+                await fetch(endpoint, { method: 'POST', mode: 'no-cors', body, signal: controller.signal });
+            } catch {
+                // The PDF remains available when the lead request fails.
+            } finally {
+                clearTimeout(timeout);
+                dialog.close();
+                const download = document.createElement('a');
+                download.href = url.href;
+                download.download = filename;
+                download.click();
+            }
+        });
+
+        document.body.append(dialog);
+        dialog.showModal();
+    }
+
+    function gateDownload(event) {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+
+        const url = new URL(link.href, document.baseURI);
+        if (!/^https?:$/.test(url.protocol)) return;
+        const match = url.pathname.match(/\/downloads\/(?:[^/]+\/)*([^/]+\.pdf)$/i);
+        if (!match) return;
+
+        event.preventDefault();
+        openGate(url, decodeURIComponent(match[1]));
+    }
+
+    document.addEventListener('click', gateDownload, true);
+    document.addEventListener('auxclick', (event) => {
+        if (event.button === 1) gateDownload(event);
+    }, true);
+})();
