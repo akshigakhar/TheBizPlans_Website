@@ -58,10 +58,10 @@ def cover(c, doc):
     c.setFont('Helvetica', 12)
     c.drawString(54, 600, '+1-647-896-8362')
     c.drawString(54, 576, 'https://thebizplans.com')
-    c.drawString(54, 540, 'Book Your Free 45-Minute Business Plan Consult')
+    c.drawString(54, 540, 'Email Us')
     c.linkURL('tel:+16478968362', (54, 597, 147, 612))
     c.linkURL('https://thebizplans.com', (54, 573, 179, 588))
-    c.linkURL('https://calendly.com/atul_jagga/business-plan-free-consult', (54, 537, 318.108, 552))
+    c.linkURL('mailto:info@thebizplans.com', (54, 537, 104, 552))
 
 
 def footer(c,doc):

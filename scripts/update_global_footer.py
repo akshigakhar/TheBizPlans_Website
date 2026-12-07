@@ -6,14 +6,11 @@ import argparse
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult"
-
 
 def links(items: list[tuple[str, str]]) -> str:
     lines = []
     for label, href in items:
-        attrs = ' target="_blank" rel="noopener"' if href == BOOKING_URL else ''
-        lines.append(f'              <li><a href="{href}"{attrs}>{label}</a></li>')
+        lines.append(f'              <li><a href="{href}">{label}</a></li>')
     return "\n".join(lines)
 
 
@@ -66,7 +63,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
           <li>Mon–Fri 9:00 AM – 7:00 PM</li>
           <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 ★ from 8 Google reviews</a></li>
         </ul>
-        <a class="btn btn-primary site-footer__consult" href="{BOOKING_URL}" target="_blank" rel="noopener">Book Your Free 45-Minute Consult</a>
+        <a class="btn btn-primary site-footer__consult" href="mailto:info@thebizplans.com">Email Us</a>
       </section>
 {chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>

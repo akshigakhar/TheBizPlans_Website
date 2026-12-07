@@ -105,7 +105,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
           </li>
           <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
           <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult" class="btn btn-light rounded-pill ms-lg-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
+          <li class="nav-item"><a href="mailto:info@thebizplans.com" class="btn btn-light rounded-pill ms-lg-2 nav-cta">Email Us</a></li>
         </ul>
       </div>
       <a class="navbar-phone" href="tel:+16478968362">

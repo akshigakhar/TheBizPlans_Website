@@ -22,7 +22,7 @@ if (!dismissed) {
     bar.hidden = true;
     bar.innerHTML = `
         <a href="tel:+16478968362" aria-label="Call +1-647-896-8362">Call</a>
-        <a href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult" target="_blank" rel="noopener" aria-label="Free 45-Min Consult">Free 45-Min Consult</a>
+        <a href="mailto:info@thebizplans.com">Email Us</a>
         <a href="https://wa.me/16478968362" target="_blank" rel="noopener">WhatsApp</a>
         <button type="button" aria-label="Dismiss contact bar">×</button>
     `;

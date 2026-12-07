@@ -23,7 +23,7 @@ const routes = [
     '/business-plan-generator.html',
 ];
 const phone = 'a[href="tel:+16478968362"]';
-const booking = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
+const email = 'mailto:info@thebizplans.com';
 
 test.beforeEach(async ({ page }) => {
     await page.route('https://**/*', route => route.abort());
@@ -39,8 +39,8 @@ for (const width of [375, 768, 1440]) {
             await expect(blocks, route).toHaveCount(2);
             for (const block of await blocks.all()) {
                 await expect(block.locator(phone)).toHaveText('Call +1-647-896-8362');
-                await expect(block.getByRole('link', { name: 'Book Your Free 45-Minute Business Plan Consult' })).toHaveAttribute('href', booking);
-                await expect(block.getByText('Free 45-minute business plan consultation with Atul Jagga, CPA.')).toBeVisible();
+                await expect(block.getByRole('link', { name: 'Email Us' })).toHaveAttribute('href', email);
+                await expect(block.getByText('Contact Atul Jagga, CPA, about your business plan.')).toBeVisible();
                 const bounds = await block.boundingBox();
                 expect(bounds.x, route).toBeGreaterThanOrEqual(0);
                 expect(bounds.x + bounds.width, route).toBeLessThanOrEqual(width);
@@ -64,9 +64,8 @@ test('mobile actions leave room for chat and stay dismissed across pages', async
 
     await expect(bar).toBeVisible();
     await expect(bar.locator(phone)).toBeInViewport();
-    const consult = bar.getByRole('link', { name: 'Free 45-Min Consult' });
-    await expect(consult).toHaveAttribute('href', booking);
-    await expect(consult).toHaveAttribute('target', '_blank');
+    const emailAction = bar.getByRole('link', { name: 'Email Us' });
+    await expect(emailAction).toHaveAttribute('href', email);
     await expect(bar.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/16478968362');
     const bounds = await bar.boundingBox();
     const chat = await page.locator('.whatsapp-float').boundingBox();

@@ -7,7 +7,7 @@
         bar.className = "mobile-consult-bar";
         bar.setAttribute("aria-label", "Contact The Biz Plans");
         bar.innerHTML = '<a class="mobile-consult-bar__call" href="tel:+16478968362">Call +1-647-896-8362</a>' +
-            '<a href="/contact.html">Book a free consult</a>';
+            '<a href="mailto:info@thebizplans.com">Email Us</a>';
         document.body.appendChild(bar);
         document.body.classList.add("has-mobile-consult-bar");
 

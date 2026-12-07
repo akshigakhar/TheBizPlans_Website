@@ -32,37 +32,12 @@ function inlineLoader(node) {
       && !node.attrs.some(attribute => attribute.name === "src")) return "js";
 }
 
-function calendlyAttributes(node, replacements) {
-  const href = node.attrs.find(attribute => attribute.name === "href")?.value;
-  if (!href || !/^(?:https?:)?\/\//i.test(href.trim())) return;
-  const url = URL.parse(href, "https://thebizplans.com/");
-  if (!url || (url.hostname !== "calendly.com" && !url.hostname.endsWith(".calendly.com"))) return;
-
-  const location = node.sourceCodeLocation.startTag;
-  let missing = "";
-  for (const [name, value] of [["target", "_blank"], ["rel", "noopener"]]) {
-    const existing = node.attrs.find(attribute => attribute.name === name);
-    const markup = `${name}="${value}"`;
-    if (!existing) {
-      missing += ` ${markup}`;
-    } else if (existing.value !== value) {
-      const { startOffset, endOffset } = location.attrs[name];
-      replacements.push({ start: startOffset, end: endOffset, compact: markup });
-    }
-  }
-  if (missing) {
-    const end = location.endOffset - 1;
-    replacements.push({ start: end, end, compact: missing });
-  }
-}
-
 async function minifyPage(file) {
   const source = await readFile(file, "utf8");
   // Patch source offsets to preserve authored formatting and structured data.
   const replacements = [];
   const document = parse(source, { sourceCodeLocationInfo: true });
   for (const node of elements(document)) {
-    if (node.tagName === "a") calendlyAttributes(node, replacements);
     const location = node.sourceCodeLocation;
     const loader = location.endTag && inlineLoader(node);
     if (!loader) continue;

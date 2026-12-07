@@ -31,20 +31,16 @@ test('mobile navigation exposes accessible state and opens', async ({ page }) =>
   await expect(page.locator('#navbarCollapse')).toHaveClass(/show/);
 });
 
-test('global consultation links direct visitors to Calendly', async ({ page }) => {
+test('global contact actions keep the phone and email available', async ({ page }) => {
     await page.goto('/');
 
-    const calendlyUrl = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
-    const consultButtons = page.locator('.nav-cta');
-    await expect(consultButtons).toHaveCount(1);
-    for (const button of await consultButtons.all()) {
-        await expect(button).toHaveText('Free 45-Min Consult');
-        await expect(button).toHaveAttribute('href', calendlyUrl);
-        await expect(button).toHaveAttribute('target', '_blank');
-    }
-
-    await expect(page.locator('footer').getByRole('link', { name: 'Book Your Free 45-Minute Business Plan Consult', exact: true }))
-        .toHaveAttribute('href', calendlyUrl);
+    const email = 'mailto:info@thebizplans.com';
+    const headerEmail = page.locator('.nav-cta');
+    await expect(headerEmail).toHaveText('Email Us');
+    await expect(headerEmail).toHaveAttribute('href', email);
+    await expect(page.locator('.navbar-phone')).toHaveAttribute('href', 'tel:+16478968362');
+    await expect(page.locator('footer').getByRole('link', { name: 'Email Us', exact: true }))
+        .toHaveAttribute('href', email);
     await expect(page.locator('footer').getByRole('link', { name: 'Contact', exact: true }))
         .toHaveAttribute('href', 'contact.html');
 });
