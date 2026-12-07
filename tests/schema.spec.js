@@ -24,7 +24,7 @@ test('homepage ProfessionalService schema matches the visible NAP and business d
         openingHoursSpecification: {
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
             opens: '09:00',
-            closes: '17:00'
+            closes: '19:00'
         },
         areaServed: 'Canada',
         founder: { name: 'Atul Jagga' }
