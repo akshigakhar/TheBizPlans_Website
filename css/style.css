@@ -1370,3 +1370,17 @@ article table td, article table th { vertical-align: top; }
         outline-offset: -4px;
     }
 }
+
+/* Quote and email actions on the conversion pages. */
+.navbar .nav-cta[href="contact.html"],
+.site-footer__consult[href="mailto:info@thebizplans.com"] {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #1F3864;
+    --bs-btn-border-color: #BF8F00;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1F3864;
+    --bs-btn-hover-border-color: #BF8F00;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #1F3864;
+    --bs-btn-active-border-color: #BF8F00;
+}

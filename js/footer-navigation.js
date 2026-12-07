@@ -1,13 +1,15 @@
 (function (document, window) {
     "use strict";
 
+    var quoteLink = document.querySelector('.nav-cta[href="contact.html"]');
+
     if (!document.body.hasAttribute("data-commercial-call-actions") &&
         document.querySelector(".site-footer") && document.querySelector(".nav-cta")) {
         var bar = document.createElement("nav");
         bar.className = "mobile-consult-bar";
         bar.setAttribute("aria-label", "Contact The Biz Plans");
         bar.innerHTML = '<a class="mobile-consult-bar__call" href="tel:+16478968362">Call +1-647-896-8362</a>' +
-            '<a href="/contact.html">Book a free consult</a>';
+            (quoteLink ? '<a href="/contact.html">Get a Quote</a>' : '<a href="/contact.html">Book a free consult</a>');
         document.body.appendChild(bar);
         document.body.classList.add("has-mobile-consult-bar");
 

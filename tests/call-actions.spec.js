@@ -22,6 +22,11 @@ const routes = [
     '/calgary-business-plan-writers.html',
     '/business-plan-generator.html',
 ];
+const quoteRoutes = new Set([
+    '/', '/business-plan-writing-services.html', '/pricing.html',
+    '/bank-loan-business-plans.html', '/canada-small-business-financing-program.html',
+    '/financial-modeling.html',
+]);
 const phone = 'a[href="tel:+16478968362"]';
 const booking = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
 
@@ -35,12 +40,16 @@ for (const width of [375, 768, 1440]) {
         await page.setViewportSize({ width, height: 844 });
         for (const route of routes) {
             await page.goto(route);
+            const hasQuote = quoteRoutes.has(route);
             const blocks = page.locator('[data-call-block]');
             await expect(blocks, route).toHaveCount(2);
             for (const block of await blocks.all()) {
                 await expect(block.locator(phone)).toHaveText('Call +1-647-896-8362');
-                await expect(block.getByRole('link', { name: 'Book Your Free 45-Minute Business Plan Consult' })).toHaveAttribute('href', booking);
-                await expect(block.getByText('Free 45-minute business plan consultation with Atul Jagga, CPA.')).toBeVisible();
+                const action = hasQuote ? 'Get a Quote' : 'Book Your Free 45-Minute Business Plan Consult';
+                await expect(block.getByRole('link', { name: action })).toHaveAttribute('href', hasQuote ? 'contact.html' : booking);
+                const intro = hasQuote ? 'Talk to Atul Jagga, CPA, about your business plan.'
+                    : 'Free 45-minute business plan consultation with Atul Jagga, CPA.';
+                await expect(block.getByText(intro)).toBeVisible();
                 const bounds = await block.boundingBox();
                 expect(bounds.x, route).toBeGreaterThanOrEqual(0);
                 expect(bounds.x + bounds.width, route).toBeLessThanOrEqual(width);
@@ -64,9 +73,7 @@ test('mobile actions leave room for chat and stay dismissed across pages', async
 
     await expect(bar).toBeVisible();
     await expect(bar.locator(phone)).toBeInViewport();
-    const consult = bar.getByRole('link', { name: 'Free 45-Min Consult' });
-    await expect(consult).toHaveAttribute('href', booking);
-    await expect(consult).toHaveAttribute('target', '_blank');
+    await expect(bar.getByRole('link', { name: 'Get a Quote' })).toHaveAttribute('href', '/contact.html');
     await expect(bar.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/16478968362');
     const bounds = await bar.boundingBox();
     const chat = await page.locator('.whatsapp-float').boundingBox();
