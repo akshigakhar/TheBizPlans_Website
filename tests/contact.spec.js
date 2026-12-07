@@ -3,7 +3,9 @@ const { test, expect } = require('@playwright/test');
 test('contact form posts every required lead field directly to Web3Forms', async ({ page }) => {
     await page.goto('/contact.html');
 
+    await expect(page.getByRole('main')).toHaveCount(1);
     const form = page.locator('#contact-form');
+    await expect(form).toHaveCount(1);
     await expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
     await expect(form).toHaveAttribute('method', 'post');
     await expect(form.locator('[name="access_key"]')).toHaveValue('df77cdd7-6ba9-470c-bc93-726ca8d2bca2');
@@ -95,7 +97,8 @@ test('WhatsApp calls to action use the public business click-to-chat URL', async
 });
 
 test('WhatsApp redirect remains crawlable but is excluded from search results', async ({ page }) => {
-    await page.goto('/whatsapp.html');
-
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    // Read the fallback document before its client-side redirect runs.
+    const response = await page.request.get('/whatsapp.html');
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain('<meta name="robots" content="noindex, follow">');
 });

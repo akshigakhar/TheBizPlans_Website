@@ -6,12 +6,13 @@ const pages = [
   '/trucking-business-plans.html', '/toronto-business-plan-writers.html',
   '/vancouver-business-plan-writers.html', '/immigration-business-plans.html',
   '/blog-learning-hub.html', '/about-business-plan.html', '/pricing.html', '/contact.html',
-  '/business-plan-template.html', '/business-plan-generator.html'
+  '/business-plan-template.html', '/business-plan-generator.html', '/swot-analysis-business-plan/'
 ];
 
-const labels = ['Services', 'Financing', 'Industries', 'Free Tools', 'Learn', 'About'];
+const labels = ['Services', 'Samples', 'Free Tools', 'Financing', 'Industries', 'Learn', 'About', 'Pricing', 'Contact', 'Email Us'];
 
 test('representative public pages use the canonical accessible header', async ({ page }) => {
+  await page.route('https://**/*', route => route.abort());
   for (const path of pages) {
     await page.goto(path);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -21,8 +22,11 @@ test('representative public pages use the canonical accessible header', async ({
     await expect(nav.locator('#navbarCollapse > .navbar-nav')).toHaveCount(1);
     await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveCount(0);
     await expect(nav.locator('.navbar-phone')).toHaveAttribute('href', 'tel:+16478968362');
-    await expect(nav.locator('.nav-cta')).toHaveAttribute('href', /^(contact\.html|mailto:info@thebizplans\.com)$/);
-    for (const label of labels) await expect(nav.getByRole('link', { name: label, exact: true })).toHaveCount(1);
+    await expect(nav.locator('.nav-cta')).toHaveAttribute('href', 'mailto:info@thebizplans.com');
+    await expect(nav.locator('#navbarCollapse > .navbar-nav > li > a')).toHaveText(labels);
+    await expect(page.locator('footer')).toHaveCount(1);
+    await expect(page.locator('footer')).toContainText('5.0 from 8 Google reviews');
+    await expect(page.locator('footer')).toContainText('9:00 AM – 7:00 PM');
   }
 });
 
@@ -33,7 +37,8 @@ test('desktop dropdowns work without a visible caret and use 15px labels', async
   await expect(services).toHaveCSS('font-size', '15px');
   expect(await services.evaluate(el => getComputedStyle(el, '::after').display)).toBe('none');
   await services.click();
-  await expect(page.getByRole('link', { name: 'Business Plan Writing Services', exact: true })).toBeVisible();
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(nav.getByRole('link', { name: 'Business Plan Writers', exact: true })).toBeVisible();
   await expect(services).toHaveAttribute('aria-expanded', 'true');
 });
 

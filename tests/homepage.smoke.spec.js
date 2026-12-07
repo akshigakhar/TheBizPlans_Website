@@ -31,11 +31,11 @@ test('mobile navigation exposes accessible state and opens', async ({ page }) =>
   await expect(page.locator('#navbarCollapse')).toHaveClass(/show/);
 });
 
-test('homepage navigation and footer offer quote and email actions', async ({ page }) => {
+test('homepage navigation and footer offer email actions', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('.nav-cta')).toHaveText('Get a Quote');
-    await expect(page.locator('.nav-cta')).toHaveAttribute('href', 'contact.html');
+    await expect(page.locator('.nav-cta')).toHaveText('Email Us');
+    await expect(page.locator('.nav-cta')).toHaveAttribute('href', 'mailto:info@thebizplans.com');
     await expect(page.locator('footer').getByRole('link', { name: 'Email Us', exact: true }))
         .toHaveAttribute('href', 'mailto:info@thebizplans.com');
 });
