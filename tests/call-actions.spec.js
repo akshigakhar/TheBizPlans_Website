@@ -23,7 +23,7 @@ const routes = [
     '/business-plan-generator.html',
 ];
 const phone = 'a[href="tel:+16478968362"]';
-const booking = 'https://calendly.com/atul_jagga/business-plan-free-consult';
+const booking = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
 
 test.beforeEach(async ({ page }) => {
     await page.route('https://**/*', route => route.abort());

@@ -34,7 +34,7 @@ test('mobile navigation exposes accessible state and opens', async ({ page }) =>
 test('global consultation links direct visitors to Calendly', async ({ page }) => {
     await page.goto('/');
 
-    const calendlyUrl = 'https://calendly.com/atul_jagga/business-plan-free-consult';
+    const calendlyUrl = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&utm_medium=website&utm_campaign=free_consult';
     const consultButtons = page.locator('.nav-cta');
     await expect(consultButtons).toHaveCount(1);
     for (const button of await consultButtons.all()) {
