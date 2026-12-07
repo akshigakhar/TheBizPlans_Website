@@ -2,9 +2,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 
-const calendlyUrl = 'https://calendly.com/atul_jagga/business-plan-free-consult';
+const calendlyPath = 'https://calendly.com/atul_jagga/business-plan-free-consult';
+const calendlyUrl = 'https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult';
 
-test('all consultation links direct visitors to Calendly', () => {
+test('consultation links use the tagged Calendly destination', () => {
   const root = path.resolve(__dirname, '..');
   const pages = fs.readdirSync(root).filter(file => file.endsWith('.html'));
   const invalidLinks = [];
@@ -15,9 +16,9 @@ test('all consultation links direct visitors to Calendly', () => {
 
     for (const anchor of anchors) {
       const label = anchor.groups.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!/^book a consult(?:ation)?$/i.test(label)) continue;
-
       const href = anchor.groups.attributes.match(/href\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (!href?.startsWith(calendlyPath) && !/^book a consult(?:ation)?$/i.test(label)) continue;
+
       if (href !== calendlyUrl) invalidLinks.push(`${page}: ${label} -> ${href ?? 'missing href'}`);
     }
   }
