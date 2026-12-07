@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 MENU = """<div class="container-fluid sticky-top global-header">
   <div class="container">
-    <nav class="navbar navbar-expand-lg navbar-dark p-0" aria-label="Primary navigation">
+    <nav class="navbar navbar-expand-xl navbar-dark p-0" aria-label="Primary navigation">
       <a href="/" class="navbar-brand d-flex align-items-center">
         <img src="img/the-biz-plans-business-plan-consulting-logo.webp" alt="The Biz Plans logo" width="90" height="90" class="me-2" loading="lazy" decoding="async">
       </a>
@@ -18,7 +18,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
-        <ul class="navbar-nav list-unstyled ms-auto align-items-lg-center">
+        <ul class="navbar-nav list-unstyled ms-auto align-items-xl-center">
           <li class="nav-item dropdown">
             <a href="business-plan-writing-services.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
             <ul class="dropdown-menu bg-light mt-2">
@@ -105,7 +105,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
           </li>
           <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
           <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult" class="btn btn-light rounded-pill ms-lg-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
+          <li class="nav-item"><a href="https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult" class="btn btn-light rounded-pill ms-xl-2 nav-cta" target="_blank" rel="noopener">Free 45-Min Consult</a></li>
         </ul>
       </div>
       <a class="navbar-phone" href="tel:+16478968362">
@@ -120,7 +120,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
 
 NAV_PATTERN = re.compile(
     r'<div class="container-fluid sticky-top(?: global-header)?">\s*<div class="container">\s*'
-    r'<nav class="navbar navbar-expand-lg navbar-dark p-0"(?: aria-label="Primary navigation")?>.*?</nav>\s*</div>\s*</div>',
+    r'<nav class="navbar navbar-expand-(?:lg|xl) navbar-dark p-0"(?: aria-label="Primary navigation")?>.*?</nav>\s*</div>\s*</div>',
     re.DOTALL,
 )
 CLUSTER_NAV_PATTERN = re.compile(

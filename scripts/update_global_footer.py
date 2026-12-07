@@ -6,7 +6,7 @@ import argparse
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult"
+BOOKING_URL = "https://calendly.com/atul_jagga/business-plan-free-consult?utm_source=thebizplans.com&amp;utm_medium=website&amp;utm_campaign=free_consult"
 
 
 def links(items: list[tuple[str, str]]) -> str:
