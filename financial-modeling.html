@@ -54,7 +54,62 @@
   </style>
   <script src="js/schema.min.js" defer></script>
 
-  <script type="application/ld+json" data-page-faq>{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are business financial projections?","acceptedAnswer":{"@type":"Answer","text":"They are forward-looking estimates that translate operating and financial assumptions into expected revenue, expenses, cash movement, assets, liabilities and equity over a defined period."}},{"@type":"Question","name":"What financial statements are included?","acceptedAnswer":{"@type":"Answer","text":"Depending on the engagement, projections may include an income statement, cash-flow forecast and balance sheet, together with relevant supporting schedules."}},{"@type":"Question","name":"How many years should financial projections cover?","acceptedAnswer":{"@type":"Answer","text":"The appropriate period depends on the intended use, business stage and recipient. Near-term monthly detail and annual projections for later years may be useful, but the scope should reflect current lender, investor or program requirements."}},{"@type":"Question","name":"Can you prepare financial projections without a full business plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Biz Plans offers standalone financial-projection engagements when the narrative is already prepared or only a financial model is required."}},{"@type":"Question","name":"Can you use my historical financial statements?","acceptedAnswer":{"@type":"Answer","text":"Yes, where relevant and available. Historical statements and operating records can help establish a baseline, normalize costs and connect planned changes to the forecast."}},{"@type":"Question","name":"Can the projections be used for bank financing?","acceptedAnswer":{"@type":"Answer","text":"They can be prepared to support a bank-financing request by presenting cash flow, working capital, debt servicing and operating assumptions. Each lender makes its own decisions and may have specific requirements."}},{"@type":"Question","name":"Can the projections be used for investors?","acceptedAnswer":{"@type":"Answer","text":"They can support investor discussions by explaining growth assumptions, capital requirements, use of funds and the financial outlook. Investors assess opportunities independently."}},{"@type":"Question","name":"Do you prepare scenario or sensitivity analysis?","acceptedAnswer":{"@type":"Answer","text":"Where appropriate and included in the agreed scope, the model may test changes in key assumptions such as sales, pricing, margins, payroll, timing or financing costs."}},{"@type":"Question","name":"Are financial projections guaranteed to match actual results?","acceptedAnswer":{"@type":"Answer","text":"No. Projections are forward-looking estimates based on assumptions and information available when they are prepared. Actual results may differ."}},{"@type":"Question","name":"Why can projected profit differ from cash flow?","acceptedAnswer":{"@type":"Answer","text":"Profit includes non-cash expenses and sales that may not yet be collected. Cash flow also reflects working capital, equipment purchases, borrowing and principal repayments. Reconcile the statements rather than treating profit as available cash."}},{"@type":"Question","name":"How do I check that projected statements reconcile?","acceptedAnswer":{"@type":"Answer","text":"Closing cash must match the balance sheet, assets must equal liabilities plus equity, and debt and equipment balances must match their schedules. Reconcile profit to operating cash through non-cash items and working-capital changes."}}]}</script>
+  <script type="application/ld+json" data-page-faq>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a financial model, in one line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A linked forecast of profit, cash and position, built from documented drivers, that changes correctly when an assumption changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Startup or existing business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both — a startup model is driver-led; an existing-business model starts from your actuals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you need from me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Past financials if you have them, plus quotes, wage rates, rent and pipeline. Estimates are labelled as assumptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I update it myself later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — you receive the editable file, and assumptions sit in one place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "7 business days after all required information is provided."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call or email; fixed-fee quote within 1 business day."
+      }
+    }
+  ]
+}
+</script>
   <script src="/js/contact-tracking.min.js" defer></script>
 <link rel="stylesheet" href="/css/call-actions.css">
   <script type="application/ld+json">
@@ -200,313 +255,114 @@
   </div>
 </div>
 
-  <main class="financial-page">
-    <section id="hero" class="hero-section d-flex align-items-center text-white">
-      <div class="container py-5">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-9">
-            <div class="btn btn-sm border rounded-pill text-white px-3 mb-3">CPA-led financial modelling • Canada-wide</div>
-            <h1 class="display-4 fw-bold mb-4 text-white">Financial Projections &amp; Financial Modelling</h1><p class="credential-strip" style="font-size: .875em">Led by Atul Jagga — CPA (Ontario) · RCIC-IRB · MBA Finance &amp; Strategy (UBC) · 20+ years in corporate finance<br><span class="proof-price"><a href="/pricing.html#service-prices">$2,500 CAD + tax for a standalone financial model.</a></span></p>
-            <p class="lead mb-3 text-white"><a href="/">The Biz Plans</a> builds customized financial models for businesses preparing plans, seeking financing or investment, or evaluating an acquisition or strategic decision. The models turn business assumptions into projected financial statements, cash requirements and operating results.</p>
-            <p class="mb-4 text-white">Our projections reflect the economics of the individual business—not generic growth percentages or template assumptions.</p>
-            <a href="project-brief.html" class="btn btn-light rounded-pill px-4 me-2 mb-2">Request a Free Scope Assessment</a>
-            <a href="contact.html" class="btn btn-outline-light rounded-pill px-4 mb-2">Get a Quote</a>
-          </div>
+  <main>
+<section id="hero" class="hero-section text-white py-5">
+  <div class="container py-lg-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold text-white">Financial Modelling Services</h1>
+        <p class="lead mb-0">A standalone, CPA-built financial model — linked income, cash flow and balance sheet forecasts with every material assumption documented — for a lender file, an investor round, or your own decision.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn rounded-pill px-4 btn-light" href="tel:+16478968362">Call</a> <a class="btn rounded-pill px-4 btn-outline-light" href="mailto:info@thebizplans.com">Email</a> <a class="btn rounded-pill px-4 btn-outline-light" href="contact.html">Get a Quote</a></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="bg-white text-dark rounded-3 p-4">
+          <p class="h4">Standalone model $2,500 CAD + tax</p>
+          <ul class="mb-0">
+    <li>7 business days after all required information is provided</li>
+    <li>2 revisions included.</li>
+  </ul>
         </div>
       </div>
-    </section>
-    <section aria-label="Reviews and credentials" style="background-color: #1F3864; border-bottom: 4px solid #BF8F00;">
-      <ul class="container d-flex flex-wrap align-items-center justify-content-center gap-3 list-unstyled text-center text-white mb-0 py-3">
-        <li><strong>5.0 from 8 Google reviews</strong></li>
-        <li>Atul Jagga — CPA (Ontario), RCIC-IRB</li>
-        <li>20+ years of experience</li>
-        <li>Author of &quot;Business Plan Essentials&quot;</li>
-        <li><a class="text-white text-decoration-underline" href="https://www.cpaontario.ca/protecting-the-public/directories/member?searchFilter=%7B%22fullName%22%3A%22Atul+Jagga%22%7D">Verify in the CPA Ontario Member Directory</a></li>
-        <li><a class="text-white text-decoration-underline" href="https://register.college-ic.ca">Verify in the CICC Public Register</a></li>
-      </ul>
-    </section>
-<div class="container pt-4">
-  <p class="mb-0 p-3 bg-light" style="color: #1F3864; border: 1px dashed #BF8F00;">
-    <strong>TODO — Case study</strong><br>
-    Add a named case study with a verified dollar outcome.
-  </p>
+    </div>
+  </div>
+</section>
+
+<section class="py-3 border-bottom bg-light" aria-label="Reviews and credentials"><div class="container"><p class="mb-0"><a href="https://g.page/r/CeNRUswraY2hEAI/review">5.0 from 8 Google reviews</a> · <a href="https://www.cpaontario.ca/protecting-the-public/directories/member?searchFilter=%7B%22fullName%22%3A%22Atul+Jagga%22%7D">CPA (Ontario)</a> · <a href="https://register.college-ic.ca">RCIC-IRB (R711106)</a> · 20+ years.</p></div></section>
+
+<section class="py-5" aria-labelledby="what-you-get"><div class="container">
+  <h2 id="what-you-get">What you get</h2>
+  <ul class="mb-0">
+    <li>Three-year linked forecasts — income statement, cash flow and balance sheet that reconcile</li>
+    <li>Monthly detail for year one</li>
+    <li>Revenue, margin, staffing, rent and capital assumptions documented beside the numbers</li>
+    <li>Scenario and sensitivity view — base case and downside</li>
+    <li>Funding and repayment schedules where the model supports an application</li>
+    <li>The editable model file, not only a PDF.</li>
+  </ul>
+</div></section>
+
+<section class="py-5 bg-light" aria-labelledby="who-it-is-for"><div class="container">
+  <h2 id="who-it-is-for">Who it is for</h2>
+  <ul class="mb-0">
+    <li>You have a written plan and need lender-grade numbers.</li>
+    <li>You are testing a price, a hire, a location or an acquisition before committing.</li>
+    <li>Your lender or investor asked for projections your spreadsheet cannot defend.</li>
+  </ul>
+</div></section>
+
+<section class="py-5" aria-labelledby="what-the-reader-checks"><div class="container">
+  <h2 id="what-the-reader-checks">What the reader checks</h2>
+  <p>Whether the statements tie together, whether revenue follows from stated drivers (customers, price, capacity) rather than a growth percentage, and whether cash — not just profit — covers the plan. Most model failures are one of those three.</p>
+</div></section>
+
+<section class="py-5 bg-light" aria-labelledby="how-it-works"><div class="container">
+  <h2 id="how-it-works">How it works</h2>
+  <ol class="mb-0">
+    <li>Discuss needs.</li>
+    <li>Confirm scope — fixed fee in writing.</li>
+    <li>Provide information — your records, quotes and drivers; NDA available first.</li>
+    <li>We build the model — statements linked, assumptions documented.</li>
+    <li>Review and revise — 2 revisions included; we walk through the downside case with you.</li>
+    <li>Final delivery — model file plus a summary you can present.</li>
+  </ol>
+</div></section>
+
+<section class="py-5" aria-labelledby="pricing"><div class="container">
+  <h2 id="pricing">Pricing</h2>
+  <p>This service: $2,500 CAD + tax. Need the words as well? The <a href="business-plan-writing-services.html">complete plan ($4,000 + tax)</a> includes this model.</p>
+</div></section>
+
+<section class="py-5 bg-light" aria-labelledby="faqs"><div class="container">
+  <h2 id="faqs">Frequently asked questions</h2>
+  <div class="row g-3 mt-2">
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">What is a financial model, in one line?</summary><p class="mt-3 mb-0">A linked forecast of profit, cash and position, built from documented drivers, that changes correctly when an assumption changes.</p></details></div>
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">Startup or existing business?</summary><p class="mt-3 mb-0">Both — a startup model is driver-led; an existing-business model starts from your actuals.</p></details></div>
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">What do you need from me?</summary><p class="mt-3 mb-0">Past financials if you have them, plus quotes, wage rates, rent and pipeline. Estimates are labelled as assumptions.</p></details></div>
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">Can I update it myself later?</summary><p class="mt-3 mb-0">Yes — you receive the editable file, and assumptions sit in one place.</p></details></div>
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">How long?</summary><p class="mt-3 mb-0">7 business days after all required information is provided.</p></details></div>
+<div class="col-lg-6"><details class="h-100 p-4 bg-white border rounded"><summary class="fw-bold">How do I start?</summary><p class="mt-3 mb-0">Call or email; fixed-fee quote within 1 business day.</p></details></div>
 </div>
-<section class="container pt-4" aria-labelledby="what-you-get">
-  <div class="conversion-card bg-light" style="border-top: 4px solid #BF8F00 !important;">
-    <h2 class="h3 mb-3" id="what-you-get" style="color: #1F3864;">What you get</h2>
-    <div class="row g-3">
-      <div class="col-md-6">
-        <dl class="mb-0">
-          <dt>Starting price</dt>
-          <dd>Financial model <strong class="fs-5" style="color: #1F3864;">$2,500 + tax</strong></dd>
-          <dt>Turnaround</dt>
-          <dd>7 business days after all required information is provided</dd>
-          <dt>Length</dt>
-          <dd>40-45+ pages</dd>
-        </dl>
-        <p class="fw-bold mb-0">2 revisions included</p>
-      </div>
-      <div class="col-md-6">
-        <h3 class="h5" style="color: #1F3864;">What is included</h3>
-        <ul class="mb-0">
-          <li>Projected income statement</li>
-          <li>Cash-flow forecast</li>
-          <li>Projected balance sheet</li>
-          <li>Supporting schedules</li>
-          <li>Documented assumptions</li>
-        </ul>
-      </div>
-    </div>
-    <div class="d-flex flex-wrap gap-2 mt-3">
-      <a class="btn btn-dark rounded-pill" style="background-color: #1F3864; border-color: #1F3864;" href="tel:+16478968362">Call Now</a>
-      <a class="btn btn-outline-dark rounded-pill" href="mailto:info@thebizplans.com">Email Us</a>
-    </div>
-  </div>
-</section>
-<section class="container pt-4" aria-labelledby="service-deliverables-heading">
-  <div class="p-3 border rounded-3 bg-light">
-    <div class="row g-3">
-      <div class="col-md-6">
-        <h2 class="h4" id="service-deliverables-heading">What you receive</h2>
-        <p>Multi-year income statement, cash flow and balance sheet forecasts with supporting schedules and documented assumptions.</p>
-        <p class="mb-md-0"><strong>Standalone financial model · <a href="/pricing.html#service-prices">$2,500 CAD + tax</a></strong></p>
-      </div>
-      <div class="col-md-6">
-        <h3 class="h4">How it works</h3>
-        <ol class="mb-0">
-          <li><strong>Define the forecast requirements.</strong> Confirm the intended use and what the forecast needs to cover.</li>
-          <li><strong>Review available information.</strong> Review the financial and operating information for the business.</li>
-          <li><strong>Build the integrated forecast.</strong> Connect revenue, costs, staffing, investment, financing and working capital.</li>
-          <li><strong>Review the model.</strong> Check the assumptions and consistency of the model.</li>
-          <li><strong>Complete the agreed revisions.</strong> Update the model based on the review.</li>
-          <li><strong>Finalize the model.</strong> Complete the financial model with the agreed revisions.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <div data-call-block>
-    <div class="call-block">
-      <p>Talk to Atul Jagga, CPA, about your business plan.</p>
-      <div class="call-block-actions">
-        <a class="call-block-phone" href="tel:+16478968362">Call +1-647-896-8362</a>
-        <a href="contact.html">Get a Quote</a>
-      </div>
-    </div>
-  </div>
-</section>
+</div></section>
 
+<section class="py-5" aria-labelledby="learning-centre"><div class="container">
+  <h2 id="learning-centre">Learning Centre</h2>
+  <p>How evidence-based modelling works — assumptions, revenue drivers, margins, capital and monthly detail — is explained in full in the Learning Centre guide.</p><div class="d-flex flex-wrap gap-2 mt-3"><a class="btn rounded-pill px-4 btn-primary" href="financial-modelling-guide.html">Read the financial modelling guide</a></div>
+</div></section>
 
-<section class="container py-4" aria-labelledby="key-facts">
+<section class="py-5" aria-labelledby="related-services"><div class="container">
+  <h2 id="related-services">Related services</h2>
+  <ul class="mb-0">
+    <li><a href="business-plan-writing-services.html">Business Plan Writing ($4,000)</a></li>
+    <li><a href="bank-loan-business-plans.html">Bank Loan Plans ($3,500)</a></li>
+    <li><a href="feasibility-study-services.html">Feasibility Studies ($2,000)</a></li>
+  </ul>
+</div></section>
+
+<section class="bg-primary text-white py-5"><div class="container"><h2 class="text-white">Send the decision the model has to support.</h2><div class="d-flex flex-wrap gap-2 mt-3"><a class="btn rounded-pill px-4 btn-light" href="tel:+16478968362">Call</a> <a class="btn rounded-pill px-4 btn-outline-light" href="mailto:info@thebizplans.com">Email</a></div></div></section>
+
+<section class="py-5" aria-labelledby="key-facts"><div class="container">
   <h2 id="key-facts">Key facts</h2>
-  <div class="table-responsive">
-    <table class="table table-bordered align-middle" aria-labelledby="key-facts">
-      <tbody>
-        <tr><th scope="row">Published planning fee</th><td>Standalone financial model: $2,500 CAD + tax. See <a href="/pricing.html">published pricing</a>.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-
-    <section class="container py-5">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-7">
-          <p class="section-kicker mb-2">From operations to outcomes</p>
-          <p>For a distinct operating model, compare the <a href="blog-sample-insurance-agency-business-plan.html">insurance agency business plan sample</a>, which connects earned policy placements or renewals to staffing, working capital and repayment assumptions.</p><h2>What are business financial projections?</h2>
-          <p>A financial model converts operating assumptions into an integrated forecast. Depending on the business and engagement, those assumptions may cover:</p><ul><li>Sales volume, pricing, customer growth, product or service mix and margins.</li><li>Payroll, operating expenses and capital expenditures.</li><li>Financing, working capital and taxes.</li></ul>
-<p>For a worked operating and financial example, read the <a href="blog-sample-accounting-firm-business-plan.html">accounting firm business plan sample</a>. It illustrates monthly bookkeeping, payroll processing and year-end preparation for owner-managed service businesses, with fictional assumptions and linked three-year statements to adapt to your own evidence.</p>
-
-<p>For the distinction between direct costs and operating expenses, review our explanation of <a href="cogs-meaning.html">cost of goods sold and gross margin</a> before building the sales forecast.</p>
-          <p class="mb-0">The assumptions then feed the projected income statement, cash-flow forecast and balance sheet, making the connection between the plan and its expected financial effects clear. Before committing capital, use the <a href="financial-feasibility-study-guide.html">financial feasibility study framework</a> to test whether those forecasts support a viable decision. When the model must be developed with the complete narrative and market case, review our <a href="services.html">professional business plan writing services</a>.</p>
-        </div>
-        <div class="col-lg-5">
-          <div class="p-4 bg-primary rounded-3 shadow-sm">
-            <p class="text-white fw-bold mb-3">An integrated decision path</p>
-            <div class="model-flow" aria-label="Business assumptions flow through the financial model to support decisions">
-              <span>Assumptions</span><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Financial model</span><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Statements</span><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Decisions</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container-fluid bg-light py-5">
-      <div class="container">
-        <p class="section-kicker text-center mb-2">Model structure</p>
-        <h2 class="text-center mb-3">What's Included in the Financial Model</h2>
-        <p class="text-center mx-auto mb-5" style="max-width: 780px;">Depending on the engagement, the model may include the schedules and statements relevant to the business, its stage and the intended decision-maker.</p>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Revenue Forecast</h3><p class="mb-0">Model revenue using underlying drivers such as units, customers, pricing, utilization or capacity rather than an arbitrary increase.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Cost of Sales / Gross Margin</h3><p class="mb-0">Connect direct costs to sales activity, product or service mix and the economics of the business.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Staffing &amp; Payroll</h3><p class="mb-0">Reflect planned roles, compensation, hiring dates and related payroll costs.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Operating Expenses</h3><p class="mb-0">Forecast fixed and variable costs such as rent, marketing, professional fees and administration.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Capital Expenditures</h3><p class="mb-0">Model equipment, leasehold improvements, technology and other investments where relevant.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Working Capital</h3><p class="mb-0">Reflect inventory, receivables, payables and other cash-cycle requirements where applicable.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Financing</h3><p class="mb-0">Model debt or equity funding, interest and principal repayments where applicable.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Projected Income Statement</h3><p class="mb-0">Show projected revenue, expenses and profitability over the forecast period.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Cash-Flow Forecast</h3><p class="mb-0">Show the timing of cash inflows, outflows and potential financing requirements.</p></div></div>
-          <div class="col-md-6 col-lg-4"><div class="model-card"><h3>Projected Balance Sheet</h3><p class="mb-0">Connect assets, liabilities and equity to operating results and cash movement.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5">
-      <div class="row g-5">
-        <div class="col-lg-6">
-          <p class="section-kicker mb-2">Connected statements</p>
-          <h2>How do the projected financial statements connect?</h2>
-          <p>The projected income statement, cash flow and balance sheet should reconcile with one another rather than operate as disconnected schedules.</p>
-          <p class="fw-semibold mb-0">Operating assumptions → income statement → cash movement → balance sheet.</p>
-        </div>
-        <div class="col-lg-6">
-          <p class="section-kicker mb-2">Business logic first</p>
-          <h2>Financial Projections Built From Business Assumptions</h2>
-          <p>Important forecasts should have an identifiable operating or financial assumption behind them. Units, customers, pricing, capacity, staffing, margins, rent, marketing, inventory and financing provide the logic for the model.</p>
-          <p class="mb-0">A fixed percentage increase may be appropriate in limited circumstances, but it should not replace the actual drivers of the business.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="container-fluid bg-light py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-7">
-            <p class="section-kicker mb-2">One consistent story</p>
-            <h2>Financial Projections That Match the Business Plan</h2>
-            <p>When projections form part of a business plan, the narrative and model should describe the same strategy. Five planned hires should appear in payroll. A second location should bring rent, staffing, investment and a sales ramp-up. A $300,000 borrowing assumption should flow through financing proceeds, interest and principal repayment.</p>
-            <p class="mb-0">If you are still choosing a funding route, begin with our <a href="small-business-financing-canada.html">Canadian small-business financing guide</a>. We integrate modelling with <a href="bank-loan-business-plans.html">bank financing business plans</a>, <a href="investor-business-plan.html">investor business plans</a> and <a href="immigration-business-plans.html">immigration business plans</a> according to the engagement scope.</p>
-          </div>
-          <div class="col-lg-5">
-            <div class="p-4 border rounded-3 bg-white">
-              <h3 class="h5">Consistency check</h3>
-              <ul class="mb-0">
-                <li class="mb-2">Strategy aligns with operating assumptions</li>
-                <li class="mb-2">Staffing aligns with payroll</li>
-                <li class="mb-2">Investment aligns with capital spending</li>
-                <li>Funding aligns with cash flow and repayment</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5">
-      <p class="section-kicker text-center mb-2">Commercial applications</p>
-      <h2 class="text-center mb-5">When Financial Projections Are Used</h2>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg"><div class="use-card"><h3>Bank Financing</h3><p>Forecast cash flow, debt servicing, working capital and operating performance.</p><a href="bank-loan-business-plans.html">Explore bank loan business plans</a></div></div>
-        <div class="col-md-6 col-lg"><div class="use-card"><h3>Investors</h3><p>Explain growth assumptions, capital requirements, use of funds and financial outlook.</p><a href="investor-business-plan.html">Explore investor business plans</a></div></div>
-        <div class="col-md-6 col-lg"><div class="use-card"><h3>Immigration</h3><p>Connect investment, launch strategy, staffing, operations and projected performance.</p><a href="immigration-business-plans.html">Explore immigration business plans</a></div></div>
-        <div class="col-md-6 col-lg"><div class="use-card"><h3>Acquisitions</h3><p class="mb-0">Model transaction assumptions, financing, post-acquisition operations and cash flow.</p></div></div>
-        <div class="col-md-6 col-lg"><div class="use-card"><h3>Internal Planning</h3><p class="mb-0">Evaluate expansion, hiring, pricing, capital investment and other strategic decisions.</p></div></div>
-      </div>
-    </section>
-
-    <section class="container-fluid bg-light py-5">
-      <div class="container">
-        <h2 class="text-center mb-5">Start-Up &amp; Existing-Business Financial Projections</h2>
-        <div class="row g-4">
-          <div class="col-lg-6"><div class="model-card"><h3>Start-Up</h3><p>Start-up models may rely more heavily on market assumptions, capacity, pricing, launch timing, customer acquisition, staffing and initial investment.</p><p class="mb-0">The model translates the launch plan into the timing of revenue, costs and cash requirements.</p></div></div>
-          <div class="col-lg-6"><div class="model-card"><h3>Existing Business</h3><p>Existing-business models may incorporate historical statements, recent performance, normalized expenses, established margins, growth assumptions and planned changes.</p><p class="mb-0">Available income statements, balance sheets, tax returns, management accounts, sales reports, payroll and other operating information may provide a starting point. Historical results do not guarantee future performance.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5">
-      <div class="row g-5">
-        <div class="col-lg-6"><p class="section-kicker mb-2">Testing key drivers</p><h2>Scenario &amp; Sensitivity Analysis</h2><p>Where appropriate, a model may examine changes in sales volume, pricing, margins, payroll, financing costs, opening dates or capital expenditures. Sensitivity analysis helps identify the assumptions that materially affect cash flow and performance. The scenarios included depend on the agreed scope.</p></div>
-        <div class="col-lg-6"><p class="section-kicker mb-2">Operating threshold</p><h2>Break-Even Analysis</h2><p>Where relevant to the engagement, break-even analysis can help evaluate the sales or activity required for revenue to cover fixed and variable operating costs.</p></div>
-      </div>
-    </section>
-
-    <section class="container pb-5">
-      <div class="price-panel p-4 p-lg-5">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-8"><p class="section-kicker mb-2">Standalone or integrated</p><h2>Need Financial Projections Without a Full Business Plan?</h2><p>If your narrative business plan is already prepared, or you only require the financial model, The Biz Plans also offers standalone financial-projection engagements. Financial projections can also be developed as part of a complete business-plan engagement.</p><p class="mb-0">See how this service fits with our <a href="pricing.html">business-plan and financial-projection pricing</a>.</p></div>
-          <div class="col-lg-4 text-lg-center"><p class="fw-bold mb-1">Standalone Financial Projections</p><p class="price-amount mb-3"><a href="/pricing.html#service-prices">$2,500</a> <small class="fs-6">+ tax</small></p><a href="project-brief.html" class="btn btn-primary rounded-pill px-4">Request a Financial Projection Scope Assessment</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container-fluid bg-light py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6"><p class="section-kicker mb-2">Professional oversight</p><h2>CPA-Led Financial Review</h2><p>Atul Jagga, CPA (Ontario), RCIC-IRB, leads the financial modelling work at The Biz Plans. According to the agreed scope, the model is reviewed for mathematical consistency, reasonableness of assumptions, statement integration, cash flow, financing, working capital and relevant sensitivities.</p><p class="mb-0">This is business-planning and financial-modelling work—not an audit, review, compilation or other assurance engagement. Learn more about our <a href="about-business-plan.html">credentials and review approach</a> and see <a href="case-studies.html">Sample work &amp; plan library</a>.</p><p class="small mt-2 mb-0"><a href="https://www.cpaontario.ca/protecting-the-public/directories/member?searchFilter=%7B%22fullName%22%3A%22Atul+Jagga%22%7D" target="_blank" rel="noopener">CPA Ontario directory ↗</a> · <a href="https://register.college-ic.ca" target="_blank" rel="noopener">CICC register (R711106) ↗</a></p></div>
-          <div class="col-lg-6"><div class="p-4 bg-white border rounded-3"><h3 class="h5">Important context</h3><p class="mb-0">Financial projections are forward-looking estimates based on assumptions and information available at the time of preparation. Actual results may differ.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5">
-      <p class="section-kicker text-center mb-2">A defined workflow</p><h2 class="text-center mb-5">How We Develop the Financial Projections</h2>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg"><div class="process-card"><span class="text-primary fw-bold">01</span><h3 class="h5 mt-2">Business &amp; Objective</h3><p class="mb-0">Understand the business, intended use and forecast requirements.</p></div></div>
-        <div class="col-md-6 col-lg"><div class="process-card"><span class="text-primary fw-bold">02</span><h3 class="h5 mt-2">Information &amp; Assumptions</h3><p class="mb-0">Review available financial and operating information and establish forecast assumptions.</p></div></div>
-        <div class="col-md-6 col-lg"><div class="process-card"><span class="text-primary fw-bold">03</span><h3 class="h5 mt-2">Model Development</h3><p class="mb-0">Build the relevant revenue, cost, staffing, investment, financing and working-capital schedules.</p></div></div>
-        <div class="col-md-6 col-lg"><div class="process-card"><span class="text-primary fw-bold">04</span><h3 class="h5 mt-2">Integrated Forecast</h3><p class="mb-0">Prepare projected financial statements and supporting schedules.</p></div></div>
-        <div class="col-md-6 col-lg"><div class="process-card"><span class="text-primary fw-bold">05</span><h3 class="h5 mt-2">Review &amp; Finalization</h3><p class="mb-0">Review assumptions, model consistency and agreed revisions.</p></div></div>
-      </div>
-    </section>
-
-    <section class="container-fluid bg-primary text-white py-5">
-      <div class="container"><div class="row g-4 align-items-center"><div class="col-lg-8"><h2 class="text-white">Need Financial Projections for Your Business?</h2><p class="text-white mb-0">Tell us about the business, intended use, available historical information, financing or investment requirement and timeline. We can review the project and confirm the recommended financial-modelling scope.</p></div><div class="col-lg-4 text-lg-end"><a href="project-brief.html" class="btn btn-light rounded-pill px-4 me-2 mb-2">Request a Free Scope Assessment</a><a href="contact.html" class="btn btn-outline-light rounded-pill px-4 mb-2">Get a Quote</a></div></div></div>
-    </section>
-
-<section class="container py-4"><h2>How do you prepare inputs and review a financial model?</h2><p>Start with the decision the model must support. Identify the recipient, forecast period, reporting detail and questions to test before building schedules. An acquisition, a new location and a working-capital request can use similar statements while requiring different assumptions. Agree which schedules and scenarios belong in the engagement rather than assuming every model has the same deliverables.</p><p>Prepare historical statements where available, current balances, debt schedules, supplier quotes, payroll plans and sales evidence. Distinguish confirmed information from management estimates. For every material assumption, record its source, period and business rationale. If records are incomplete, identify the gap and discuss how it affects the forecast instead of treating missing information as zero.</p><p>Review the model by following transactions through the statements. An equipment purchase affects cash and assets; debt proceeds differ from sales; principal repayments differ from interest expense. Check whether the financing draw and repayment dates match the intended transaction. Compare projected sales with the people, capacity and marketing activity available to deliver them.</p><p>After reviewing the base case, change the assumptions most relevant to the decision and inspect cash as well as profit. Document the version, inputs and open questions so a later reader can understand what changed. For ongoing management needs, see <a href="fractional-cfo-services.html">fractional CFO services</a>; for a model accompanied by a full narrative, review <a href="business-plan-writing-services.html">business-plan writing services</a>. The <a href="canadian-business-plan-benchmarks-2026.html">Benchmarks study</a> provides additional context for assessing the presentation of planning evidence.</p></section>
-
-    <section class="container py-5" aria-labelledby="projections-guide-heading">
-      <h2 id="projections-guide-heading">Build financial projections from evidence</h2>
-      <p>Financial projections are estimates of future performance and financial position. Financial modelling is the process of connecting assumptions and calculations so that a change in sales, payment timing or funding flows through the statements. A forecast is a planning tool, not a promise of results.</p>
-      <h3 class="h4 mt-4">The three statements and their supporting schedules</h3>
-      <p><strong>Income statement:</strong> forecast revenue as units multiplied by net price, then deduct direct costs, operating expenses, depreciation, interest and taxes. It measures profit over a period, not the cash available in the bank. Separate fixed costs from costs that change with activity.</p>
-      <p><strong>Cash flow:</strong> schedule actual collections and payments, including inventory purchases, capital spending, taxes, loan proceeds and principal repayments. Start with opening cash and calculate closing cash each month. Under the indirect method, adjust profit for non-cash items and working-capital movements before adding investing and financing cash flows.</p>
-      <p><strong>Balance sheet:</strong> project closing cash, receivables, inventory, equipment, payables, debt and equity. Assets must equal liabilities plus equity. Depreciation reduces equipment’s carrying value; debt repayments reduce liabilities; retained profits increase equity unless distributed.</p>
-      <p>Build linked schedules for revenue, staffing, capital assets, receivables, inventory, payables, taxes and debt. Record each assumption’s source and date, distinguish historical results from forecasts and choose a horizon that meets the reader’s requirements. Monthly detail is especially useful through launch and seasonal peaks; later years can be summarized annually where appropriate.</p>
-      <h3 class="h4 mt-4">How lenders read financial projections</h3>
-      <p>A lender tests whether the business can meet its obligations when due, including in a weaker trading period. Expect questions about the owner’s contribution, sources and uses of funds, realistic sales capacity, payment delays, working-capital needs and existing debt. Reconcile historical statements to the forecast and explain material changes in margins or expenses.</p>
-      <p>Test your operating earnings assumptions with the <a href="ebitda-calculator.html">EBITDA and EBITDA margin calculator</a>, then reconcile the result to your cash-flow forecast.</p>
-      <p>Debt-service coverage compares a lender-defined measure of cash available for debt service with required debt payments. Definitions and acceptable levels vary: confirm the lender’s treatment of taxes, owner compensation, distributions and other adjustments. EBITDA alone does not show cash after working-capital investment, equipment purchases or principal repayments.</p>
-      <p>Review our <a href="business-loans-canada.html">business loans in Canada guide</a> for financing context and the <a href="canada-small-business-financing-program.html">Canada Small Business Financing Program guide</a> for program-specific preparation. A forecast does not establish eligibility or guarantee approval.</p>
-      <h3 class="h4 mt-4">Worked financial projections example: Maple Desk Repairs</h3>
-      <p><strong>Fictional and illustrative only.</strong> All figures are CAD assumptions for one operating year, not market benchmarks, credit terms, client results or tax advice. This simplified example excludes sales taxes and assumes an illustrative CAD 2,000 income-tax expense paid during the year; a real model must calculate applicable taxes and payment timing.</p>
-      <p>The fictional startup begins with CAD 20,000 cash funded entirely by owner equity, with no other opening assets or liabilities. It borrows CAD 30,000 at the start of the year and buys CAD 24,000 of equipment. It assumes 1,200 repairs at CAD 100 each, generating CAD 120,000 revenue. The capacity check is 100 repairs per month, matched against paid technician hours and travel time.</p>
-      <dl>
-        <dt>Projected income statement</dt><dd>Revenue 120,000 − direct costs 36,000 = gross profit 84,000. Cash operating expenses of 60,000 include owner compensation and payroll. Depreciation of 4,000 and interest of 2,000 leave profit before tax of 18,000. Tax expense of 2,000 leaves net income of 16,000.</dd>
-        <dt>Projected cash flow</dt><dd>Customers pay 110,000, leaving receivables of 10,000. Direct-cost cash payments are 31,000, leaving payables of 5,000; there is no inventory. Operating cash is 110,000 − 31,000 − 60,000 − 2,000 interest − 2,000 taxes = 15,000. Closing cash is opening 20,000 + operating 15,000 − equipment 24,000 + borrowing 30,000 − principal repayments 6,000 = 35,000.</dd>
-        <dt>Projected closing balance sheet</dt><dd>Cash 35,000 + receivables 10,000 + net equipment 20,000 = assets 65,000. Payables 5,000 + closing debt 24,000 + owner equity 20,000 + retained profit 16,000 = liabilities and equity 65,000. No dividends or owner drawings are assumed.</dd>
-      </dl>
-      <p>The statements reconcile: net income 16,000 + depreciation 4,000 − increased receivables 10,000 + increased payables 5,000 = operating cash 15,000. Profit of 16,000 differs from both operating cash and closing cash. The borrowing adds cash without creating revenue, and principal repayments reduce cash and debt without becoming an income-statement expense.</p>
-      <p><strong>Downside test:</strong> if repairs fall 20% to 960 at the same price and direct costs remain 30% of sales, revenue becomes 96,000 and gross profit becomes 67,200. With other income-statement costs unchanged, pre-tax profit becomes 1,200, compared with 18,000 in the base case. Recalculate taxes, collection timing and monthly cash rather than assuming the original repayment cushion survives. Annual closing cash cannot prove that every month stays funded.</p>
-      <h3 class="h4 mt-4">Common financial modelling errors</h3>
-      <ul><li>Growing sales by a fixed percentage without enough customers, staff or equipment to deliver them.</li><li>Recording invoices as immediate cash or omitting inventory and supplier payment timing.</li><li>Expensing loan principal, treating borrowing as revenue or forgetting interest and repayment schedules.</li><li>Deducting equipment purchases twice instead of separating capital expenditure from depreciation.</li><li>Leaving out owner compensation, payroll costs, taxes, seasonality or pre-opening expenses.</li><li>Balancing the model with an unexplained cash plug instead of correcting broken links.</li><li>Presenting one optimistic annual scenario without checking monthly funding gaps and downside sensitivity.</li></ul>
-      <p>For an initial cost inventory, try the <a href="daycare-cost-calculator.html">daycare startup cost calculator</a> or the <a href="construction-cost-calculator.html">construction startup cost calculator</a> where the industry fits. Calculator outputs are starting assumptions to verify against actual quotes, not complete integrated projections. For help combining the forecast and narrative, explore our <a href="services.html">business plan writing and financial planning services</a>.</p>
-    </section>
-
-    <section class="container py-5" aria-labelledby="financial-faq-heading">
-      <p class="section-kicker text-center mb-2">Questions before you begin</p><h2 id="financial-faq-heading" class="text-center mb-4">Frequently Asked Questions About Financial Projections</h2>
-      <div class="faq-list mx-auto" style="max-width: 900px;">
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">What are business financial projections?</h3></summary><p class="mt-3 mb-0">They are forward-looking estimates that translate operating and financial assumptions into expected revenue, expenses, cash movement, assets, liabilities and equity over a defined period.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">What financial statements are included?</h3></summary><p class="mt-3 mb-0">Depending on the engagement, projections may include an income statement, cash-flow forecast and balance sheet, together with relevant supporting schedules.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">How many years should financial projections cover?</h3></summary><p class="mt-3 mb-0">The appropriate period depends on the intended use, business stage and recipient. Near-term monthly detail and annual projections for later years may be useful, but the scope should reflect current lender, investor or program requirements.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Can you prepare financial projections without a full business plan?</h3></summary><p class="mt-3 mb-0">Yes. The Biz Plans offers standalone financial-projection engagements when the narrative is already prepared or only a financial model is required.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Can you use my historical financial statements?</h3></summary><p class="mt-3 mb-0">Yes, where relevant and available. Historical statements and operating records can help establish a baseline, normalize costs and connect planned changes to the forecast.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Can the projections be used for bank financing?</h3></summary><p class="mt-3 mb-0">They can be prepared to support a bank-financing request by presenting cash flow, working capital, debt servicing and operating assumptions. Each lender makes its own decisions and may have specific requirements.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Can the projections be used for investors?</h3></summary><p class="mt-3 mb-0">They can support investor discussions by explaining growth assumptions, capital requirements, use of funds and the financial outlook. Investors assess opportunities independently.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Do you prepare scenario or sensitivity analysis?</h3></summary><p class="mt-3 mb-0">Where appropriate and included in the agreed scope, the model may test changes in key assumptions such as sales, pricing, margins, payroll, timing or financing costs.</p></details>
-        <details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Are financial projections guaranteed to match actual results?</h3></summary><p class="mt-3 mb-0">No. Projections are forward-looking estimates based on assumptions and information available when they are prepared. Actual results may differ.</p></details>
-<details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">Why can projected profit differ from cash flow?</h3></summary><p class="mt-3 mb-0">Profit includes non-cash expenses and sales that may not yet be collected. Cash flow also reflects working capital, equipment purchases, borrowing and principal repayments. Reconcile the statements rather than treating profit as available cash.</p></details>
-<details><summary class="fw-bold"><h3 class="d-inline fw-bold mb-0" style="font-size: inherit;">How do I check that projected statements reconcile?</h3></summary><p class="mt-3 mb-0">Closing cash must match the balance sheet, assets must equal liabilities plus equity, and debt and equipment balances must match their schedules. Reconcile profit to operating cash through non-cash items and working-capital changes.</p></details>
-      </div>
-    </section>
-
-    <aside class="container pb-5" aria-labelledby="related-pages-heading"><div class="p-4 border rounded-3"><h2 id="related-pages-heading" class="h4">Plan the next step</h2><p>Review our <a href="/">professional business planning support</a>, compare <a href="pricing.html">pricing for business plans and projections</a>, see our <a href="case-studies.html">Sample work &amp; plan library</a>, or <a href="project-brief.html">request a scope assessment</a>.</p><a href="contact.html">Contact The Biz Plans</a></div></aside>
-
-
-  <aside class="container pb-4" aria-label="Related educational story"><p class="mb-0">A short founder story shows <a href="blog-investor-stopped-at-page-three.html">why investors ask where ambitious growth projections come from</a>.</p></aside>
-  <aside class="container pb-5" aria-label="Related financing resource"><p class="mb-0">Entrepreneurs preparing a financing request can also review our guide to <a href="business-development-bank-of-canada.html">BDC financing</a> and projection considerations.</p></aside>
-<p class="container mb-4"><a href="/blog-sample-accounting-firm-business-plan.html#financial-projections">See a sample</a> — worked income, cash flow and balance sheet projections for an accounting firm.</p>
+  <dl class="row mb-0">
+    <dt class="col-md-3">Service</dt><dd class="col-md-9">Standalone financial model</dd>
+    <dt class="col-md-3">Price</dt><dd class="col-md-9">$2,500 CAD + tax</dd>
+    <dt class="col-md-3">Turnaround</dt><dd class="col-md-9">7 business days after all required information is provided</dd>
+    <dt class="col-md-3">Revisions</dt><dd class="col-md-9">2 included</dd>
+    <dt class="col-md-3">Statements</dt><dd class="col-md-9">income, cash flow, balance sheet, linked</dd>
+    <dt class="col-md-3">Led by</dt><dd class="col-md-9">Atul Jagga, CPA (Ontario).</dd>
+  </dl>
+</div></section>
 </main>
+
 <aside class="container my-4" aria-label="Related market sizing guide"><p>Planning your revenue assumptions? Read our <a href="tam-sam-som.html">TAM SAM SOM guide with a Canadian market-sizing example</a>.</p></aside>
 
 <div class="container" data-call-block>
