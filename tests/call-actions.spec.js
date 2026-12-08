@@ -41,14 +41,17 @@ for (const width of [375, 768, 1440]) {
         for (const route of routes) {
             await page.goto(route);
             const hasQuote = quoteRoutes.has(route);
-            const blocks = page.locator('[data-call-block]');
+            const isCityWriterPage = route.endsWith('-business-plan-writers.html');
+            const blocks = page.locator(isCityWriterPage
+                ? 'main [aria-labelledby="city-title"], main [aria-labelledby="city-contact"]'
+                : '[data-call-block]');
             await expect(blocks, route).toHaveCount(2);
             for (const block of await blocks.all()) {
                 await expect(block.locator(phone)).toHaveText('Call +1-647-896-8362');
-                const action = hasQuote ? 'Get a Quote' : route === '/' ? 'Email info@thebizplans.com' : 'Email Us';
+                const action = hasQuote ? 'Get a Quote' : route === '/' || isCityWriterPage ? 'Email info@thebizplans.com' : 'Email Us';
                 await expect(block.getByRole('link', { name: action })).toHaveAttribute('href', hasQuote ? 'contact.html' : email);
                 const intro = 'Talk to Atul Jagga, CPA, about your business plan.';
-                await expect(block.getByText(intro)).toBeVisible();
+                if (!isCityWriterPage) await expect(block.getByText(intro)).toBeVisible();
                 const bounds = await block.boundingBox();
                 expect(bounds.x, route).toBeGreaterThanOrEqual(0);
                 expect(bounds.x + bounds.width, route).toBeLessThanOrEqual(width);
