@@ -16,34 +16,23 @@ def links(items: list[tuple[str, str]]) -> str:
     return "\n".join(lines)
 
 
-def group(title: str, items: list[tuple[str, str]], visible: int | None = None, disclosure_label: str | None = None) -> str:
-    group_id = title.lower().replace(" ", "-")
-    visible = visible or len(items)
-    primary, additional = items[:visible], items[visible:]
-    additional_markup = ""
-    if additional:
-        disclosure_label = disclosure_label or title
-        additional_id = f"footer-{group_id}-additional"
-        additional_markup = f'''\n            <li class="site-footer__additional" id="{additional_id}" hidden><ul>
-{links(additional)}
-            </ul></li>
-            <li class="site-footer__more-item"><button class="site-footer__more" type="button" aria-expanded="false" aria-controls="{additional_id}" data-label-more="See All {disclosure_label}" data-label-less="Show Fewer {disclosure_label}">See All {disclosure_label}</button></li>'''
-    return f'''        <nav class="site-footer__group" aria-label="{title}">
-          <h2>{title}</h2>
-          <button class="site-footer__category-toggle" type="button" aria-expanded="true" aria-controls="footer-{group_id}-links">{title}</button>
-          <ul id="footer-{group_id}-links" class="site-footer__links">
-{links(primary)}{additional_markup}
-          </ul>
-        </nav>'''
+def group(title: str, items: list[tuple[str, str]]) -> str:
+    return f'''      <nav class="site-footer__group" aria-label="{title}">
+        <h2>{title}</h2>
+        <ul class="site-footer__links">
+{links(items)}
+        </ul>
+      </nav>'''
 
 
-GROUPS = [
-    ("Services", [("Business Plan Writers", "/business-plan-writing-services.html"), ("Bank Loan Plans", "bank-loan-business-plans.html"), ("CSBFP Plans", "canada-small-business-financing-program.html"), ("Investor Plans", "investor-business-plan.html"), ("Immigration Plans", "immigration-business-plans.html"), ("Financial Modelling", "financial-modeling.html"), ("Plan Review", "business-plan-review.html"), ("View All Services", "services.html")]),
+SERVICES = [("Business Plan Writers", "/business-plan-writing-services.html"), ("Bank Loan Plans", "bank-loan-business-plans.html"), ("CSBFP Plans", "canada-small-business-financing-program.html"), ("Investor Plans", "investor-business-plan.html"), ("Immigration Plans", "immigration-business-plans.html"), ("Financial Modelling", "financial-modeling.html"), ("Plan Review", "business-plan-review.html"), ("View All Services", "services.html")]
+RESOURCE_GROUPS = [
     ("Financing", [("CSBFP", "canada-small-business-financing-program.html"), ("BDC", "business-development-bank-of-canada.html"), ("RBC", "royal-bank-of-canada.html"), ("TD", "td-canada-trust.html"), ("Scotiabank", "scotiabank.html"), ("CIBC", "cibc.html"), ("FCC", "farm-credit-canada.html"), ("How Banks Evaluate Plans", "how-banks-evaluate-business-plans.html")]),
-    ("Samples & Free Tools", [("Sample Library", "sample-business-plans.html"), ("Plan Generator", "business-plan-generator.html"), ("Calculators", "business-calculators.html"), ("Free Template", "free-business-plan-template.html"), ("Benchmarks 2026", "canadian-business-plan-benchmarks-2026.html"), ("Daycare Sample", "blog-sample-daycare-business-plan.html"), ("Pharmacy Sample", "blog-sample-pharmacy-business-plan.html"), ("Liquor Store Sample", "blog-sample-liquor-store-business-plan.html")]),
-    ("Industries", [("Marine", "marine-business-plans.html"), ("Logistics", "logistics-business-plans.html"), ("Medical Services", "medical-services-business-plans.html"), ("Daycare", "daycare-business-plans.html"), ("Food & Franchise", "food-franchise-business-plans.html"), ("Construction", "construction-business-plans.html"), ("View All Industries", "industry-business-plans.html")]),
-    ("Company", [("About", "/about.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Books", "books.html"), ("Referral Partners", "partners.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html")]),
+    ("Samples &amp; Free Tools", [("Sample Library", "sample-business-plans.html"), ("Plan Generator", "business-plan-generator.html"), ("Calculators", "business-calculators.html"), ("Free Template", "free-business-plan-template.html"), ("Benchmarks 2026", "canadian-business-plan-benchmarks-2026.html"), ("Daycare Sample", "blog-sample-daycare-business-plan.html"), ("Pharmacy Sample", "blog-sample-pharmacy-business-plan.html"), ("Liquor Store Sample", "blog-sample-liquor-store-business-plan.html")]),
+    ("Industries", [("Marine", "marine-business-plans.html"), ("Logistics", "logistics-business-plans.html"), ("Medical Services", "medical-services-business-plans.html"), ("Daycare", "daycare-business-plans.html"), ("Food &amp; Franchise", "food-franchise-business-plans.html"), ("Construction", "construction-business-plans.html"), ("View All Industries", "industry-business-plans.html")]),
 ]
+COMPANY = [("About &amp; Credentials", "/about.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Books", "books.html"), ("Referral Partners", "partners.html"), ("Pricing", "pricing.html"), ("Contact", "contact.html")]
+
 # Business Plan Writers by City: Toronto first, then the other Greater
 # Toronto Area cities, then the rest. Every city writer page on the site.
 CITIES = [
@@ -57,25 +46,41 @@ EMAIL_ACTION = (
     'href="mailto:info@thebizplans.com">Email Us</a>'
 )
 
-GOOGLE_REVIEW_LINK = '          <li><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 from 8 Google reviews</a></li>'
-
 FOOTER = f'''<footer id="footer" class="site-footer">
-  <div class="container">
+  <div class="site-footer__cta">
+    <div class="container site-footer__cta-inner">
+      <h2>Ready to start?</h2>
+      <a class="btn site-footer__call" href="tel:+16478968362" aria-label="Call +1-647-896-8362">+1-647-896-8362</a>
+    </div>
+  </div>
+  <div class="container site-footer__body">
     <div class="site-footer__grid">
       <section class="site-footer__brand" aria-labelledby="footer-brand-heading">
-        <img src="img/the-biz-plans-business-plan-consulting-logo.webp" alt="The Biz Plans" width="96" height="96" loading="lazy" decoding="async">
-        <h2 id="footer-brand-heading">The Biz Plans</h2>
+        <h2 id="footer-brand-heading">
+          <img src="img/the-biz-plans-business-plan-consulting-logo.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
+          The Biz Plans
+        </h2>
         <p class="site-footer__brand-copy">CPA-led business plans for bank loans, investors and immigration.</p>
+        <a class="site-footer__review" href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 from 8 Google reviews</a>
+      </section>
+{group("Services", SERVICES)}
+{group("Company", COMPANY)}
+      <section aria-labelledby="footer-contact-heading">
+        <h2 id="footer-contact-heading">Contact</h2>
         <ul class="site-footer__contact">
-          <li>Phone: <a href="tel:+16478968362">+1-647-896-8362</a></li>
-          <li>51 Burnhamill Pl, Toronto, ON M9C 3S3</li>
-          <li>Mon–Fri 9:00 AM – 7:00 PM</li>
-{GOOGLE_REVIEW_LINK}
+          <li><address>51 Burnhamill Pl,<br>Toronto, ON M9C 3S3</address></li>
+          <li><a href="tel:+16478968362">+1-647-896-8362</a></li>
         </ul>
+        <p class="site-footer__hours">Mon–Fri 9:00 AM – 7:00 PM</p>
 {EMAIL_ACTION}
       </section>
-{chr(10).join(group(*group_data) for group_data in GROUPS)}
     </div>
+    <details class="site-footer__resources">
+      <summary>Financing, industries, samples &amp; tools</summary>
+      <div class="site-footer__resource-grid">
+{chr(10).join(group(*group_data) for group_data in RESOURCE_GROUPS)}
+      </div>
+    </details>
     <section id="locations-footer" class="site-footer__cities" aria-labelledby="footer-cities-heading">
       <h2 id="footer-cities-heading">Business Plan Writers by City</h2>
       <ul class="site-footer__city-links">
@@ -87,11 +92,9 @@ FOOTER = f'''<footer id="footer" class="site-footer">
       <ul class="site-footer__legal">
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms</a></li>
-        <li><a href="tel:+16478968362">+1-647-896-8362</a></li>
       </ul>
     </div>
   </div>
-  <script src="js/footer-navigation.min.js" defer></script>
 </footer>'''
 
 FOOTER_PATTERN = re.compile(r'<footer\b[^>]*>.*?</footer>', re.DOTALL)

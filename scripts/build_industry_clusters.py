@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 import re
 
+from update_global_footer import footer_for_page
+
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://thebizplans.com"
 
@@ -81,7 +83,7 @@ def layout(title: str, description: str, canonical: str, body: str, crumbs: list
     return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | The Biz Plans</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{HOST}/{canonical}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{HOST}/{canonical}"><meta property="og:type" content="article"><link href="img/favicon.ico" rel="icon"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet"><link href="css/bootstrap.min.css" rel="stylesheet"><link href="css/style.css" rel="stylesheet"><script type="application/ld+json">{json.dumps(schema, separators=(',', ':'))}</script></head><body>
 <header class="cluster-header"><div class="container-fluid sticky-top"><div class="container"><nav class="cluster-nav" aria-label="Primary"><a href="/" class="cluster-brand"><img src="img/bizplanlogo.png" width="72" height="72" loading="lazy" alt="The Biz Plans"><span>The Biz Plans</span></a><div><a href="industry-business-plans.html">Industries</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a class="btn btn-light rounded-pill" href="project-brief.html">Start a project</a></div></nav></div></div></header>
 <main><div class="container"><nav class="cluster-breadcrumb" aria-label="Breadcrumb">{breadcrumb}</nav></div>{body}</main>
-<footer class="cluster-footer"><div class="container d-md-flex justify-content-between"><p>© {date.today().year} The Biz Plans. Professional business planning in Canada.</p><p><a href="editorial-policy.html">Editorial policy</a> · <a href="privacy-policy.html">Privacy</a> · <a href="contact.html">Contact</a></p></div></footer></body></html>'''
+{footer_for_page(canonical)}</body></html>'''
 
 def build_page(slug: str, kind: str, data: tuple[str, ...]) -> str:
     name = data[0]; label, note = PAGE_TYPES[kind]; fn = filename(slug, kind)
