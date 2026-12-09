@@ -38,9 +38,9 @@ h2 { margin-bottom: 1.1rem; font-size: clamp(1.75rem, 3.2vw, 2.1rem); line-heigh
 h3, .h3 { font-size: clamp(1.3rem, 2vw, 1.52rem); line-height: 1.28; }
 p, li { color: var(--internal-muted); }
 section p:last-child, .card p:last-child { margin-bottom: 0; }
-section ul:not(.navbar-nav):not(.dropdown-menu):not(.site-footer__links),
+section ul:not(.navbar-nav):not(.dropdown-menu):not(.site-footer ul),
 section ol { padding-left: 1.2rem; }
-section li + li { margin-top: .45rem; }
+section li + li:not(.site-footer li) { margin-top: .45rem; }
 
 .card, .conversion-card, .service-item, .feature-box, .faq-item,
 .accordion-item, article {
