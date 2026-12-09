@@ -32,7 +32,7 @@ brampton-csbfp-business-plan.html brewery-business-plans.html business-plan-revi
 cim-services.html dealership-business-plans.html dental-clinic-business-plan.html
 e-commerce-business-plan.html feasibility-study-services.html
 financial-modeling.html fintech-business-plans.html food-franchise-business-plans.html
-fractional-cfo-services.html franchise-business-plans.html hamilton-csbfp-business-plan.html index.html
+franchise-business-plans.html hamilton-csbfp-business-plan.html index.html
 indigenous-business-plan.html innovation-business-plan.html investor-business-plan.html
 marine-business-plans.html marketing-growth-strategy.html medical-services-business-plans.html
 mobile-app-business-plans.html partner-buyout-business-plan.html partners.html pricing.html
@@ -57,7 +57,6 @@ PROOF_PRICES = {
     "eb5-business-plan-service.html": f"Standard package: {PLAN_PRICE}.",
     "startup-visa-business-plan.html": f"Standard package: {PLAN_PRICE}.",
     "feasibility-study-services.html": "Feasibility study: $2,000 CAD.",
-    "fractional-cfo-services.html": f"Related service: {MODEL_PRICE}.",
     "business-plan-review.html": "Business plan review: quoted after scope review.",
 }
 
