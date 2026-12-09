@@ -4,7 +4,8 @@ from pathlib import Path
 from html import escape
 import json, re
 from build_credential_strips import credential_strip
-from update_global_footer import FOOTER
+from update_global_footer import footer_for_page
+from update_global_menu import menu_for_page
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,12 +48,6 @@ CITIES = [
 ("Dallas","Texas","United States","Dallas-Fort Worth", "corporate headquarters, inland logistics and sustained regional population growth", "logistics, financial services, healthcare, construction and enterprise technology", "multi-city competition, highway-based delivery, hiring and scalable site economics", [("Dallas Small Business Center", "https://dallascityhall.com/", "City assistance, contracting and capital-navigation resources."),("Texas Product Development and Small Business Incubator Fund", "https://gov.texas.gov/business/page/product-development-and-small-business-incubator-fund", "Asset-backed financing for qualifying product development and incubator projects."),("SBA Dallas-Fort Worth", "https://www.sba.gov/district/dallas-fort-worth", "Local federal loan-program guidance and counseling partners.")], "municipality-by-municipality incentives, distribution radius, corporate sales pipelines and site access"),
 ("San Jose","California","United States","Silicon Valley", "unmatched technology customers and talent paired with exceptionally high operating costs", "enterprise software, semiconductors, AI, climate tech and specialist services", "technical payroll, runway, customer concentration and milestone-based financing", [("San Jose Office of Economic Development", "https://www.sanjoseca.gov/your-government/departments-offices/economic-development", "Official city business assistance and current program navigation."),("California Grants Portal", "https://www.grants.ca.gov/", "Official search tool for open California grants and stated eligibility."),("California IBank Small Business Finance Center", "https://ibank.ca.gov/small-business/", "State loan-guarantee and financing programs delivered with participating partners.")], "talent costs, lengthy enterprise sales, intellectual-property strategy and dependence on a few major customers"),
 ]
-
-def navbar():
-    source=(ROOT/'index.html').read_text(encoding='utf-8')
-    m=re.search(r'(<div class="container-fluid sticky-top">.*?</nav>\s*</div>\s*</div>)', source, re.S)
-    if not m: raise RuntimeError('navbar not found')
-    return m.group(1)
 
 def local_business_provider():
     homepage = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -103,7 +98,7 @@ def page(city, region, country, area, thesis, sectors, modeling, funds, local):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="https://thebizplans.com/{slug}"><link href="img/favicon.ico" rel="icon"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.min.css" rel="stylesheet"><link href="css/bootstrap.min.css" rel="stylesheet"><link href="css/style.min.css" rel="stylesheet"><script src="js/schema.min.js" defer></script><script type="application/ld+json">{json.dumps(schema)}</script></head>
-<body>{navbar()}
+<body>{menu_for_page(slug)}
 <main><section class="hero-section d-flex align-items-center text-white"><div class="container py-5"><div class="row"><div class="col-lg-8"><span class="btn btn-sm border rounded-pill text-white px-3 mb-3">{escape(city)} · {escape(region)}</span><h1 class="display-4 fw-bold text-white">{escape(h1)}</h1>{credential_strip()}<p class="lead text-white">{escape(intro)}{intro_suffix}</p><a href="project-brief.html" class="btn btn-light py-3 px-5 rounded-pill">Request a {escape(city)} plan assessment</a></div></div></div></section>
 <section class="container py-5"><div class="row g-5 align-items-center"><div class="col-lg-7"><p class="text-primary fw-bold text-uppercase">The local opportunity</p><h2>Why {escape(city)} changes the business-plan case</h2><p>{escape(city)} offers {escape(thesis)}. That opportunity only becomes persuasive when the plan translates it into a defined customer, reachable trade area and operating model.</p><p>Our starting point is not a recycled {nationality} market summary. We examine {escape(local)}. For businesses in {escape(sectors)}, that local lens helps a lender or investor see why this location, team and launch sequence fit together.</p></div><div class="col-lg-5"><div class="bg-light rounded-3 p-4"><h3 class="h5">The {escape(city)} planning brief</h3><ul class="mb-0"><li>Primary geography: {escape(area)}</li><li>Priority sectors: {escape(sectors)}</li><li>Core modeling issue: {escape(modeling)}</li><li>Funding is verified before submission</li></ul></div></div></div></section>
 <section class="bg-light py-5"><div class="container"><p class="text-primary fw-bold text-uppercase">Our city-specific approach</p><h2>A plan designed around the decision</h2><div class="row g-4 mt-2"><div class="col-md-4"><div class="bg-white p-4 rounded-3 h-100"><span class="display-6 text-primary">01</span><h3 class="h5 mt-3">Map real demand</h3><p>We define the customer and compare relevant {escape(city)} competitors, substitutes, pricing and acquisition channels. The result is a testable entry thesis, not a population statistic.</p></div></div><div class="col-md-4"><div class="bg-white p-4 rounded-3 h-100"><span class="display-6 text-primary">02</span><h3 class="h5 mt-3">Model local economics</h3><p>We build assumptions around {escape(modeling)}. Base, downside and growth cases show the cash required and the milestones management must monitor.</p></div></div><div class="col-md-4"><div class="bg-white p-4 rounded-3 h-100"><span class="display-6 text-primary">03</span><h3 class="h5 mt-3">Match the capital</h3><p>We separate grants from loans, guarantees, tax incentives and advisory programs, then align eligible project costs and timing with the most realistic capital stack.</p></div></div></div></div></section>
@@ -111,7 +106,7 @@ def page(city, region, country, area, thesis, sectors, modeling, funds, local):
 <section class="bg-light py-5"><div class="container"><div class="row g-5"><div class="col-lg-6"><h2>What your {escape(city)} plan includes</h2><ul><li>Executive case shaped for the lender, investor or program reviewer</li><li>Local customer, competitor and positioning analysis</li><li>Go-to-market plan with owners, budget and measurable milestones</li><li>Staffing, operations, compliance and risk controls</li><li>Integrated income statement, cash flow and balance-sheet projections</li><li>Sources-and-uses schedule, break-even view and scenario testing</li></ul></div><div class="col-lg-6"><h2>Questions founders ask</h2>{faq_html}</div></div></div></section>
 {trust_section}
 <section class="container py-5 text-center"><h2>Build a credible case for {escape(city)}</h2><p class="lead">Bring us the idea, acquisition or expansion decision. We will turn it into a locally grounded plan with numbers that can be challenged and explained.</p><a href="tel:+16478968362" class="btn btn-primary py-3 px-5 rounded-pill">Call Now</a></section></main>
-{FOOTER}
+{footer_for_page(slug)}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" defer></script><script src="js/main.min.js" defer></script>
 </body></html>'''
 
