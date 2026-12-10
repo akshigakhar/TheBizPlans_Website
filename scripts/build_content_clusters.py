@@ -150,7 +150,7 @@ def service_block(name, audience):
       <a href="financial-modeling.html"><strong>Financial modelling</strong><span>Forecasts and scenarios</span></a>
       <a href="sample-other-plan.html"><strong>Plan examples</strong><span>Understand the structure</span></a>
       <a href="faqs.html"><strong>Frequently asked questions</strong><span>Process and preparation</span></a>
-      <a href="about-business-plan.html"><strong>Credentials &amp; review</strong><span>Who stands behind the work</span></a>
+      <a href="about.html"><strong>Credentials &amp; review</strong><span>Who stands behind the work</span></a>
     </div>
   </div>
 </section>'''

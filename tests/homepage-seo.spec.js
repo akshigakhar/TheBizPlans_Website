@@ -39,7 +39,7 @@ test('commercial journey and homepage links work at desktop, tablet and mobile w
     'services.html', 'project-brief.html', 'bank-loan-business-plans.html',
     'immigration-business-plans.html', 'investor-business-plan.html',
     'strategic-business-plan.html', 'financial-modeling.html', 'pricing.html', 'case-studies.html',
-    'testimonials.html', 'about-business-plan.html', 'blog-learning-hub.html',
+    'testimonials.html', 'about.html', 'blog-learning-hub.html',
     'business-plan-essentials.html', 'business-plan-template.html',
     'business-plan-generator.html', 'industry-business-plans.html', 'contact.html'
   ];

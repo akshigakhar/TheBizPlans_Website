@@ -32,7 +32,7 @@ def classify(filename: str) -> str:
         return "learning"
     if filename in {"privacy-policy.html", "terms.html", "refund-policy.html", "editorial-policy.html"}:
         return "policy"
-    if filename in {"contact.html", "project-brief.html", "pricing.html", "about-business-plan.html", "services.html", "index.html", "case-studies.html"}:
+    if filename in {"contact.html", "project-brief.html", "pricing.html", "about.html", "services.html", "index.html", "case-studies.html"}:
         return "company"
     if "sample" in filename:
         return "sample"

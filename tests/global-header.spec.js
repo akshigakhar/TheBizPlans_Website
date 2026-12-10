@@ -5,8 +5,8 @@ const pages = [
   '/business-development-bank-of-canada.html', '/industry-business-plans.html',
   '/trucking-business-plans.html', '/toronto-business-plan-writers.html',
   '/vancouver-business-plan-writers.html', '/immigration-business-plans.html',
-  '/blog-learning-hub.html', '/about-business-plan.html', '/pricing.html', '/contact.html',
-  '/business-plan-template.html', '/business-plan-generator.html', '/swot-analysis-business-plan/'
+  '/blog-learning-hub.html', '/about.html', '/pricing.html', '/contact.html',
+  '/business-plan-template.html', '/business-plan-generator.html', '/404.html', '/swot-analysis-business-plan/'
 ];
 
 const labels = ['Services', 'Samples', 'Free Tools', 'Financing', 'Industries', 'Learn', 'About', 'Pricing', 'Contact', 'Email Us'];
@@ -23,6 +23,8 @@ test('representative public pages use the canonical accessible header', async ({
     await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveCount(0);
     await expect(nav.locator('.navbar-phone')).toHaveAttribute('href', 'tel:+16478968362');
     await expect(nav.locator('.nav-cta')).toHaveAttribute('href', 'mailto:info@thebizplans.com');
+    await expect(nav.locator('.dropdown-item').filter({ hasText: 'About & Credentials' }))
+      .toHaveAttribute('href', /^\/?about\.html$/);
     await expect(nav.locator('#navbarCollapse > .navbar-nav > li > a')).toHaveText(labels);
     await expect(page.locator('footer')).toHaveCount(1);
     await expect(page.locator('footer')).toContainText('5.0 from 8 Google reviews');
