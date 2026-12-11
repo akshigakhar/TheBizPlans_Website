@@ -2,6 +2,9 @@
     'use strict';
 
     const endpoint = 'https://script.google.com/macros/s/AKfycbzQ-K1sg_7NS6LSfYu_ksKPWoHLYBQZIoBF4zEKlSWxACRNK8j-evIeBRfs7OCvNWgB2A/exec';
+    const contactEndpoint = 'https://api.web3forms.com/submit';
+    // Public form access key, shared with the site's contact form.
+    const contactAccessKey = 'df77cdd7-6ba9-470c-bc93-726ca8d2bca2';
     const styles = document.createElement('style');
     styles.textContent = `
         .download-gate {
@@ -100,6 +103,22 @@
         </dialog>
     `;
 
+    async function notifySampleLead(lead, submittedAt) {
+        const body = new FormData();
+        lead.forEach((value, field) => body.set(field, value));
+        body.set('access_key', contactAccessKey);
+        body.set('subject', `New sample lead — ${lead.get('name')} — ${lead.get('sample')}`);
+        body.set('from_name', 'The Biz Plans Website — Sample Download');
+        body.set('submitted_at_utc', submittedAt);
+
+        await fetch(contactEndpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body,
+            keepalive: true
+        });
+    }
+
     function openGate(url, filename) {
         const dialog = template.content.firstElementChild.cloneNode(true);
         const form = dialog.querySelector('form');
@@ -127,10 +146,13 @@
                 sample: filename,
                 subscribed: values.has('subscribed') ? 'yes' : 'no'
             });
+            const submittedAt = new Date().toISOString();
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 5000);
             try {
                 await fetch(endpoint, { method: 'POST', mode: 'no-cors', body, signal: controller.signal });
+                // The opaque response confirms request completion only.
+                void notifySampleLead(body, submittedAt).catch(() => {});
             } catch {
                 // The PDF remains available when the lead request fails.
             } finally {
