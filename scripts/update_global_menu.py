@@ -95,7 +95,7 @@ MENU = """<div class="container-fluid sticky-top global-header">
           <li class="nav-item dropdown">
             <a href="about.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">About</a>
             <ul class="dropdown-menu bg-light mt-2 dropdown-menu-end">
-              <li><a href="about-business-plan.html" class="dropdown-item">About &amp; Credentials</a></li>
+              <li><a href="about.html" class="dropdown-item">About &amp; Credentials</a></li>
               <li><a href="case-studies.html" class="dropdown-item">Case Studies</a></li>
               <li><a href="testimonials.html" class="dropdown-item">Testimonials</a></li>
               <li><a href="books.html" class="dropdown-item">Books</a></li>
@@ -138,7 +138,7 @@ def public_pages():
 
 def site_links(markup: str, name: str) -> str:
     """Resolve shared site links from nested content pages."""
-    if "/" in name:
+    if "/" in name or name == "404.html":
         return re.sub(r'((?:href|src)=")(?=[^/#":]+(?:"|/))', r'\1/', markup)
     return markup
 

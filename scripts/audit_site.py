@@ -298,7 +298,8 @@ oversized = [f"{p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)" for p in (ROO
 for item in oversized:
     errors.append(f"oversized image: {item}; limit is {MAX_IMAGE_BYTES:,} bytes")
 
-orphans = sorted(page_names - {"index.html"} - set(inbound))
+# The error document is served on missing URLs and needs no incoming link.
+orphans = sorted(page_names - {"index.html", "404.html"} - set(inbound))
 for item in orphans:
     errors.append(f"{item}: orphan page with no incoming internal link")
 

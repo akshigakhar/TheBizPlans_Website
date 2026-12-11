@@ -52,7 +52,7 @@ SERVICES = [
     "marketing-growth-strategy.html", "business-plan-review.html", "project-brief.html",
 ]
 COMPANY = [
-    "about-business-plan.html", "services.html", "pricing.html", "case-studies.html",
+    "about.html", "services.html", "pricing.html", "case-studies.html",
     "testimonials.html", "faqs.html", "editorial-policy.html", "contact.html",
 ]
 
@@ -63,7 +63,7 @@ SERVICE_NAMES = {
     "industry-business-plans.html", "sample-other-plan.html",
 }
 COMPANY_NAMES = {
-    "index.html", "about-business-plan.html", "pricing.html", "case-studies.html",
+    "index.html", "about.html", "pricing.html", "case-studies.html",
     "testimonials.html", "faqs.html", "contact.html", "project-brief.html",
     "editorial-policy.html", "authoritative-resources.html", "privacy-policy.html",
     "terms.html", "refund-policy.html", "books.html",

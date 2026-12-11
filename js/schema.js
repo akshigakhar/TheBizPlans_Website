@@ -50,7 +50,7 @@
       if (fileName !== 'blog-learning-hub.html') add('Learning Centre', 'blog-learning-hub.html');
       if (fileName.startsWith('chapter-')) add('Business Plan Essentials', 'business-plan-essentials.html');
     } else if (/^(toronto|vancouver)-business-plan-writers\.html$/.test(fileName)) {
-      add('About', 'about-business-plan.html');
+      add('About', 'about.html');
     }
 
     items.push({ name: pageName, url: pageUrl, current: true });
@@ -126,7 +126,7 @@
     founder: { '@id': PERSON_ID },
     sameAs: ['https://www.instagram.com/thebizplans/', 'https://www.facebook.com/people/The-biz-plans/61550125095965/', 'https://www.linkedin.com/company/the-biz-plans/']
   }, {
-    '@type': 'Person', '@id': PERSON_ID, name: 'Atul Jagga', url: `${SITE_URL}about-business-plan.html#atul-jagga`,
+    '@type': 'Person', '@id': PERSON_ID, name: 'Atul Jagga', url: `${SITE_URL}about.html#atul-jagga`,
     jobTitle: 'Founder and Lead Consultant', worksFor: { '@id': ORGANIZATION_ID },
     knowsAbout: ['Business planning', 'Financial modelling', 'Market research', 'Business financing'],
     sameAs: ['https://www.linkedin.com/in/atul-jagga-68208827/']
@@ -157,7 +157,7 @@
       'canada-small-business-financing-program.html', 'td-canada-trust.html', 'scotiabank.html'
     ]);
     const isArticle = fileName.startsWith('blog-') || fileName.startsWith('chapter-') || reviewedGuides.has(fileName) || ogType === 'article';
-    const isAbout = fileName === 'about-business-plan.html';
+    const isAbout = fileName === 'about.html';
     const isService = /business-plan|services|financial-modeling|marketing-growth-strategy|pricing/.test(fileName) || /business plans?|business planning/i.test(pageName);
     if (isArticle) addUnlessPresent({ '@type': 'Article', '@id': `${pageUrl}#article`, headline: pageName, description, mainEntityOfPage: pageUrl, ...(ogImage ? { image: ogImage } : {}), author: { '@id': PERSON_ID }, reviewedBy: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID }, about: { '@id': ORGANIZATION_ID }, inLanguage: 'en-CA' });
     else if (isAbout) addUnlessPresent({ '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: pageName, description, mainEntity: { '@id': ORGANIZATION_ID }, about: [{ '@id': ORGANIZATION_ID }, { '@id': PERSON_ID }], isPartOf: { '@id': `${SITE_URL}#website` }, inLanguage: 'en-CA' });

@@ -27,7 +27,7 @@ vancity-business-plan.html private-lender-alternative-financing.html
 """.split())
 
 SERVICE_PAGES = set("""
-about-business-plan.html bank-loan-business-plans.html best-business-plan-writers-canada.html
+about.html bank-loan-business-plans.html best-business-plan-writers-canada.html
 brampton-csbfp-business-plan.html brewery-business-plans.html business-plan-review.html business-plan-writing-services.html
 cim-services.html dealership-business-plans.html dental-clinic-business-plan.html
 e-commerce-business-plan.html feasibility-study-services.html
