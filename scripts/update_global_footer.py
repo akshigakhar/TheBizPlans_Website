@@ -61,7 +61,7 @@ FOOTER = f'''<footer id="footer" class="site-footer">
           The Biz Plans
         </h2>
         <p class="site-footer__brand-copy">CPA-led business plans for bank loans, investors and immigration.</p>
-        <a class="site-footer__review" href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 from 8 Google reviews</a>
+        <a class="site-footer__review" href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">5.0 from 11 Google reviews</a>
       </section>
 {group("Services", SERVICES)}
 {group("Company", COMPANY)}

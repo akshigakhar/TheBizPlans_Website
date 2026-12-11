@@ -26,7 +26,7 @@ test('homepage ProfessionalService schema matches the visible NAP and business d
             opens: '09:00',
             closes: '19:00'
         },
-        aggregateRating: { ratingValue: '5.0', reviewCount: '8' },
+        aggregateRating: { ratingValue: '5.0', reviewCount: '11' },
         areaServed: 'Canada',
         founder: { name: 'Atul Jagga' }
     });
@@ -36,7 +36,7 @@ test('homepage ProfessionalService schema matches the visible NAP and business d
     await expect(footer).toContainText('+1-647-896-8362');
     await expect(footer).toContainText('51 Burnhamill Pl');
     await expect(footer).toContainText('Toronto, ON M9C 3S3');
-    await expect(footer).toContainText('5.0 from 8 Google reviews');
+    await expect(footer).toContainText('5.0 from 11 Google reviews');
     await expect(footer).toContainText('9:00 AM – 7:00 PM');
 });
 
