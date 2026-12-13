@@ -8,11 +8,12 @@
       button.setAttribute('aria-pressed', button.dataset.filter === category);
     }
     for (const heading of headings) {
-      const grid = heading.nextElementSibling;
+      const description = heading.nextElementSibling;
+      const grid = description.nextElementSibling;
       for (const card of grid.children) {
         card.hidden = category !== 'All' && card.dataset.category !== category;
       }
-      heading.hidden = grid.hidden = !grid.querySelector('[data-category]:not([hidden])');
+      heading.hidden = description.hidden = grid.hidden = !grid.querySelector('[data-category]:not([hidden])');
     }
   }
 
