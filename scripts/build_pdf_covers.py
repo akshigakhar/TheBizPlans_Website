@@ -40,6 +40,7 @@ OFFER = (
     "A lender-ready plan, 40–45+ pages, delivered in 7 business days."
 )
 CTA = "Get the full plan / download more samples"
+GOOGLE_REVIEWS = "5.0 from 11 Google reviews"
 
 # Brand tokens from css/style.css and typefaces from css/fonts.css.
 BLUE = HexColor("#1363C6")
@@ -144,6 +145,9 @@ def cover_page(url):
         pdf.line(56, y - 3, 56 + width, y - 3)
         pdf.linkURL(target, (56, y - 5, 56 + width, y + 16))
 
+    pdf.setFillColor(NAVY)
+    pdf.drawString(56, 166, GOOGLE_REVIEWS)
+
     pdf.save()
     return PdfReader(output).pages[0]
 
@@ -152,7 +156,7 @@ def verify_cover(page, url):
     if page.get(MARKER) != "1":
         raise ValueError("Missing cover marker")
     copy = " ".join(page.extract_text().split())
-    for expected in (HEADING, OFFER, CTA, "Call +1-647-896-8362", "Email info@thebizplans.com"):
+    for expected in (HEADING, OFFER, CTA, "Call +1-647-896-8362", "Email info@thebizplans.com", GOOGLE_REVIEWS):
         if expected not in copy:
             raise ValueError(f"Missing cover text: {expected}")
     targets = []

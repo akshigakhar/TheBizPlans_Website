@@ -27,7 +27,7 @@ test('representative public pages use the canonical accessible header', async ({
       .toHaveAttribute('href', /^\/?about\.html$/);
     await expect(nav.locator('#navbarCollapse > .navbar-nav > li > a')).toHaveText(labels);
     await expect(page.locator('footer')).toHaveCount(1);
-    await expect(page.locator('footer')).toContainText('5.0 from 8 Google reviews');
+    await expect(page.locator('footer')).toContainText('5.0 from 11 Google reviews');
     await expect(page.locator('footer')).toContainText('9:00 AM – 7:00 PM');
   }
 });
