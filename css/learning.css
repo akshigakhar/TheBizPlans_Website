@@ -1,0 +1,66 @@
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 991px) {
+  .learning-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.learning-card, .learning-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: .75rem;
+  box-shadow: 0 .125rem .35rem rgb(0 0 0 / 8%);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.learning-header { margin-bottom: 1.5rem; }
+.learning-card > .btn { margin-top: auto; }
+.learning-label, .case-filters button {
+  border-radius: 2rem;
+  background: var(--bs-primary);
+  color: white;
+  font: 700 .875rem/1.4 "Open Sans", sans-serif;
+  padding: .35rem .85rem;
+}
+:is(.learning-header, .learning-card) > :is(h1,h3,h4).learning-title, .learning-card .learning-title a {
+  letter-spacing: normal;
+  font: 700 1.5rem/1.25 Ubuntu, sans-serif !important;
+  color: var(--bs-primary);
+  margin: 0 !important;
+}
+.learning-title a:hover { text-decoration: underline !important; }
+.learning-meta {
+  font: 400 .875rem/1.5 "Open Sans", sans-serif;
+  color: #536172;
+}
+.learning-card .learning-intro, .learning-header .learning-intro {
+  margin: 0 0 .5rem;
+  font: 400 1rem/1.6 "Open Sans", sans-serif;
+  color: #334155;
+}
+.case-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.case-filters button {
+  border: 2px solid var(--bs-primary);
+  font-size: 1rem;
+  padding: .65rem 1.15rem;
+}
+.case-filters button[aria-pressed="false"] {
+  background: white;
+  color: var(--bs-primary);
+}
+.case-filters button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 3px;
+}
+.learning-grid > section { grid-column: 1 / -1; }
