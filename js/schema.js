@@ -7,7 +7,7 @@
   const path = window.location.pathname;
   const fileName = path.split('/').pop() || 'index.html';
   const isHome = path === '/' || fileName === 'index.html';
-  const pageUrl = isHome ? SITE_URL : `${SITE_URL}${fileName}`;
+  const pageUrl = isHome ? SITE_URL : `${SITE_URL}${path.slice(1)}`;
   const pageName = (
     document.querySelector('h1')?.textContent ||
     document.querySelector('meta[property="og:title"]')?.content ||
@@ -102,12 +102,14 @@
     }
   }
 
+  const definedIds = new Set();
   const existingTypes = new Set();
   document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
     try {
       const visit = (value) => {
         if (!value || typeof value !== 'object') return;
         const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+        if (value['@id'] && value['@type'] && value.name) definedIds.add(value['@id']);
         types.filter(Boolean).forEach((type) => existingTypes.add(type));
         Object.values(value).forEach(visit);
       };
@@ -136,7 +138,7 @@
   }
   const addUnlessPresent = (node) => {
     const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
-    if (types.includes('Article') && fileName.startsWith('blog-') && existingTypes.has('BlogPosting')) return;
+    if (types.includes('Article') && existingTypes.has('BlogPosting')) return;
     if (!types.some((type) => existingTypes.has(type))) graph.push(node);
   };
 
@@ -167,6 +169,6 @@
 
   const schema = document.createElement('script');
   schema.type = 'application/ld+json';
-  schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph.filter((node) => !definedIds.has(node['@id'])) });
   document.head.appendChild(schema);
 })();
