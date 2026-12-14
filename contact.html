@@ -32,6 +32,56 @@
   <script src="js/schema.min.js" defer></script>
   <script src="/js/contact-tracking.min.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thebizplans.com/"},{"@type":"ListItem","position":2,"name":"Contact The Biz Plans","item":"https://thebizplans.com/contact.html"}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://thebizplans.com/#organization",
+  "name": "The Biz Plans",
+  "url": "https://thebizplans.com/",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+1-647-896-8362",
+      "contactType": "customer service",
+      "email": "info@thebizplans.com"
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/the-biz-plans/",
+    "https://www.facebook.com/people/The-biz-plans/61550125095965/",
+    "https://www.instagram.com/thebizplans/"
+  ],
+  "areaServed": "Canada",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "19:00"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "51 Burnhamill Pl",
+    "addressLocality": "Toronto",
+    "addressRegion": "ON",
+    "postalCode": "M9C 3S3",
+    "addressCountry": "CA"
+  },
+  "telephone": "+1-647-896-8362",
+  "email": "info@thebizplans.com",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "reviewCount": "11"
+  }
+}
+</script>
 </head>
 
 <body>
@@ -416,56 +466,17 @@
 
   <!-- Contact Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact The Biz Plans",
-    "url": "https://thebizplans.com/contact.html",
-    "description": "Contact page for The Biz Plans.",
-    "mainEntity": {
-      "@type": "ProfessionalService",
-      "@id": "https://thebizplans.com/#organization",
-      "name": "The Biz Plans",
-      "url": "https://thebizplans.com/",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": "+1-647-896-8362",
-          "contactType": "customer service",
-          "email": "info@thebizplans.com"
-        }
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/company/the-biz-plans/",
-        "https://www.facebook.com/people/The-biz-plans/61550125095965/",
-        "https://www.instagram.com/thebizplans/",
-        "https://www.google.com/maps/search/?api=1&query=The+Biz+Plans+Toronto"
-      ],
-      "areaServed": "Canada",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
-        "opens": "09:00",
-        "closes": "19:00"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "51 Burnhamill Pl",
-        "addressLocality": "Toronto",
-        "addressRegion": "ON",
-        "postalCode": "M9C 3S3",
-        "addressCountry": "CA"
-      },
-      "telephone": "+1-647-896-8362"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact The Biz Plans",
+  "url": "https://thebizplans.com/contact.html",
+  "description": "Contact page for The Biz Plans.",
+  "mainEntity": {
+    "@id": "https://thebizplans.com/#organization"
   }
-  </script>
+}
+</script>
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" defer></script>

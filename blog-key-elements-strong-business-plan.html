@@ -462,41 +462,58 @@
 
   <!-- JSON-LD (Article + Breadcrumbs) -->
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"Article",
-        "@id":"https://thebizplans.com/blog-key-elements-strong-business-plan.html#article",
-        "headline":"Key Elements of a Business Plan Every Entrepreneur Should Know",
-        "description":"Essential sections and why they matter: executive summary, business description, market analysis, product, operations, legal, financials, and appendices.",
-        "author":{
-          "@type": "Person",
-          "@id": "https://thebizplans.com/#atul-jagga",
-          "name": "Atul Jagga",
-          "url": "https://thebizplans.com/about.html#atul-jagga",
-          "sameAs": [
-            "https://www.linkedin.com/in/atul-jagga-68208827/"
-          ]
-        },
-        "publisher":{"@type":"Organization","name":"The Biz Plans","logo":{"@type":"ImageObject","url":"https://thebizplans.com/img/bizplanlogo.png"}},
-        "datePublished":"2024-10-06",
-        "dateModified":"2024-10-06",
-        "mainEntityOfPage":{"@id":"https://thebizplans.com/blog-key-elements-strong-business-plan.html"},
-        "image":{"@type":"ImageObject","url":"https://thebizplans.com/img/blog-learning-hub.jpg","width":6720,"height":4480}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://thebizplans.com/blog-key-elements-strong-business-plan.html#article",
+      "headline": "Key Elements of a Business Plan Every Entrepreneur Should Know",
+      "description": "Essential sections and why they matter: executive summary, business description, market analysis, product, operations, legal, financials, and appendices.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://thebizplans.com/#atul-jagga",
+        "name": "Atul Jagga",
+        "url": "https://thebizplans.com/about.html#atul-jagga"
       },
-      {
-        "@type":"BreadcrumbList",
-        "@id":"https://thebizplans.com/blog-key-elements-strong-business-plan.html#breadcrumbs",
-        "itemListElement":[
-          {"@type":"ListItem","position":1,"name":"Home","item":"https://thebizplans.com/"},
-          {"@type":"ListItem","position":2,"name":"Blog & Learning Hub","item":"https://thebizplans.com/blog-learning-hub.html"},
-          {"@type":"ListItem","position":3,"name":"Key Elements of a Business Plan","item":"https://thebizplans.com/blog-key-elements-strong-business-plan.html"}
-        ]
-      }
-    ]
-  }
-  </script>
+      "publisher": {
+        "@id": "https://thebizplans.com/#organization"
+      },
+      "datePublished": "2024-10-06",
+      "dateModified": "2024-10-06",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://thebizplans.com/blog-key-elements-strong-business-plan.html"
+      },
+      "image": "https://thebizplans.com/img/blog-learning-hub.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thebizplans.com/blog-key-elements-strong-business-plan.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thebizplans.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Learning Hub",
+          "item": "https://thebizplans.com/blog-learning-hub.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Key Elements of a Business Plan",
+          "item": "https://thebizplans.com/blog-key-elements-strong-business-plan.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
   <!-- JS -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
