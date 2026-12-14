@@ -129,3 +129,14 @@
         });
     }
 })(window, document);
+
+(function () {
+  if (/^\/(contact|services)(\.html)?\/?$/.test(location.pathname) && !document.querySelector('.whatsapp-float')) {
+    document.body.insertAdjacentHTML('beforeend', '<a href="whatsapp.html" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp whatsapp-icon"></i></a>');
+  }
+  document.getElementById('contact-form')?.addEventListener('contact-form-success', function () {
+    if (!this.querySelector('.review-request')) {
+      this.insertAdjacentHTML('beforeend', '<p class="review-request mt-3"><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">Happy with the help? A Google review takes a minute and helps other owners find us.</a></p>');
+    }
+  });
+})();
