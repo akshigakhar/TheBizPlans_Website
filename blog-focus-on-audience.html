@@ -528,41 +528,58 @@
 
   <!-- JSON-LD (Article + Breadcrumbs) -->
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"Article",
-        "@id":"https://thebizplans.com/blog-other-factors-business-plan.html#article",
-        "headline":"Why Every Business Plan Must Focus on Its Audience",
-        "description":"Investors, immigration officers, lenders, internal teams, partners, regulators, M&A buyers, and grant providers look for different things. Tailor your plan to match.",
-        "author":{
-          "@type": "Person",
-          "@id": "https://thebizplans.com/#atul-jagga",
-          "name": "Atul Jagga",
-          "url": "https://thebizplans.com/about.html#atul-jagga",
-          "sameAs": [
-            "https://www.linkedin.com/in/atul-jagga-68208827/"
-          ]
-        },
-        "publisher":{"@type":"Organization","name":"The Biz Plans","logo":{"@type":"ImageObject","url":"https://thebizplans.com/img/bizplanlogo.png"}},
-        "datePublished":"2024-11-24",
-        "dateModified":"2024-11-24",
-        "mainEntityOfPage":{"@id":"https://thebizplans.com/blog-other-factors-business-plan.html"},
-        "image":{"@type":"ImageObject","url":"https://thebizplans.com/img/blog-learning-hub.jpg","width":6720,"height":4480}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://thebizplans.com/blog-focus-on-audience.html#article",
+      "headline": "Why Every Business Plan Must Focus on Its Audience",
+      "description": "Investors, immigration officers, lenders, internal teams, partners, regulators, M&A buyers, and grant providers look for different things. Tailor your plan to match.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://thebizplans.com/#atul-jagga",
+        "name": "Atul Jagga",
+        "url": "https://thebizplans.com/about.html#atul-jagga"
       },
-      {
-        "@type":"BreadcrumbList",
-        "@id":"https://thebizplans.com/blog-other-factors-business-plan.html#breadcrumbs",
-        "itemListElement":[
-          {"@type":"ListItem","position":1,"name":"Home","item":"https://thebizplans.com/"},
-          {"@type":"ListItem","position":2,"name":"Blog & Learning Hub","item":"https://thebizplans.com/blog-learning-hub.html"},
-          {"@type":"ListItem","position":3,"name":"Why Every Business Plan Must Focus on Its Audience","item":"https://thebizplans.com/blog-other-factors-business-plan.html"}
-        ]
-      }
-    ]
-  }
-  </script>
+      "publisher": {
+        "@id": "https://thebizplans.com/#organization"
+      },
+      "datePublished": "2024-11-24",
+      "dateModified": "2024-11-24",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://thebizplans.com/blog-focus-on-audience.html"
+      },
+      "image": "https://thebizplans.com/img/blog-learning-hub.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thebizplans.com/blog-other-factors-business-plan.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thebizplans.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Learning Hub",
+          "item": "https://thebizplans.com/blog-learning-hub.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Every Business Plan Must Focus on Its Audience",
+          "item": "https://thebizplans.com/blog-other-factors-business-plan.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
   <!-- JS -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
