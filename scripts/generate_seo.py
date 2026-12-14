@@ -57,7 +57,7 @@ def redirect_targets() -> dict[str, str]:
 
 
 def canonical_url(page: Path) -> str:
-    return f"{ORIGIN}/" if page.name == "index.html" else f"{ORIGIN}/{page.name}"
+    return f"{ORIGIN}/" if page.name == "index.html" else f"{ORIGIN}/{page.relative_to(ROOT)}"
 
 
 def set_canonical(source: str, url: str, page: Path) -> str:
@@ -120,7 +120,7 @@ def last_modified(page: Path) -> str:
         r'|^[[:space:]]*<li><a href="partners\.html">Referral Partners</a></li>[[:space:]]*$'
     )
     result = subprocess.run(
-        ["git", "log", "--format=%cs", "--numstat", "-I", footer_links, "--", page.name],
+        ["git", "log", "--format=%cs", "--numstat", "-I", footer_links, "--", str(page.relative_to(ROOT))],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -202,13 +202,13 @@ def main() -> int:
     arg_parser.add_argument("--pages", nargs="+", help="update only these pages and their sitemap entries, preserving unrelated metadata")
     args = arg_parser.parse_args()
 
-    pages = sorted(ROOT.glob("*.html"), key=lambda page: (page.name != "index.html", page.name))
-    page_names = {page.name for page in pages}
+    pages = sorted([*ROOT.glob("*.html"), *ROOT.glob("case-laws/*.html")], key=lambda page: (page.name != "index.html", page))
+    page_names = {str(page.relative_to(ROOT)) for page in pages}
     if args.pages:
         unknown = set(args.pages) - page_names
         if unknown:
             arg_parser.error("Unknown pages: " + ", ".join(sorted(unknown)))
-        pages = [page for page in pages if page.name in args.pages]
+        pages = [page for page in pages if str(page.relative_to(ROOT)) in args.pages]
     redirect_sources = redirect_targets().keys() - {"index.html"}
     indexable = []
     stale: list[str] = []
@@ -222,6 +222,8 @@ def main() -> int:
         parser.feed(source)
         for raw in parser.links:
             target = local_html_target(raw)
+            if target and page.parent != ROOT and not urlsplit(raw).path.startswith("/") and not urlsplit(raw).netloc:
+                target = str((page.parent / target).resolve().relative_to(ROOT))
             if target and target not in page_names:
                 broken.append(f"{page.name}: {raw}")
         if "noindex" not in parser.robots:
