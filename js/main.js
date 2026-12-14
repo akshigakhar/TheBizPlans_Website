@@ -1,6 +1,21 @@
 (function (window, document) {
     "use strict";
 
+    // Defer to contact-tracking even if its deferred script loads after main.js.
+    const contactTracking = Symbol.for('thebizplans.contactTracking');
+    document.addEventListener('click', function (event) {
+        if (window[contactTracking] || typeof window.gtag !== 'function') return;
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+
+        const destination = link.getAttribute('href').toLowerCase();
+        if (destination.includes('wa.me') || destination.includes('whatsapp.com') ||
+            (link.origin === location.origin && link.pathname === '/whatsapp.html')) {
+            window.gtag('event', 'whatsapp_click', { method: 'whatsapp', page_path: location.pathname });
+        }
+    }, true);
+
     const spinner = document.getElementById('spinner');
     if (spinner) {
         spinner.remove();
