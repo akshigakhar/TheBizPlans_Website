@@ -18,7 +18,6 @@
             const isSticky = window.scrollY > 300;
             stickyNavbar.classList.toggle('bg-primary', isSticky);
             stickyNavbar.classList.toggle('shadow-sm', isSticky);
-            stickyNavbar.style.top = isSticky ? '0px' : '-150px';
         }
 
         if (backToTop) {
