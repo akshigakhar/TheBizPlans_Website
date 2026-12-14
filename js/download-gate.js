@@ -119,8 +119,13 @@
         });
     }
 
-    function openGate(url, filename) {
+    function openGate(url, filename, link) {
         const dialog = template.content.firstElementChild.cloneNode(true);
+        if (url.origin !== location.origin) {
+            dialog.querySelector('h2').textContent = 'Access the PDF';
+            dialog.querySelector('#download-gate-description').textContent = 'Enter your details to open the PDF.';
+            dialog.querySelector('[type="submit"]').textContent = 'Open PDF';
+        }
         const form = dialog.querySelector('form');
         const submit = form.querySelector('[type="submit"]');
         dialog.querySelector('.download-gate-close').addEventListener('click', () => dialog.close());
@@ -162,6 +167,9 @@
                 download.href = url.href;
                 download.download = filename;
                 download.click();
+                if (location.pathname.includes('sample-') && !link.nextElementSibling?.matches('.review-request')) {
+                    link.insertAdjacentHTML('afterend', '<span role="status" class="review-request d-block mt-3"><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">Happy with the help? A Google review takes a minute and helps other owners find us.</a></span>');
+                }
             }
         });
 
@@ -175,11 +183,14 @@
 
         const url = new URL(link.href, document.baseURI);
         if (!/^https?:$/.test(url.protocol)) return;
-        const match = url.pathname.match(/\/downloads\/(?:[^/]+\/)*([^/]+\.pdf)$/i);
+        // External reference PDFs require explicit opt-in on the link.
+        const match = link.hasAttribute('data-gate-pdf')
+            ? url.pathname.match(/\/([^/]+\.pdf)$/i)
+            : url.pathname.match(/\/downloads\/(?:[^/]+\/)*([^/]+\.pdf)$/i);
         if (!match) return;
 
         event.preventDefault();
-        openGate(url, decodeURIComponent(match[1]));
+        openGate(url, decodeURIComponent(match[1]), link);
     }
 
     document.addEventListener('click', gateDownload, true);

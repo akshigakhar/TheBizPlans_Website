@@ -212,9 +212,12 @@ for page in pages:
             errors.append(f"{page.name}: broken {tag} target {raw}")
     for image in parser.images:
         src = image.get("src", "(missing src)")
-        if "alt" not in image or not image["alt"].strip():
+        # The footer heading already spells out the adjacent brand name.
+        decorative = (image.get("alt") == "" and src.endswith("/the-biz-plans-business-plan-consulting-logo.webp")
+                      and re.search(r'<img[^>]*' + re.escape(src) + r'[^>]*alt=""[^>]*>\s*The Biz Plans\s*</h2>', source))
+        if not decorative and not image.get("alt", "").strip():
             missing_alt.append(f"{page.name}: {src}")
-        if image.get("loading", "").lower() != "lazy":
+        if image.get("loading", "").lower() != "lazy" and image.get("fetchpriority") != "high":
             unoptimized_images.append(f"{page.name}: {src} is not lazy-loaded")
         for dimension in ("width", "height"):
             value = image.get(dimension, "")
@@ -336,6 +339,14 @@ sitemap_redirect_sources = {
 }
 for url in sorted(sitemap_redirect_sources):
     errors.append(f"sitemap URL must not be a redirect source: {url}")
+# Case articles use a separate, nested layout.
+for article in ROOT.glob("case-laws/*.html"):
+    url = HOST + "/" + article.relative_to(ROOT).as_posix()
+    html = article.read_text(encoding="utf-8")
+    if f'<link rel="canonical" href="{url}">' not in html:
+        errors.append(f"{article.name}: canonical must be {url}")
+    if not re.search(r'<meta[^>]*name="robots"[^>]*noindex', html, re.I):
+        canonical_urls.add(url)
 if sitemap != canonical_urls:
     errors.append(f"sitemap mismatch: missing={sorted(canonical_urls - sitemap)}, extra={sorted(sitemap - canonical_urls)}")
 

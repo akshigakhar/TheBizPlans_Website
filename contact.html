@@ -169,10 +169,46 @@
       <div class="row g-5">
         <div class="col-lg-6">
           <h2>Send us your project details</h2>
+          <div class="bg-light border rounded-3 p-3 mb-3">
+            <strong>5.0 from 11 Google reviews</strong><br>
+            Led by Atul Jagga — CPA (Ontario) · RCIC-IRB<br>
+            Fixed-fee quote within 1 business day
+          </div>
           <form id="contact-form" data-lead-service="Contact" class="contact-form" action="https://api.web3forms.com/submit" method="post">
           <input type="hidden" name="access_key" value="df77cdd7-6ba9-470c-bc93-726ca8d2bca2">
           <input type="hidden" name="subject" value="New Lead — Contact">
           <input type="hidden" name="from_name" value="The Biz Plans Website — Contact">
+          <fieldset id="project-step">
+            <legend class="h5">1. Your project</legend>
+            <label class="form-label" for="service">Service</label>
+            <select class="form-select" id="service" name="service" required>
+              <option>Business Plan Writing</option>
+              <option>Bank Loan Business Plan</option>
+              <option>CSBFP Business Plan</option>
+              <option>Investor Business Plan</option>
+              <option>Immigration Business Plan</option>
+              <option>Financial Modelling</option>
+              <option>Feasibility Study</option>
+              <option>Grants Business Plan</option>
+              <option>Business Plan Review</option>
+              <option>Pitch Deck</option>
+              <option>Strategic Planning</option>
+              <option>US Business Plans</option>
+              <option>Other / Not sure</option>
+            </select>
+            <label class="form-label" for="timeline">Timeline</label>
+            <select class="form-select" id="timeline" name="timeline" required>
+              <option value="">Choose a timeline</option>
+              <option>As soon as possible</option>
+              <option>Within two weeks</option>
+              <option>Within a month</option>
+              <option>More than a month</option>
+              <option>Flexible / Not sure</option>
+            </select>
+            <button type="button" id="contact-next" class="btn btn-primary rounded-pill mt-3" hidden>Next</button>
+          </fieldset>
+          <fieldset id="details-step">
+            <legend class="h5">2. Your contact details</legend>
           <div class="mb-3">
             <label for="contact-name" class="form-label">Name <span aria-hidden="true">*</span></label>
             <input type="text" class="form-control" id="contact-name" name="name" autocomplete="name" maxlength="100" required>
@@ -193,9 +229,11 @@
             <label for="contact-website">Website</label>
             <input type="checkbox" id="contact-website" name="botcheck" tabindex="-1" autocomplete="off">
           </div>
+          <button type="button" id="contact-back" class="btn btn-outline-primary rounded-pill px-4 py-2" hidden>Back</button>
           <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">
             Send
           </button>
+          </fieldset>
         </form>
         </div>
         <div class="col-lg-6">
@@ -227,7 +265,8 @@
         <p class="mb-0">No booking calendar, no obligation.</p>
       </div>
     </section>
-  </main>
+  <section class="container py-4"><h2 class="h3">Before you get in touch</h2><p>To share your objectives, documents and deadline, <a href="project-brief.html">start your brief</a>.</p></section>
+</main>
 <footer id="footer" class="site-footer">
   <div class="site-footer__cta">
     <div class="container site-footer__cta-inner">
@@ -397,7 +436,25 @@
 
   <script>
     const contactForm = document.getElementById('contact-form');
+    const project = document.getElementById('project-step');
+    const details = document.getElementById('details-step');
+    const next = document.getElementById('contact-next');
+    const back = document.getElementById('contact-back');
+    next.hidden = back.hidden = false;
+    details.hidden = true;
+
+    function showDetails(active) {
+      project.hidden = active;
+      details.hidden = !active;
+      (active ? details : project).querySelector('input, select').focus();
+    }
+
+    next.addEventListener('click', function () {
+      if (Array.from(project.elements).every(field => field.reportValidity())) showDetails(true);
+    });
+    back.addEventListener('click', () => showDetails(false));
     contactForm.addEventListener('contact-form-success', function () {
+      showDetails(false);
       queueMicrotask(function () {
         contactForm.querySelector('[role="status"]').textContent =
           'Thank you — we reply within 1 business day. If your deadline is sooner, call +1-647-896-8362.';
