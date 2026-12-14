@@ -121,6 +121,11 @@
 
     function openGate(url, filename) {
         const dialog = template.content.firstElementChild.cloneNode(true);
+        if (url.origin !== location.origin) {
+            dialog.querySelector('h2').textContent = 'Access the PDF';
+            dialog.querySelector('#download-gate-description').textContent = 'Enter your details to open the PDF.';
+            dialog.querySelector('[type="submit"]').textContent = 'Open PDF';
+        }
         const form = dialog.querySelector('form');
         const submit = form.querySelector('[type="submit"]');
         dialog.querySelector('.download-gate-close').addEventListener('click', () => dialog.close());
@@ -175,7 +180,10 @@
 
         const url = new URL(link.href, document.baseURI);
         if (!/^https?:$/.test(url.protocol)) return;
-        const match = url.pathname.match(/\/downloads\/(?:[^/]+\/)*([^/]+\.pdf)$/i);
+        // External reference PDFs require explicit opt-in on the link.
+        const match = link.hasAttribute('data-gate-pdf')
+            ? url.pathname.match(/\/([^/]+\.pdf)$/i)
+            : url.pathname.match(/\/downloads\/(?:[^/]+\/)*([^/]+\.pdf)$/i);
         if (!match) return;
 
         event.preventDefault();
