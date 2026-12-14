@@ -66,9 +66,14 @@ h6,
 
 
 /*** Navbar ***/
-.sticky-top {
-    top: -150px;
-    transition: .5s;
+/* Bootstrap's sticky-top keeps the header in flow. Clear it on anchor jumps. */
+html {
+    scroll-padding-top: 112px;
+}
+
+/* Clip the generator's horizontal overflow without creating a scroll container. */
+body:has(#business-plan-generator-app) {
+    overflow-x: clip;
 }
 
 .navbar {
@@ -112,6 +117,15 @@ h6,
 
     .global-header .navbar > .navbar-collapse {
         order: 1;
+        max-height: calc(100vh - 112px);
+        max-height: calc(100dvh - 112px);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .global-header .navbar-brand img {
+        max-width: 48px;
     }
 }
 
