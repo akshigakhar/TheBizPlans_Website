@@ -74,7 +74,10 @@
         }
         if (destination.includes('wa.me') || destination.includes('whatsapp.com') ||
             (link.origin === window.location.origin && link.pathname === '/whatsapp.html')) {
-            track('whatsapp_click', { link_url: href });
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'whatsapp_click', { method: 'whatsapp', page_path: location.pathname });
+                loadGoogleTag();
+            }
         }
         if (link.origin === window.location.origin && link.pathname === '/contact.html') {
             track('contact_click', { link_url: href });
