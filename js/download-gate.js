@@ -126,6 +126,11 @@
             dialog.querySelector('#download-gate-description').textContent = 'Enter your details to open the PDF.';
             dialog.querySelector('[type="submit"]').textContent = 'Open PDF';
         }
+        const report = link.hasAttribute('data-report-gate');
+        if (report) {
+            dialog.querySelector('h2').textContent = 'Download the 2026 benchmarks report';
+            dialog.querySelector('#download-gate-description').textContent = 'Enter your details to get the PDF download link.';
+        }
         const form = dialog.querySelector('form');
         const submit = form.querySelector('[type="submit"]');
         dialog.querySelector('.download-gate-close').addEventListener('click', () => dialog.close());
@@ -154,22 +159,38 @@
             const submittedAt = new Date().toISOString();
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 5000);
+            let completed = false;
             try {
                 await fetch(endpoint, { method: 'POST', mode: 'no-cors', body, signal: controller.signal });
+                completed = true;
                 // The opaque response confirms request completion only.
                 void notifySampleLead(body, submittedAt).catch(() => {});
             } catch {
-                // The PDF remains available when the lead request fails.
+                // Keep the existing sample fallback. Reports require a completed request.
+                if (report) {
+                    dialog.querySelector('#download-gate-description').textContent = 'Could not submit your details. Please try again.';
+                    submit.disabled = false;
+                }
             } finally {
                 clearTimeout(timeout);
-                dialog.close();
-                const download = document.createElement('a');
-                download.href = url.href;
-                download.download = filename;
-                download.click();
-                if (location.pathname.includes('sample-') && !link.nextElementSibling?.matches('.review-request')) {
-                    link.insertAdjacentHTML('afterend', '<span role="status" class="review-request d-block mt-3"><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">Happy with the help? A Google review takes a minute and helps other owners find us.</a></span>');
-                }
+            }
+            if (report && !completed) return;
+            dialog.close();
+            const download = document.createElement('a');
+            download.href = url.href;
+            download.download = filename;
+            if (report) {
+                const result = document.getElementById('report-result');
+                download.textContent = 'Download Canadian Business Plan Benchmarks 2026 (PDF)';
+                result.replaceChildren('Your report is ready. ', download);
+                result.hidden = false;
+                link.hidden = true;
+                download.focus();
+                return;
+            }
+            download.click();
+            if (location.pathname.includes('sample-') && !link.nextElementSibling?.matches('.review-request')) {
+                link.insertAdjacentHTML('afterend', '<span role="status" class="review-request d-block mt-3"><a href="https://g.page/r/CeNRUswraY2hEAI/review" target="_blank" rel="noopener">Happy with the help? A Google review takes a minute and helps other owners find us.</a></span>');
             }
         });
 
@@ -178,8 +199,14 @@
     }
 
     function gateDownload(event) {
+        const trigger = event.target.closest('button[data-report-gate]');
+        if (trigger && event.type === 'click') {
+            const reportURL = new URL(trigger.dataset.reportGate, document.baseURI);
+            openGate(reportURL, reportURL.pathname.split('/').pop(), trigger);
+            return;
+        }
         const link = event.target.closest('a[href]');
-        if (!link) return;
+        if (!link || link.closest('#report-result')) return;
 
         const url = new URL(link.href, document.baseURI);
         if (!/^https?:$/.test(url.protocol)) return;
