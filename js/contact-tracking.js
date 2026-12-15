@@ -116,3 +116,28 @@
         trackFormSubmit(event.detail);
     });
 }());
+
+(function () {
+    'use strict';
+
+    // Reuse the page's own redirect path, including on nested case-law pages.
+    const float = document.querySelector('a.whatsapp-float[href]');
+    if (!float || document.querySelector('.mobile-contact-bar')) return;
+
+    const bar = document.createElement('nav');
+    bar.className = 'mobile-contact-bar';
+    bar.setAttribute('aria-label', 'Quick contact');
+    const call = document.createElement('a');
+    call.className = 'btn btn-primary rounded-pill';
+    call.href = 'tel:+16478968362';
+    call.textContent = 'Call';
+    const chat = document.createElement('a');
+    chat.className = 'btn btn-success rounded-pill';
+    chat.setAttribute('href', float.getAttribute('href'));
+    chat.target = '_blank';
+    chat.rel = 'noopener';
+    chat.textContent = 'WhatsApp';
+    bar.append(call, chat);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mobile-contact');
+}());

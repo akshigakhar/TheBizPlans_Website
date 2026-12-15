@@ -1316,3 +1316,32 @@ article table td, article table th { vertical-align: top; }
     --bs-btn-active-bg: #1F3864;
     --bs-btn-active-border-color: #BF8F00;
 }
+
+.mobile-contact-bar { display: none; }
+@media (max-width: 768px) {
+    body.has-mobile-contact {
+        --contact-bar-height: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--contact-bar-height);
+    }
+    .has-mobile-contact .whatsapp-float { display: none; }
+    .has-mobile-contact .back-to-top { bottom: calc(var(--contact-bar-height) + 12px); }
+    .mobile-contact-bar {
+        position: fixed;
+        z-index: 1020;
+        inset: auto 0 0;
+        display: flex;
+        box-sizing: border-box;
+        height: var(--contact-bar-height);
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+        background: #fff;
+        box-shadow: 0 -2px 12px rgba(16, 40, 72, .14);
+    }
+    .mobile-contact-bar .btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+}
