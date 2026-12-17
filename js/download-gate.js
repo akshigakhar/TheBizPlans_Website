@@ -103,7 +103,7 @@
         </dialog>
     `;
 
-    async function notifySampleLead(lead, submittedAt) {
+    async function notifySampleLead(lead, submittedAt, signal) {
         const body = new FormData();
         lead.forEach((value, field) => body.set(field, value));
         body.set('access_key', contactAccessKey);
@@ -111,10 +111,11 @@
         body.set('from_name', 'The Biz Plans Website — Sample Download');
         body.set('submitted_at_utc', submittedAt);
 
-        await fetch(contactEndpoint, {
+        return fetch(contactEndpoint, {
             method: 'POST',
             headers: { Accept: 'application/json' },
             body,
+            signal,
             keepalive: true
         });
     }
@@ -125,6 +126,11 @@
             dialog.querySelector('h2').textContent = 'Access the PDF';
             dialog.querySelector('#download-gate-description').textContent = 'Enter your details to open the PDF.';
             dialog.querySelector('[type="submit"]').textContent = 'Open PDF';
+        }
+        const isTemplate = link.hasAttribute('data-template-gate');
+        if (isTemplate) {
+            dialog.querySelector('h2').textContent = 'Download your free template';
+            dialog.querySelector('#download-gate-description').setAttribute('role', 'status');
         }
         const report = link.hasAttribute('data-report-gate');
         if (report) {
@@ -158,23 +164,42 @@
             });
             const submittedAt = new Date().toISOString();
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 5000);
+            const timeout = setTimeout(() => controller.abort(), isTemplate ? 15000 : 5000);
             let completed = false;
             try {
                 await fetch(endpoint, { method: 'POST', mode: 'no-cors', body, signal: controller.signal });
+                if (isTemplate) {
+                    const response = await notifySampleLead(body, submittedAt, controller.signal);
+                    if (!response.ok || (await response.json()).success !== true) {
+                        throw new Error('Template submission failed');
+                    }
+                    if (!dialog.open) return;
+                    form.querySelectorAll('label, button[type="submit"], p:last-child').forEach(node => node.remove());
+                    dialog.querySelector('h2').textContent = 'Your template is ready';
+                    const result = dialog.querySelector('#download-gate-description');
+                    result.innerHTML = 'Want this written for your business instead? Complete plan $4,000 + tax — <a href="/business-plan-writing-services.html">Business Plan Writing Services</a>';
+                    const file = document.createElement('a');
+                    file.href = url.href;
+                    file.download = filename;
+                    file.textContent = 'Download again';
+                    form.append(file);
+                    result.querySelector('a').focus();
+                    file.click();
+                    return;
+                }
                 completed = true;
                 // The opaque response confirms request completion only.
                 void notifySampleLead(body, submittedAt).catch(() => {});
             } catch {
                 // Keep the existing sample fallback. Reports require a completed request.
-                if (report) {
+                if (report || isTemplate) {
                     dialog.querySelector('#download-gate-description').textContent = 'Could not submit your details. Please try again.';
                     submit.disabled = false;
                 }
             } finally {
                 clearTimeout(timeout);
             }
-            if (report && !completed) return;
+            if ((report || isTemplate) && !completed) return;
             dialog.close();
             const download = document.createElement('a');
             download.href = url.href;
@@ -199,6 +224,12 @@
     }
 
     function gateDownload(event) {
+        const button = event.target.closest('button[data-template-gate]');
+        if (button && event.type === 'click') {
+            const url = new URL(button.dataset.templateGate, document.baseURI);
+            openGate(url, url.pathname.split('/').pop(), button);
+            return;
+        }
         const trigger = event.target.closest('button[data-report-gate]');
         if (trigger && event.type === 'click') {
             const reportURL = new URL(trigger.dataset.reportGate, document.baseURI);
@@ -206,7 +237,7 @@
             return;
         }
         const link = event.target.closest('a[href]');
-        if (!link || link.closest('#report-result')) return;
+        if (!link || link.closest('#report-result, .download-gate')) return;
 
         const url = new URL(link.href, document.baseURI);
         if (!/^https?:$/.test(url.protocol)) return;
