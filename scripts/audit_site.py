@@ -12,7 +12,7 @@ import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
-from generate_seo import ORIGIN, ROOT, redirect_targets
+from generate_seo import ORIGIN, ROOT, redirect_targets, root_html_pages
 from update_global_footer import FOOTER, footer_for_page
 from update_global_menu import MENU, menu_for_page
 
@@ -153,7 +153,7 @@ if not re.search(
 # before its on-disk document. Exclude such files from every indexability check
 # so an obsolete file cannot be encouraged to self-canonicalize or enter the
 # sitemap merely because it still exists in the repository.
-pages = sorted(page for page in ROOT.glob("*.html") if page.name not in redirect_sources)
+pages = sorted(page for page in root_html_pages() if page.name not in redirect_sources)
 page_names = {page.name for page in pages}
 canonical_urls: set[str] = set()
 seen_titles: dict[str, str] = {}
