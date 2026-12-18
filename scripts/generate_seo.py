@@ -17,6 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://thebizplans.com"
 
 
+def root_html_pages():
+    # Startup Ranking requires a byte-exact plain-text token at this HTML path.
+    return (page for page in ROOT.glob("*.html") if page.name != "startupranking1372374822183310.html")
+
+
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
@@ -202,7 +207,7 @@ def main() -> int:
     arg_parser.add_argument("--pages", nargs="+", help="update only these pages and their sitemap entries, preserving unrelated metadata")
     args = arg_parser.parse_args()
 
-    pages = sorted([*ROOT.glob("*.html"), *ROOT.glob("case-laws/*.html")], key=lambda page: (page.name != "index.html", page))
+    pages = sorted([*root_html_pages(), *ROOT.glob("case-laws/*.html")], key=lambda page: (page.name != "index.html", page))
     page_names = {str(page.relative_to(ROOT)) for page in pages}
     if args.pages:
         unknown = set(args.pages) - page_names
