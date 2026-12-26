@@ -61,7 +61,7 @@
 
   // Remove legacy breadcrumbs so there is one visible trail and one structured
   // trail, both generated from the hierarchy above.
-  if (!isHome) {
+  if (!isHome && !document.querySelector('nav[data-case-breadcrumb]')) {
     document.querySelectorAll('nav[aria-label="Breadcrumb"]:not(.site-breadcrumb), nav[aria-label="breadcrumb"]:not(.site-breadcrumb), .cluster-breadcrumb').forEach((node) => node.remove());
     document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
       try {
@@ -143,7 +143,7 @@
     addUnlessPresent({ '@type': 'WebSite', '@id': `${SITE_URL}#website`, url: SITE_URL, name: 'The Biz Plans', publisher: { '@id': ORGANIZATION_ID } });
   } else {
     // The current page intentionally has no `item`, matching its unlinked HTML state.
-    graph.push({
+    addUnlessPresent({
       '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`,
       itemListElement: breadcrumbs.map((item, index) => ({
         '@type': 'ListItem', position: index + 1, name: item.name,

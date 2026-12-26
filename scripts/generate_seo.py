@@ -94,14 +94,16 @@ def local_html_target(raw: str) -> str | None:
 
 
 def last_modified(page: Path) -> str:
-    """Use editorial modification dates for blog posts, Git dates elsewhere."""
-    if page.name.startswith("blog-") and page.name != "blog-learning-hub.html":
+    """Use editorial dates for blog posts and case Articles, Git dates elsewhere."""
+    case = page.parent == ROOT / "case-laws"
+    if case or (page.name.startswith("blog-") and page.name != "blog-learning-hub.html"):
         source = page.read_text(encoding="utf-8")
         def article_dates(value):
             if isinstance(value, dict):
                 types = value.get("@type", [])
                 types = [types] if isinstance(types, str) else types
-                if any(kind in {"Article", "BlogPosting"} for kind in types):
+                # Legacy case BlogPostings retain their Git-based lastmod.
+                if "Article" in types or (not case and "BlogPosting" in types):
                     date = value.get("dateModified") or value.get("datePublished")
                     if date:
                         yield date
