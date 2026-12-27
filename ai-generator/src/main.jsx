@@ -52,12 +52,14 @@ function trackGenerator(event, purpose, details = {}) {
  });
 }
 
+const emptyFinancialDraft={expenses:[],staff:[],loans:[]};
 const defaults={businessName:'',ownerName:'',industry:'',location:'',businessStage:'New Business',startYear:String(new Date().getFullYear()),purpose:'Internal planning',description:'',currency:'USD',sections:Object.fromEntries(PLAN_SECTIONS.map(([key])=>[key,{content:'',included:true}]))};
 function loadDraft(){try{return {...defaults,...JSON.parse(localStorage.getItem('free-business-plan-draft')||'{}')}}catch{return defaults}}
 function App(){
- const [view,setView]=useState('landing'); const [form,setForm]=useState(loadDraft); const [financialReview,setFinancialReview]=useState(null); const [toast,setToast]=useState('');
+ const [view,setView]=useState('landing'); const [savedDraft]=useState(loadDraft);
+ const [form,setForm]=useState(defaults); const [financialReview,setFinancialReview]=useState(null); const [toast,setToast]=useState('');
  const update=(key,value)=>setForm(x=>({...x,[key]:value})); const updateFinancialDraft=useCallback(value=>setForm(x=>({...x,financialDraft:value})),[]);
- useEffect(()=>{try{localStorage.setItem('free-business-plan-draft',JSON.stringify(form))}catch{}},[form]);
+ useEffect(()=>{if(form===defaults)return;try{localStorage.setItem('free-business-plan-draft',JSON.stringify(form))}catch{}},[form]);
  const completed = useRef(false);
  const [exportUnlocked, setExportUnlocked] = useState(false);
  const go = next => {
@@ -70,9 +72,11 @@ function App(){
  }; const notify=m=>{setToast(m);setTimeout(()=>setToast(''),2200)};
  if(view==='landing')return <Landing onStart={() => { trackGenerator('generator_start', form.purpose); go('info'); }}/>;
  return <div className="free-app"><header className="free-header"><Brand/><span>Free · no signup required</span></header><Flow view={view} go={go}/><main className="free-main">
+  {view==='info' && form===defaults && JSON.stringify(savedDraft)!==JSON.stringify(defaults) &&
+    <div className="formula-callout"><span>A draft is saved in this browser. Entering new details replaces it.</span><button type="button" className="secondary" onClick={()=>setForm(savedDraft)}>Resume saved draft</button></div>}
   {view==='info'&&<BusinessInfo form={form} update={update} next={()=>go('plan')}/>}
   {view==='plan'&&<PlanEditor form={form} update={update} next={()=>go('financials')}/>}
-  {view==='financials'&&<Financials setView={go} currency={form.currency} onCurrencyChange={v=>update('currency',v)} initialDraft={form.financialDraft} onDraftChange={updateFinancialDraft} onReviewChange={setFinancialReview}/>}
+  {view==='financials'&&<Financials setView={go} currency={form.currency} onCurrencyChange={v=>update('currency',v)} initialDraft={form.financialDraft ?? emptyFinancialDraft} onDraftChange={updateFinancialDraft} onReviewChange={setFinancialReview}/>}
   {view==='review'&&<PlanReview form={form} review={financialReview} go={go}/>}
   {view==='download'&&<DownloadPage form={form} review={financialReview} back={()=>go('review')} notify={notify} unlocked={exportUnlocked} unlock={() => setExportUnlocked(true)}/>}
  </main>{toast&&<div className="toast"><Check size={18}/>{toast}</div>}</div>
@@ -121,8 +125,8 @@ function Financials({setView,currency,onCurrencyChange,initialDraft,onDraftChang
   const activeIndex=sections.findIndex(([id])=>id===active);
   const goPrevious=()=>activeIndex>0&&setActive(sections[activeIndex-1][0]);
   const goNext=()=>activeIndex<sections.length-1?setActive(sections[activeIndex+1][0]):setView('review');
-  const [revenues,setRevenues]=useState(()=>initialDraft?.revenues||[{name:'Creative services',price:85,units:120,year2Price:88,year2Units:140,year3Price:91,year3Units:165,growth:0,seasonal:0,annualPriceIncrease:0,directCost:28,paymentTiming:'Due on receipt',refundRate:1}]);
-  const [startup,setStartup]=useState(()=>{const saved=initialDraft?.startup||{};const {initialCashBalance,workingCapital:legacyWorkingCapital,...current}=saved;return {businessPurchase:0,equipment:12000,furniture:3500,renovations:0,leaseholdImprovements:0,inventory:0,deposits:4000,website:2500,software:1200,legalFees:1800,accountingFees:1200,marketing:4500,licensing:600,insurance:1800,vehicle:0,otherCosts:0,...current,initialCashReserve:Number(saved.initialCashReserve??legacyWorkingCapital??0)};});
+  const [revenues,setRevenues]=useState(()=>initialDraft?.revenues||[]);
+  const [startup,setStartup]=useState(()=>{const saved=initialDraft?.startup||{};const {initialCashBalance,workingCapital:legacyWorkingCapital,...current}=saved;return {businessPurchase:0,equipment:0,furniture:0,renovations:0,leaseholdImprovements:0,inventory:0,deposits:0,website:0,software:0,legalFees:0,accountingFees:0,marketing:0,licensing:0,insurance:0,vehicle:0,otherCosts:0,...current,initialCashReserve:Number(saved.initialCashReserve??legacyWorkingCapital??0)};});
   const [funding,setFunding]=useState(()=>{const saved=initialDraft?.funding||{};const legacyOwnerInvestment=initialDraft?.startup?.initialCashBalance??initialDraft?.workingCapital?.openingCashInvestment??initialDraft?.openingCashInvestment??initialDraft?.initialCashBalance??0;return {ownerInvestment:Number(Object.hasOwn(saved,'ownerInvestment')?saved.ownerInvestment:legacyOwnerInvestment)+Number(saved.investorContribution||0),grantGovernmentFunding:Number(saved.grantGovernmentFunding??saved.grantOrOtherFunding??0)+Number(saved.otherFunding||0)};});
   const [expenses,setExpenses]=useState(()=>{
     const PLAN_TYPES = {
@@ -147,11 +151,7 @@ function trackGenerator(event, purpose, details = {}) {
  });
 }
 
-const defaults=[
-      {id:'rent',name:'Rent',category:'premises',amount:2400,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:3,notes:''},
-      {id:'software',name:'Software subscriptions',category:'software_and_technology',amount:650,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:0,notes:''},
-      {id:'marketing',name:'Marketing',category:'marketing',amount:1200,frequency:'Monthly',startMonth:1,endMonth:36,annualIncrease:0,notes:''}
-    ];
+const defaults=[];
     if(Array.isArray(initialDraft?.expenses))return initialDraft.expenses.map(normalizeOperatingExpense);
     try { const saved=JSON.parse(localStorage.getItem('thebizplans-operating-expenses')); return Array.isArray(saved)?saved.map(normalizeOperatingExpense):defaults; } catch { return defaults; }
   });
@@ -160,7 +160,7 @@ const defaults=[
   const [workingCapital,setWorkingCapital]=useState(()=>{const {openingCashInvestment:legacyOpeningCash,...saved}=initialDraft?.workingCapital||{};return {useWorkingCapital:false,accountsReceivableDays:0,inventoryDays:0,accountsPayableDays:0,minimumInventoryBalance:0,notes:'',...saved};});
   const [assetLives,setAssetLives]=useState(()=>initialDraft?.assetLives||{equipment:60,furniture:60,renovations:120,leaseholdImprovements:120,vehicle:60});
   const [fixedAssets,setFixedAssets]=useState(()=>initialDraft?.fixedAssets||[]);
-  const [tax,setTax]=useState(()=>{const {salesTaxRate,...saved}=initialDraft?.tax||{};return {incomeTaxRate:SIMPLE_INCOME_TAX_RATE,depreciation:'Straight-line over 5 years',openingLosses:0,ownerDraws:3000,...saved}});
+  const [tax,setTax]=useState(()=>{const {salesTaxRate,...saved}=initialDraft?.tax||{};return {incomeTaxRate:SIMPLE_INCOME_TAX_RATE,depreciation:'Straight-line over 5 years',openingLosses:0,ownerDraws:0,...saved}});
   const [timeline,setTimeline]=useState(()=>({mode:'generic',startMonth:1,startYear:new Date().getFullYear(),...(initialDraft?.timeline||{})}));
   const updateObject=(setter,key,value)=>setter(current=>({...current,[key]:value}));
   const revenueMonthly=useMemo(()=>projectFinancials({revenues:revenues.map(row=>({...row,growth:Number(row.growth||0)/100,directCost:Number(row.directCost||0)/100})),expenses:0,payroll:0}).map(row=>row.revenue),[revenues]);

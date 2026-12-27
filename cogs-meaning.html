@@ -139,6 +139,34 @@
 <p>For a retailer, purchases normally mean merchandise bought for resale, adjusted for supplier returns and discounts. A producer tracks materials, work in progress and finished goods. Add production costs only once: if they are already included in the inventory or purchases figures, do not add them again.</p>
 <p>Use the same period for revenue and COGS. A monthly calculation needs opening and closing inventory for that month. Count stock consistently and document how you value it. Paying a supplier this month does not automatically make the whole payment this month's COGS.</p>
 <p>Check the stock records against the physical count before relying on the result. Missing goods, spoilage and supplier credits can affect the figures. Record any necessary adjustments under your accounting policy, and keep the calculation traceable to purchase invoices and inventory records. That makes it easier to explain differences between a forecast and actual results.</p>
+<section id="cogs-calculator" class="border rounded p-4 my-4" style="scroll-margin-top:8rem" aria-labelledby="cogs-title">
+<h2 id="cogs-title">Cost of goods sold (COGS) calculator</h2>
+<p>Use the same period and currency for all amounts. Enter zero for any item that does not apply.</p>
+<form id="inventory-costs">
+<div class="row g-3">
+<div class="col-sm-6"><label for="opening">Opening inventory ($)</label><input class="form-control" id="opening" type="number" min="0" step="0.01" required></div>
+<div class="col-sm-6"><label for="purchases">Net purchases and direct production costs ($)</label><input class="form-control" id="purchases" type="number" min="0" step="0.01" required></div>
+<div class="col-sm-6"><label for="closing">Closing inventory ($)</label><input class="form-control" id="closing" type="number" min="0" step="0.01" required></div>
+</div>
+<button class="btn btn-primary my-3" type="submit">Calculate COGS</button>
+<output class="d-block fw-bold" for="opening purchases closing" aria-live="polite"></output>
+</form>
+<a href="business-calculators.html">All business calculators</a>
+</section>
+<script>
+(() => {
+  const form = document.getElementById('inventory-costs');
+  const result = form.querySelector('output');
+  form.addEventListener('input', () => { result.value = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const [opening, purchases, closing] = Array.from(form.querySelectorAll('input'), field => Math.round(field.valueAsNumber * 100));
+    const cents = opening + purchases - closing;
+    result.value = cents < 0 ? 'Closing inventory exceeds the goods available. Check your amounts.'
+      : 'Cost of goods sold: $' + (cents / 100).toLocaleString('en-CA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  });
+})();
+</script>
 <h2 id="included">What counts as COGS?</h2>
 <p>For a small product business, common direct costs include:</p>
 <ul><li><strong>Raw materials:</strong> ingredients, timber or components used to make products sold.</li><li><strong>Direct labour:</strong> wages for the time employees spend making those products.</li><li><strong>Product packaging:</strong> jars, bottles or boxes that form part of the finished product.</li><li><strong>Goods bought for resale:</strong> the retailer's purchase cost of merchandise sold.</li></ul>
